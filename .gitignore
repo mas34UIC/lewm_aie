@@ -3,7 +3,7 @@ _version.py
 __pycache__
 examples/*
 src/aie4ml.egg*
-.github/*
+/.github/workflows/
 .venv/*
 experiments/*/*/
 uv.lock
