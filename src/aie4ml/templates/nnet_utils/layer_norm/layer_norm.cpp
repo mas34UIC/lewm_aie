@@ -218,6 +218,22 @@ inline T round_shift(T v)
     else return (v + ((T)1 << (S - 1))) >> S;
 }
 
+// Divide by a compile-time constant with round-to-nearest, ties-to-even.
+// The 192-feature path cannot use a shift: its Q6 mean needs /3, and its
+// Q10 variance needs /36. Working with the magnitude makes negative row sums
+// round symmetrically. The 192-feature row totals and variance numerator are
+// bounded well below INT32_MAX, so 32-bit constant division is sufficient.
+template <int DENOM>
+inline int32_t round_div(int32_t numerator)
+{
+    static_assert(DENOM > 0, "division requires a positive denominator");
+    const int32_t magnitude = numerator < 0 ? -numerator : numerator;
+    int32_t quotient = magnitude / DENOM;
+    const int32_t remainder = magnitude % DENOM;
+    if (2 * remainder > DENOM || (2 * remainder == DENOM && (quotient & 1))) ++quotient;
+    return numerator < 0 ? -quotient : quotient;
+}
+
 // m, p <- m 2^S, p 2^(S/2) in the lanes where m < 2^(30-S).
 template <int S, unsigned N>
 inline void normalize_step(aie::vector<int32, N>& m, aie::vector<int16, N>& p)
@@ -315,9 +331,20 @@ void layernorm_i8_tiled<ConfigT>::run(input_buffer<in_t>&    in,
         int16_t* __restrict rec = records + bm * REC;
         for (int m = 0; m < MT_OUTER; ++m) chess_unroll_loop(*) {
             const int32_t s1 = sums[2 * (bm * MT_OUTER + m)], s2 = sums[2 * (bm * MT_OUTER + m) + 1];
-            const int32_t mu = round_shift<LOG2_COLS - MEAN_FRAC>(s1);
             using nvar_t = std::conditional_t<COLS <= 256, int32_t, int64_t>;   // n s2, s1^2 < 2^31 up to 256 features
-            const int32_t var = (int32_t)round_shift<2 * LOG2_COLS - VAR_FRAC>((nvar_t)s2 * COLS - (nvar_t)s1 * s1);
+            const nvar_t nvar = (nvar_t)s2 * COLS - (nvar_t)s1 * s1;
+            int32_t mu, var;
+            if constexpr (COLS == 192) {
+                // Q6 mean = round(2^6 * s1 / 192) = round(s1 / 3).
+                // Q10 variance = round(2^10 * (192*s2 - s1^2) / 192^2)
+                //              = round(nvar / 36). The numerator fits int32
+                // for 192 signed int8 inputs, even when all inputs are -128.
+                mu  = round_div<3>(s1);
+                var = round_div<36>((int32_t)nvar);
+            } else {
+                mu  = round_shift<LOG2_COLS - MEAN_FRAC>(s1);
+                var = (int32_t)round_shift<2 * LOG2_COLS - VAR_FRAC>(nvar);
+            }
             const float w = (float)(var + (ConfigT::EPS_Q0 << VAR_FRAC));
             const int32_t y = (aie::to_fixed<int32>(aie::invsqrt(w), 21) + 1) >> 1;
             rec[m]            = (int16_t)-mu;
@@ -331,11 +358,6 @@ void layernorm_i8_tiled<ConfigT>::run(input_buffer<in_t>&    in,
         const aie::vector<int32, 2 * NS> v = aie::load_v<2 * NS>(sums + g * 2 * NS);
         const aie::vector<int32, NS> s1 = aie::filter_even(v, PIECE_ROWS), s2 = aie::filter_odd(v, PIECE_ROWS);
         // A sum of up to 256 int8 fits int16, so s1^2 is a 16-bit product.
-        aie::vector<int16, NS> neg_mu;
-        if constexpr (LOG2_COLS >= MEAN_FRAC)
-            neg_mu = aie::accum<acc32, NS>(aie::neg(s1)).template to_vector<int16>(LOG2_COLS - MEAN_FRAC);
-        else
-            neg_mu = aie::accum<acc32, NS>(aie::upshift(aie::neg(s1), MEAN_FRAC - LOG2_COLS)).template to_vector<int16>(0);
         aie::accum<acc64, NS> nvar = aie::mul(s2, aie::broadcast<int16, NS>(COLS));
         if constexpr (COLS <= 256) {
             const aie::vector<int16, NS> s1h = aie::accum<acc32, NS>(s1).template to_vector<int16>(0);
@@ -343,7 +365,29 @@ void layernorm_i8_tiled<ConfigT>::run(input_buffer<in_t>&    in,
         } else {
             nvar = aie::sub(nvar, aie::mul(s1, s1));
         }
-        const aie::vector<int32, NS> var = nvar.template to_vector<int32>(2 * LOG2_COLS - VAR_FRAC);
+        aie::vector<int16, NS> neg_mu;
+        aie::vector<int32, NS> var;
+        if constexpr (COLS == 192) {
+            // The vector reduction above already produced exact s1 and s2.
+            // 192 = 3*64, so mean_Q6 = round(s1/3); similarly,
+            // var_Q10 = round((192*s2 - s1^2)/36). LOG2_COLS is only 7
+            // here: using the old shifts would divide by 2 and 16 instead.
+            // Extract just the NS row statistics for these constant integer
+            // divisions; the inverse square root and output remain vectorized.
+            const aie::vector<int32, NS> numer = nvar.template to_vector<int32>(0);
+            for (int lane = 0; lane < NS; ++lane) {
+                neg_mu.set((int16_t)-round_div<3>(s1.get(lane)), lane);
+                var.set(round_div<36>(numer.get(lane)), lane);
+            }
+        } else {
+            // Preserve the original shift-based conversions for power-of-two
+            // widths, including their existing AIE rounding behavior.
+            if constexpr (LOG2_COLS >= MEAN_FRAC)
+                neg_mu = aie::accum<acc32, NS>(aie::neg(s1)).template to_vector<int16>(LOG2_COLS - MEAN_FRAC);
+            else
+                neg_mu = aie::accum<acc32, NS>(aie::upshift(aie::neg(s1), MEAN_FRAC - LOG2_COLS)).template to_vector<int16>(0);
+            var = nvar.template to_vector<int32>(2 * LOG2_COLS - VAR_FRAC);
+        }
         const aie::vector<int16, NS> scale = inv_sqrt_q20(aie::add(var, ConfigT::EPS_Q0 << VAR_FRAC));
         const auto [lo, hi] = aie::interleave_zip(neg_mu, scale, MT_OUTER);
         int16_t* __restrict rec = records + g * (NS / MT_OUTER) * REC;

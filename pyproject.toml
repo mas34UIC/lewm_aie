@@ -32,9 +32,12 @@ classifiers = [
   "Programming Language :: Python :: 3 :: Only"
 ]
 dependencies = [
+  "ipykernel>=7.3.0",
   "jinja2>=3.0",
   "numpy",
+  "onnxruntime>=1.24.3",
   "ortools>=9.15,<10",
+  "torch>=2.14.1",
 ]
 
 [project.optional-dependencies]

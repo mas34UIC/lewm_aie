@@ -28,6 +28,9 @@ public:
     static constexpr int OUT_SHIFT   = ConfigT::OUT_SHIFT;
     static constexpr int NORM_SHIFT  = 15;
 
+    // A shift by LOG2_COLS divides by COLS only when COLS is a power of two.
+    // The tiled 192-feature specialization handles its mean and variance
+    // separately; the linear kernel still requires a power-of-two width.
     static constexpr int LOG2_COLS = []() constexpr {
         int n = COLS, c = 0;
         while (n > 1) { n >>= 1; ++c; }
@@ -64,6 +67,9 @@ public:
     static constexpr int OUT_SHIFT   = base::OUT_SHIFT;
     static constexpr int NORM_SHIFT  = base::NORM_SHIFT;
     static constexpr int LOG2_COLS   = base::LOG2_COLS;
+
+    static_assert(COLS > 0 && (COLS & (COLS - 1)) == 0,
+                  "linear LayerNorm divides by COLS using shifts; use the tiled kernel for 192 features");
 
     // Rows whose reductions are in flight together. Larger batches pipeline better, so take
     // the biggest power of two up to 8 that divides the tile -- a tile of 6 rows batches 2 at
@@ -146,7 +152,12 @@ public:
     static_assert(COLS % MT_INNER == 0, "COLS must be a whole number of microtiles");
     static_assert((MT_INNER == 8 || MT_INNER == 16 || MT_INNER == 32) && (MT_OUTER == 2 || MT_OUTER == 4 ||
                   MT_OUTER == 8) && BLK <= 64, "2, 4 or 8 rows of 8, 16 or 32 features, 64 elements at most");
-    static_assert(2 * LOG2_COLS >= VAR_FRAC, "at least 32 features");
+    // The existing statistics path uses shifts to divide by COLS and COLS^2.
+    // Only the explicit 192-feature path uses integer division instead.
+    static_assert(COLS == 192 || (COLS > 0 && (COLS & (COLS - 1)) == 0),
+                  "tiled LayerNorm requires a power-of-two width or 192 features");
+    static_assert(COLS == 192 || 2 * LOG2_COLS >= VAR_FRAC,
+                  "power-of-two widths need at least 32 features for Q10 variance");
     static_assert(F_SHIFT >= 0 && B_SHIFT >= 0 && O_SHIFT >= 0, "right shifts only");
 
     layernorm_i8_tiled() : base() {}

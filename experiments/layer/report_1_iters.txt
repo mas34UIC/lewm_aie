@@ -1,0 +1,65 @@
+aiesim / NumPy layer_output: max code diff=1, mismatches=15/2304, saturation=0/2304
+==============================================================================
+  aie4ml  |  AIE project report
+  /workspace/eda/aie4ml/experiments/layer/experiments/conditional_block/conditional_layer_output
+==============================================================================
+  14 ops on 137 AIE tiles, 11 memtile buffers (140,800 B)
+  Device: xcve2802-vsvh1760-2MP-e-S (AIE-ML), AIE clock: 1.25 GHz
+  Design search (throughput): 137 tiles of 160, 9 legs through a memory tile
+
+Latency  (first input beat to output complete; excludes start-up and initial weight initialization)
+    latency              43,292 cc      34,633.6 ns   per sample, with samples at least one output interval apart
+      compute            25,212 cc      20,169.6 ns   critical path, 14 stages
+      data move          18,080 cc      14,464.0 ns   41.8% memtile/DMA/lock etc.
+
+Per-stage cost
+    op                         kernel                 tiles   cc/iter        ns   busy  prog B
+    attn_softmax_causal_softmax_aie causal_softmax_kernel      4     9,552   7,641.6  33.1%   1,600
+    attn_qk_scores_aie         qk_scores_kernel           4     5,265   4,212.0  27.3%   1,552
+    mlp_fc2_aie                dense_last                24     2,169   1,735.2   5.2%   1,536
+    qkv_aie                    dense_last                48     1,843   1,474.4  44.7%   2,288
+    output_projection_aie      dense_last                12     1,574   1,259.2   4.7%   1,536
+    mlp_fc1_aie                dense_last                24     1,413   1,130.4   3.7%   1,760
+    norm2_aie                  layernorm_i8_tiled         3     1,015     812.0   2.8%   2,736
+    norm1_aie                  layernorm_i8_tiled         3     1,015     812.0  59.1%   2,736
+    qkv_repack_aie             qkv_repack_kernel          3       398     318.4   4.0%     864
+    attn_pv_value_product_aie  value_product_kernel       4       312     249.6   1.1%   1,440
+    dynamic_affine_add_residual_msa_aie dynamic_affine_kernel      1       236     188.8   0.7%   1,248
+    dynamic_affine_add_residual_mlp_aie dynamic_affine_kernel      1       236     188.8   0.6%   1,248
+    dynamic_affine_add_mod_mlp_aie dynamic_affine_kernel      3        92      73.6   0.2%   1,264
+    dynamic_affine_add_mod_msa_aie dynamic_affine_kernel      3        92      73.6   5.0%   1,264
+
+    by kernel class
+        causal_softmax_kernel      9,552 cc    7,641.6 ns   37.9%
+        dense_last                 6,999 cc    5,599.2 ns   27.8%
+        qk_scores_kernel           5,265 cc    4,212.0 ns   20.9%
+        layernorm_i8_tiled         2,030 cc    1,624.0 ns    8.1%
+        dynamic_affine_kernel        656 cc      524.8 ns    2.6%
+        qkv_repack_kernel            398 cc      318.4 ns    1.6%
+        value_product_kernel         312 cc      249.6 ns    1.2%
+
+PLIO throughput
+    PLIO_ifm_0       IN      5106.38 MBps
+    PLIO_ifm_1       IN      5106.38 MBps
+    PLIO_ifm_2       IN      5106.38 MBps
+    PLIO_ifm_3       IN      5106.38 MBps
+    PLIO_ifm_4       IN      5106.38 MBps
+    PLIO_ifm_5       IN      5106.38 MBps
+    PLIO_ifm_6       IN      5106.38 MBps
+    PLIO_ifm_7       IN      5106.38 MBps
+    PLIO_ifm_8       IN      5106.38 MBps
+    PLIO_ifm_9       IN      5034.97 MBps
+    PLIO_ifm_10      IN      5034.97 MBps
+    PLIO_ifm_11      IN      5106.38 MBps
+    PLIO_ifm_12      IN      5106.38 MBps
+    PLIO_ifm_13      IN      5106.38 MBps
+    PLIO_ifm_14      IN      5106.38 MBps
+    PLIO_ifm_15      IN      5106.38 MBps
+    PLIO_ifm_16      IN      5106.38 MBps
+    PLIO_ifm_17      IN      5034.97 MBps
+    PLIO_ofm_0       OUT     5034.97 MBps
+
+Memory high-water (worst core)
+    program     2,736 /  16,384 B   16.7%  across 137 cores
+    stack         192 /   2,048 B    9.4%  across 137 cores
+    heap          516 /     613 B   84.2%  across 137 cores

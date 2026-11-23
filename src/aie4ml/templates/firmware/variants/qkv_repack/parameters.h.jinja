@@ -1,0 +1,15 @@
+{% set P = L.op_impl.parameters %}
+{% from 'variants/placement.jinja' import buffer_locations %}
+// Each kernel copies four full rows after the memory tile gathers QKV's feature shards.
+struct {{L.struct_name}} {
+  using data_t = {{P.precision.input.c_type}};
+  static constexpr int CAS_NUM = {{P.parallelism.cas_num}};
+  static constexpr int CAS_LENGTH = 1;
+  static constexpr int ROWS_PER_PORT = {{P.rows_per_port}};
+  static constexpr int COLS = {{P.cols}};
+  static constexpr int ELEMENTS = ROWS_PER_PORT * COLS;
+{{ buffer_locations('IN1_BUFFER_LOCATIONS', P.buffer_locations | selectattr('port_group', 'equalto', 'in1') | list) }}
+{{ buffer_locations('OUT1_BUFFER_LOCATIONS', P.buffer_locations | selectattr('port_group', 'equalto', 'out1') | list) }}
+  static constexpr int col_placement = {{L.placement.col}};
+  static constexpr int row_placement = {{L.placement.row}};
+};

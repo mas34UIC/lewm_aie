@@ -50,6 +50,69 @@ def _mul_div(ctx: OnnxImportContext, node, node_name: str, directives: dict) -> 
         directives=directives,
     )
 
+def lower_dynamic_affine(
+    ctx: OnnxImportContext,
+    mul_node,
+    add_node,
+    node_name: str,
+    directives: dict,
+) -> None:
+    """Lower the named ONNX pair (X * G) + B as one dynamic_affine op."""
+    if len(mul_node.input) != 2 or len(mul_node.output) != 1:
+        raise ValueError(f'{node_name}: expected a two-input, one-output Mul.')
+    if len(add_node.input) != 2 or len(add_node.output) != 1:
+        raise ValueError(f'{node_name}: expected a two-input, one-output Add.')
+
+    product_name = mul_node.output[0]
+    if list(add_node.input).count(product_name) != 1:
+        raise ValueError(
+            f'{node_name}: Add must consume the named Mul output exactly once.'
+        )
+
+    x_name, g_name = mul_node.input
+    b_name = next(
+        name for name in add_node.input if name != product_name
+    )
+    out_name = add_node.output[0]
+
+    # These are the three DQ outputs. All must be runtime tensors.
+    x = ctx.source_for(x_name, node_name)
+    g = ctx.source_for(g_name, node_name)
+    b = ctx.source_for(b_name, node_name)
+    if any(t.is_parameter for t in (x, g, b)):
+        raise ValueError(f'{node_name}: X, G, and B must all be runtime tensors.')
+
+    shapes = {
+        name: ctx.output_shape(name, node_name)
+        for name in (x_name, g_name, b_name, out_name)
+    }
+    if len(set(shapes.values())) != 1:
+        raise ValueError(
+            f'{node_name}: X, G, B, and Y must have identical shapes; '
+            f'got {shapes}.'
+        )
+
+    order = ctx.common_order((x_name, g_name, b_name), node_name)
+    ctx.set_order(out_name, order, node_name)
+
+    ctx.emit(
+        'dynamic_affine',
+        node_name,
+        inputs=[x, g, b],
+        outputs=[(
+            out_name,
+            ctx.canonical_shape(out_name, node_name),
+            None,  # The following QuantizeLinear pins the output precision.
+        )],
+        roles=['x', 'gain', 'shift'],
+        metadata={
+            'layer_class': 'DynamicAffine',
+            'source_class': 'MulAdd',
+            'source_layer': node_name,
+        },
+        directives=directives,
+    )
+
 
 @onnx_handler('Add')
 def _add(ctx: OnnxImportContext, node, node_name: str, directives: dict) -> None:

@@ -1,0 +1,72 @@
+ ---------- X86SIM vs ORT OUTPUT ---------- 
+
+max code difference: 1
+mismatched values: 1948 / 49152
+code differences: {-1: 983, 0: 47204, 1: 965}
+
+ ---------------------------------------- 
+
+
+ ---------- X86SIM vs AIESIM OUTPUT ---------- 
+
+max code difference: 0
+mismatched values: 0 / 49152
+code differences: {0: 49152}
+
+ ---------------------------------------- 
+
+==============================================================================
+  aie4ml  |  AIE project report
+  /workspace/eda/aie4ml/experiments/ln_qkv/test_ln_qkv0
+==============================================================================
+  3 ops on 56 AIE tiles, 1 memtile buffers (3,072 B)
+  Device: xcve2802-vsvh1760-2MP-e-S (AIE-ML), AIE clock: 1.25 GHz
+  Design search (throughput): 56 tiles of 100, 1 legs through a memory tile
+
+Latency  (first input beat to output complete; excludes start-up and initial weight initialization)
+    latency               4,773 cc       3,818.4 ns   per sample, with samples at least one output interval apart
+      compute             2,562 cc       2,049.6 ns   critical path, 3 stages
+      data move           2,211 cc       1,768.8 ns   46.3% memtile/DMA/lock etc.
+
+Throughput  (steady state)
+    output interval        1,558 cc      1,246.4 ns   avg (1,244.8 min)
+    sample rate           0.802 MS/s   sustained, one sample per interval
+    compute rate      15,143.11 GOP/s    18,874,368 ops/inference
+
+Per-stage cost
+    op                         kernel                 tiles   cc/iter        ns   busy  prog B
+    qkv_qkv0_aie               dense_middle              48     1,455   1,164.0  85.6%   1,584
+    dynamic_ln_aie             layernorm_i8_tiled         4     1,015     812.0  90.5%   2,736
+    dynamic_affine_add_dynamic_ln_affine_aie dynamic_affine_kernel      4        92      73.6   8.1%   1,248
+
+    by kernel class
+        dense_middle               1,455 cc    1,164.0 ns   56.8%
+        layernorm_i8_tiled         1,015 cc      812.0 ns   39.6%
+        dynamic_affine_kernel         92 cc       73.6 ns    3.6%
+
+PLIO throughput
+    PLIO_ifm_0       IN      1076.23 MBps
+    PLIO_ifm_1       IN      1076.23 MBps
+    PLIO_ifm_2       IN      1076.23 MBps
+    PLIO_ifm_3       IN      1076.23 MBps
+    PLIO_ifm_4       IN      1061.01 MBps
+    PLIO_ifm_5       IN      1058.90 MBps
+    PLIO_ifm_6       IN      1059.25 MBps
+    PLIO_ifm_7       IN      1059.84 MBps
+    PLIO_ifm_8       IN      1058.67 MBps
+    PLIO_ifm_9       IN      1057.85 MBps
+    PLIO_ifm_10      IN      1060.30 MBps
+    PLIO_ifm_11      IN      1059.84 MBps
+    PLIO_ofm_0       OUT     4932.88 MBps
+    PLIO_ofm_1       OUT     4932.88 MBps
+    PLIO_ofm_2       OUT     4932.88 MBps
+    PLIO_ofm_3       OUT     4932.88 MBps
+    PLIO_ofm_4       OUT     4932.88 MBps
+    PLIO_ofm_5       OUT     4932.88 MBps
+    PLIO_ofm_6       OUT     4932.88 MBps
+    PLIO_ofm_7       OUT     4932.88 MBps
+
+Memory high-water (worst core)
+    program     2,736 /  16,384 B   16.7%  across 56 cores
+    stack         160 /   2,048 B    7.8%  across 56 cores
+    heap          104 /     387 B   26.9%  across 56 cores

@@ -175,7 +175,11 @@ class _LayerNormVariantBase(RowWiseVariantBase):
         )
 
     def validate_config(self, node: OpNode, config: LayerNormConfig, _device) -> None:
-        require_power_of_two(f'{node.name}: cols', config.cols)
+
+        # add for lewm implementation
+        if not (self.layout_name == 'tiled' and config.cols == 192):
+            require_power_of_two(f'{node.name}: cols', config.cols)
+
         top = config.scale_frac + config.mean_frac
         if not 0 <= config.out_shift <= top:
             raise ValueError(

@@ -1,0 +1,65 @@
+ ---------- X86SIM vs ORT OUTPUT ---------- 
+
+max code difference: 2
+mismatched values: 28 / 3072
+code differences: {-2: 1, -1: 8, 0: 3044, 1: 17, 2: 2}
+
+ ---------------------------------------- 
+
+
+ ---------- X86SIM vs AIESIM OUTPUT ---------- 
+
+max code difference: 0
+mismatched values: 0 / 3072
+code differences: {0: 3072}
+
+ ---------------------------------------- 
+
+==============================================================================
+  aie4ml  |  AIE project report
+  /workspace/eda/aie4ml/experiments/dynamic_ln/test_dynamic_ln
+==============================================================================
+  2 ops on 8 AIE tiles, 0 memtile buffers
+  Device: xcve2802-vsvh1760-2MP-e-S (AIE-ML), AIE clock: 1.25 GHz
+  Design search (throughput): 8 tiles of 10, 0 legs through a memory tile
+
+Latency  (first input beat to output complete; excludes start-up and initial weight initialization)
+    latency               1,679 cc       1,343.2 ns   per sample, with samples at least one output interval apart
+      compute             1,107 cc         885.6 ns   critical path, 2 stages
+      data move             572 cc         457.6 ns   34.1% memtile/DMA/lock etc.
+
+Throughput  (steady state)
+    output interval        1,075 cc        859.9 ns   avg (857.6 min)
+    sample rate           1.163 MS/s   sustained, one sample per interval
+
+Per-stage cost
+    op                         kernel                 tiles   cc/iter        ns   busy  prog B
+    test_dynamic_ln_aie        layernorm_i8_tiled         4     1,015     812.0  91.3%   2,736
+    dynamic_affine_add_test_dynamic_ln_affine_aie dynamic_affine_kernel      4        92      73.6   8.2%   1,248
+
+    by kernel class
+        layernorm_i8_tiled         1,015 cc      812.0 ns   91.7%
+        dynamic_affine_kernel         92 cc       73.6 ns    8.3%
+
+PLIO throughput
+    PLIO_ifm_0       IN      1076.23 MBps
+    PLIO_ifm_1       IN      1076.23 MBps
+    PLIO_ifm_2       IN      1076.23 MBps
+    PLIO_ifm_3       IN      1076.23 MBps
+    PLIO_ifm_4       IN      1060.07 MBps
+    PLIO_ifm_5       IN      1060.30 MBps
+    PLIO_ifm_6       IN      1059.72 MBps
+    PLIO_ifm_7       IN      1059.72 MBps
+    PLIO_ifm_8       IN      1060.54 MBps
+    PLIO_ifm_9       IN      1060.77 MBps
+    PLIO_ifm_10      IN      1057.73 MBps
+    PLIO_ifm_11      IN      1057.85 MBps
+    PLIO_ofm_0       OUT      973.43 MBps
+    PLIO_ofm_1       OUT      973.43 MBps
+    PLIO_ofm_2       OUT      973.43 MBps
+    PLIO_ofm_3       OUT      973.43 MBps
+
+Memory high-water (worst core)
+    program     2,736 /  16,384 B   16.7%  across 8 cores
+    stack         160 /   1,024 B   15.6%  across 8 cores
+    heap          104 /     387 B   26.9%  across 8 cores

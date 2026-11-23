@@ -1,0 +1,32 @@
+==============================================================================
+  aie4ml  |  AIE project report for 16x256
+  /workspace/eda/aie4ml/experiments/ln/test_ln_aie
+==============================================================================
+  1 ops on 1 AIE tiles, 0 memtile buffers
+  Device: xcve2802-vsvh1760-2MP-e-S (AIE-ML), AIE clock: 1.25 GHz
+  Design search (throughput): 1 tiles of 10, 0 legs through a memory tile
+
+Latency  (first input beat to output complete; excludes start-up and initial weight initialization)
+    latency               3,224 cc       2,579.2 ns   per sample, with samples at least one output interval apart
+      compute             1,056 cc         844.8 ns   critical path, 1 stages
+      data move           2,168 cc       1,734.4 ns   67.2% memtile/DMA/lock etc.
+
+Throughput  (steady state)
+    output interval        1,116 cc        892.8 ns   avg (892.8 min)
+    sample rate           1.120 MS/s   sustained, one sample per interval
+
+Per-stage cost
+    op                         kernel                 tiles   cc/iter        ns   busy  prog B
+    ln_aie                     layernorm_i8_tiled         1     1,056     844.8  85.5%   3,472
+
+    by kernel class
+        layernorm_i8_tiled         1,056 cc      844.8 ns  100.0%
+
+PLIO throughput
+    PLIO_ifm_0       IN      4683.50 MBps
+    PLIO_ofm_0       OUT     4621.36 MBps
+
+Memory high-water (worst core)
+    program     3,472 /  16,384 B   21.2%  across 1 cores
+    stack         128 /   1,024 B   12.5%  across 1 cores
+    heap          200 /     480 B   41.7%  across 1 cores

@@ -1,0 +1,35 @@
+aiesim / integer LUT reference: max code diff=0, mismatches=0/576
+==============================================================================
+  aie4ml  |  AIE project report
+  /workspace/eda/aie4ml/experiments/causual_softmax/experiments/causal_softmax/causal_softmax_c4
+==============================================================================
+  1 ops on 4 AIE tiles, 0 memtile buffers
+  Device: xcve2802-vsvh1760-2MP-e-S (AIE-ML), AIE clock: 1.25 GHz
+  Design search (throughput): 4 tiles of 10, 0 legs through a memory tile
+
+Latency  (first input beat to output complete; excludes start-up and initial weight initialization)
+    latency              10,424 cc       8,339.2 ns   per sample, with samples at least one output interval apart
+      compute            10,258 cc       8,206.4 ns   critical path, 1 stages
+      data move             166 cc         132.8 ns   1.6% memtile/DMA/lock etc.
+
+Per-stage cost
+    op                         kernel                 tiles   cc/iter        ns   busy  prog B
+    attn0_sm_causal_softmax_aie causal_softmax_kernel      4    10,258   8,206.4  97.8%   1,584
+
+    by kernel class
+        causal_softmax_kernel     10,258 cc    8,206.4 ns  100.0%
+
+PLIO throughput
+    PLIO_ifm_0       IN      5625.00 MBps
+    PLIO_ifm_1       IN      5625.00 MBps
+    PLIO_ifm_2       IN      5625.00 MBps
+    PLIO_ifm_3       IN      5625.00 MBps
+    PLIO_ofm_0       OUT     5625.00 MBps
+    PLIO_ofm_1       OUT     5625.00 MBps
+    PLIO_ofm_2       OUT     5625.00 MBps
+    PLIO_ofm_3       OUT     5625.00 MBps
+
+Memory high-water (worst core)
+    program     1,584 /  16,384 B    9.7%  across 4 cores
+    stack         224 /   1,024 B   21.9%  across 4 cores
+    heap          516 /     613 B   84.2%  across 4 cores

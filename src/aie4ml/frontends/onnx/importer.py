@@ -26,6 +26,8 @@ from .utils import (
     node_name as onnx_node_name,
 )
 
+from .handlers.elementwise import lower_dynamic_affine
+
 
 def lower_onnx_model(
     model_or_path,
@@ -72,9 +74,63 @@ def lower_onnx_model(
         layer_directives=dict(config.get('LayerDirectives', {}) or {}),
     )
 
-    for index, node in enumerate(graph_proto.node):
+
+    ''' remove, can't handle dynamic mul '''
+
+    # for index, node in enumerate(graph_proto.node):
+    #     name = onnx_node_name(node, index)
+    #     dispatch(ctx, node, name, ctx.take_directives(name))
+
+    ''' replace with this loop '''
+
+    nodes = graph_proto.node
+    index = 0
+
+    while index < len(nodes):
+        node = nodes[index]
         name = onnx_node_name(node, index)
+
+        ''' this statement handles dynamic affine mul + add '''
+        if node.op_type == 'Mul' and name.startswith('dynamic_affine_mul_'):
+            identifier = name.removeprefix('dynamic_affine_mul_')
+            expected_add_name = f'dynamic_affine_add_{identifier}'
+
+            if not identifier or index + 1 >= len(nodes):
+                raise ValueError(f'{name}: expected a following {expected_add_name} node.')
+
+            add_node = nodes[index + 1]
+            add_name = onnx_node_name(add_node, index + 1)
+            if add_node.op_type != 'Add' or add_name != expected_add_name:
+                raise ValueError(
+                    f'{name}: expected {expected_add_name} immediately after this Mul; '
+                    f'found {add_name} ({add_node.op_type}).'
+                )
+
+            if name in ctx.layer_directives:
+                raise ValueError(
+                    f'{name}: put LayerDirectives on {add_name}, '
+                    'which names the fused AIE operation.'
+                )
+
+            if len(node.output) != 1:
+                raise ValueError(f'{name}: expected exactly one Mul output.')
+            product_name = node.output[0]
+
+            # We are intentionally not materializing the Mul output as its own
+            # AIE tensor, so no other node or graph output may use it.
+            if any(out.name == product_name for out in graph_proto.output):
+                raise ValueError(f'{name}: Mul output cannot also be a graph output.')
+            if any(product_name in later.input for later in nodes[index + 2:]):
+                raise ValueError(f'{name}: Mul output has another consumer.')
+
+            lower_dynamic_affine(
+                ctx, node, add_node, add_name, ctx.take_directives(add_name)
+            )
+            index += 2  # Both ONNX nodes became one AIE4ML logical node.
+            continue
+
         dispatch(ctx, node, name, ctx.take_directives(name))
+        index += 1
 
     _finalize(ctx, graph_proto)
     return backend
