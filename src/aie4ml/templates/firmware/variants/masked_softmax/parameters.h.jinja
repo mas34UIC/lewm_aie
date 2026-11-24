@@ -1,7 +1,8 @@
 {% set P = L.op_impl.parameters %}
 {% from 'variants/placement.jinja' import buffer_locations %}
 struct {{L.struct_name}} {
- static constexpr int CAS_NUM=4;
+ static constexpr int CAS_NUM = {{P.parallelism.cas_num}};
+ static constexpr int CAS_LENGTH = {{P.parallelism.cas_length}};
  using in1_t = {{P.precision.in1.c_type}};
 {{ buffer_locations('IN1_BUFFER_LOCATIONS', P.buffer_locations | selectattr('port_group', 'equalto', 'in1') | list) }}
  using in2_t = {{P.precision.in2.c_type}};

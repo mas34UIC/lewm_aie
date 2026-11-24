@@ -1,5 +1,6 @@
 """Modular interfaces, workload timing, and shared C++ arithmetic checks."""
 import shutil
+import re
 import subprocess
 import tempfile
 import unittest
@@ -26,6 +27,28 @@ class ModuleTests(unittest.TestCase):
                 model.write();model.write_inputs(feeds,quantize_in=False)
                 params=(Path(directory)/'src/parameters.h').read_text()
                 self.assertIn('out2_t = int32',params)
+                # app.cpp compiles these configurations with the host compiler.
+                for index, name in enumerate(('cached_qk', 'masked_softmax', 'cached_value_product'), 1):
+                    with self.subTest(workload=workload, module=name):
+                        config = re.search(rf'struct L{index}Cfg\s*\{{(.*?)(?=\n\}};)', params, re.S)
+                        self.assertIsNotNone(config)
+                        self.assertRegex(config.group(1), r'CAS_NUM\s*=\s*4\s*;')
+                        self.assertRegex(config.group(1), r'CAS_LENGTH\s*=\s*1\s*;')
+                        sources = Path(directory) / 'src/kernels' / name
+                        header = (sources / f'{name}.h').read_text()
+                        for symbol in ('aie::set_rounding', 'aie::set_saturation',
+                                       'aie::rounding_mode', 'aie::saturation_mode'):
+                            self.assertNotIn(symbol, header)
+                        if name != 'masked_softmax':
+                            self.assertIn('int8_t (&state)[4096]', header)
+                            self.assertIn('REGISTER_PARAMETER(state)', header)
+                            self.assertIn(f'{name}_kernel(int8_t (&storage)[4096])', header)
+                        if name == 'cached_value_product':
+                            self.assertIn('cached_value_product_kernel(int8_t (&storage)[4096]);', header)
+                            cpp = (sources / f'{name}.cpp').read_text()
+                            self.assertRegex(cpp, r'cached_value_product_kernel<ConfigT>::cached_value_product_kernel\(int8_t \(&storage\)\[4096\]\)\s*:\s*state\(storage\)')
+                            self.assertIn('aie::set_rounding(aie::rounding_mode::conv_even)', cpp)
+                            self.assertIn('aie::set_saturation(aie::saturation_mode::saturate)', cpp)
 
     def test_report_scopes(self):
         from aie4ml.report import format_report

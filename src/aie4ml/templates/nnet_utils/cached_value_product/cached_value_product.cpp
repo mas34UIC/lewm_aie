@@ -1,6 +1,14 @@
 #include "cached_value_product.h"
 #include <cassert>
 #include "../attention_common/softmax.h"
+// Keep tile arithmetic APIs out of headers parsed by the graph host compiler.
+template<typename ConfigT>
+cached_value_product_kernel<ConfigT>::cached_value_product_kernel(int8_t (&storage)[4096])
+    : state(storage) {
+ aie::set_rounding(aie::rounding_mode::conv_even);
+ aie::set_saturation(aie::saturation_mode::saturate);
+}
+
 template<typename ConfigT>
 void cached_value_product_kernel<ConfigT>::run(input_buffer<typename ConfigT::in1_t>& in1, input_buffer<typename ConfigT::in2_t>& in2, input_buffer<typename ConfigT::in3_t>& in3, output_buffer<typename ConfigT::out1_t>& out1) {
  const int* desc=in3.data(); const int group=desc[0],old=desc[2];

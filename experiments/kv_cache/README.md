@@ -237,6 +237,21 @@ concrete array-reference constructor workaround and state persistence. The mixed
 workload interval is not a steady decode benchmark.
 
 The new modular kernels have passed VM reference/import/generation checks only.
-No modular Vitis compile, numerical result or speedup is claimed. Shared-prefix
+No successful modular Vitis compile, numerical result or speedup is claimed. Shared-prefix
 restore, whole-block integration, trained-model validation, and live feedback are
 not implemented by this boundary.
+
+### Modular host-compilation fix
+
+The first workstation x86 build failed while compiling `app.cpp`: inline kernel
+constructors exposed AIE arithmetic-mode calls to the host compiler, and the
+three generated configurations lacked `CAS_LENGTH`. The source now keeps QK's
+state-binding constructor free of mode calls and defaults the softmax constructor.
+Cached P×V declares its concrete array-reference constructor in the header and
+defines it in the kernel `.cpp`, where it sets convergent-even rounding and
+saturation. All three parameter templates emit resolved `CAS_NUM=4` and
+`CAS_LENGTH=1`. Registered cache storage and numerical boundaries are unchanged.
+
+All 19 VM checks pass after the fix, including generated-source regressions for
+both ten-call workloads. Rerun the x86 commands above after updating workstation
+source; the harness regenerates the build tree. Vitis verification is pending.
