@@ -1,0 +1,226 @@
+COMMAND: uv run --extra onnx python -m experiments.kv_cache.test_cached_attention --aie
+Initializing graph dut...
+Resetting cores of graph dut...
+Configuring DMAs of graph dut...
+Configuring PL-Interface for graph dut...
+Set 10 iterations for the core(s) of graph dut
+Enabling core(s) of graph dut
+Waiting for core(s) of graph dut to finish execution ...
+core(s) are done executing
+AIE4ML_LATENCY_START_CC 6226
+Waiting for core(s) of graph dut to finish execution ...
+core(s) are done executing
+Exiting!
+Cores are done executing but the simulation will run for some more cycles to allow PLIO to be flushed
+generate profile data for all cores
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_7.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_7.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_7.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_8_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_8_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_8_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_8_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_8.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_8.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_8.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_8.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_7.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_7.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_10.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_10.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_10.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_10.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_9.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_9.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_9.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_9.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_8.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_8.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_8.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_8.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_9.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_9.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_9.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_9.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_0_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_0_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_0_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_0_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_1_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_1_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_1_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_1_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_2_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_2_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_2_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_2_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_10.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_10.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_10.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_3_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_3_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_3_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_3_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_7_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_7_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_7_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_7_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+generate profile data for all cores
+Stopping Simulator.
+
+Info: /OSCI/SystemC: Simulation stopped by user.
+--------------------------------------------------------------------------------
+| Intf Type   | Port Name                          | Type  | Throughput(MBps)  |
+--------------------------------------------------------------------------------
+| plio        | PLIO_ifm_0                         | IN    | 1339.33           |
+|             | PLIO_ifm_1                         | IN    | 1339.33           |
+|             | PLIO_ifm_2                         | IN    | 1339.33           |
+|             | PLIO_ifm_3                         | IN    | 1339.33           |
+|             | PLIO_ifm_4                         | IN    | 1127.99           |
+|             | PLIO_ifm_5                         | IN    | 1128.08           |
+|             | PLIO_ifm_6                         | IN    | 1127.82           |
+|             | PLIO_ifm_7                         | IN    | 1127.79           |
+|             | PLIO_ifm_8                         | IN    | 6250.00           |
+|             | PLIO_ifm_9                         | IN    | 6250.00           |
+|             | PLIO_ifm_10                        | IN    | 6250.00           |
+|             | PLIO_ifm_11                        | IN    | 6250.00           |
+|             | PLIO_ofm_0                         | OUT   | 363.82            |
+|             | PLIO_ofm_1                         | OUT   | 363.82            |
+|             | PLIO_ofm_2                         | OUT   | 363.82            |
+|             | PLIO_ofm_3                         | OUT   | 363.82            |
+aiesimulator_output/data/y_p0.txt
+aiesimulator_output/data/y_p2.txt
+aiesimulator_output/data/y_p3.txt
+aiesimulator_output/data/y_p1.txt
+IP-INFO: deleting ip PSIP_ps_i28 
+IP-INFO: deleting packet ip 
+IP-INFO: deleting packet ip 
+IP-INFO: deleting packet ip 
+IP-INFO: deleting packet ip 
+IP-INFO: deleting packet ip 
+IP-INFO: deleting packet ip 
+IP-INFO: deleting packet ip 
+IP-INFO: deleting packet ip 
+IP-INFO: deleting packet ip 
+IP-INFO: deleting packet ip 
+IP-INFO: deleting packet ip 
+IP-INFO: deleting packet ip 
+IP-INFO: deleting packet ip 
+IP-INFO: deleting packet ip 
+IP-INFO: deleting packet ip 
+IP-INFO: deleting packet ip 
+[INFO] : Simulation Finished, Sim result: 0 Total Simulation time 40223201 ps, Wall clock time 53.39 s 
+AIEMLsim feature license is released.
+aie predict wall time (includes host/build overhead): 54.73 s
+aie: max code diff=0, mismatches=0/40960
+First latency is reset/one-key prefill; stage profiles average all 10 calls.
+==============================================================================
+  aie4ml  |  AIE project report
+  /workspace/eda/aie4ml/experiments/kv_cache/build
+==============================================================================
+  3 ops on 12 AIE tiles, 0 memtile buffers
+  Device: xcve2802-vsvh1760-2MP-e-S (AIE-ML), AIE clock: 1.25 GHz
+  Design search (throughput): 12 tiles of 16, 0 legs through a memory tile
+
+Latency  (first input beat to output complete; excludes start-up and initial weight initialization)
+    latency               6,510 cc       5,208.0 ns   first invocation
+      compute             7,748 cc       6,198.4 ns   average stage costs, 3 stages; not first-sample decomposition
+      data move             n/a   (requires matching per-invocation measurements)
+
+Throughput  (steady state)
+    output interval        3,881 cc      3,104.9 ns   avg (3,065.6 min)
+    sample rate           0.322 MS/s   sustained, one sample per interval
+
+Per-stage cost
+    op                         kernel                 tiles   cc/iter        ns   busy  prog B
+    masked_softmax_aie         masked_softmax_kernel      4     3,666   2,932.8  91.2%   1,872
+    cached_qk_aie              cached_qk_kernel           4     3,171   2,536.8  88.4%   3,392
+    cached_value_product_aie   cached_value_product_kernel     4       911     728.8  22.1%   1,776
+
+    by kernel class
+        masked_softmax_kernel      3,666 cc    2,932.8 ns   47.3%
+        cached_qk_kernel           3,171 cc    2,536.8 ns   40.9%
+        cached_value_product_kernel       911 cc      728.8 ns   11.8%
+
+PLIO throughput
+    PLIO_ifm_0       IN      1339.33 MBps
+    PLIO_ifm_1       IN      1339.33 MBps
+    PLIO_ifm_2       IN      1339.33 MBps
+    PLIO_ifm_3       IN      1339.33 MBps
+    PLIO_ifm_4       IN      1127.99 MBps
+    PLIO_ifm_5       IN      1128.08 MBps
+    PLIO_ifm_6       IN      1127.82 MBps
+    PLIO_ifm_7       IN      1127.79 MBps
+    PLIO_ifm_8       IN      6250.00 MBps
+    PLIO_ifm_9       IN      6250.00 MBps
+    PLIO_ifm_10      IN      6250.00 MBps
+    PLIO_ifm_11      IN      6250.00 MBps
+    PLIO_ofm_0       OUT      363.82 MBps
+    PLIO_ofm_1       OUT      363.82 MBps
+    PLIO_ofm_2       OUT      363.82 MBps
+    PLIO_ofm_3       OUT      363.82 MBps
+
+Memory high-water (worst core)
+    program     3,392 /  16,384 B   20.7%  across 12 cores
+    stack         256 /   1,024 B   25.0%  across 12 cores
+    heap          720 /     613 B  117.5%  across 12 cores
+Invocation group reset keys completion_ns interval_ns
+1 0 1 1 6454.4 None
+2 0 0 2 9520.0 3065.6000000000004
+3 0 0 3 12787.2 3267.2000000000007
+4 0 0 3 15875.2 3088.0
+5 0 0 3 18963.2 3088.0
+6 0 0 3 22048.0 3084.7999999999993
+7 0 0 3 25136.0 3088.0
+8 0 0 3 28224.0 3088.0
+9 0 0 3 31312.0 3088.0
+10 0 0 3 34396.8 3084.800000000003
+Full-history output spacing: n=7, mean=3087.086 ns, min=3084.800 ns, max=3088.000 ns
+Prerecorded QKV throughput; not autoregressive feedback latency.
