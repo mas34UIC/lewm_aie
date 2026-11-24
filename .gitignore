@@ -7,3 +7,5 @@ src/aie4ml.egg*
 .venv/*
 experiments/*/*/
 uv.lock
+AGENTS.md
+docs/

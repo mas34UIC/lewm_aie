@@ -1,0 +1,73 @@
+[INFO] : Simulation Finished, Sim result: 0 Total Simulation time 119610400 ps, Wall clock time 676.51 s 
+AIEMLsim feature license is released.
+aiesim / NumPy layer_output: max code diff=1, mismatches=150/23040, saturation=0/23040
+==============================================================================
+  aie4ml  |  AIE project report
+  /workspace/eda/aie4ml/experiments/layer/experiments/conditional_block/conditional_layer_output
+==============================================================================
+  14 ops on 137 AIE tiles, 11 memtile buffers (140,800 B)
+  Device: xcve2802-vsvh1760-2MP-e-S (AIE-ML), AIE clock: 1.25 GHz
+  Design search (throughput): 137 tiles of 160, 9 legs through a memory tile
+
+Latency  (first input beat to output complete; excludes start-up and initial weight initialization)
+    latency              43,308 cc      34,646.4 ns   per sample, with samples at least one output interval apart
+      compute            25,947 cc      20,757.6 ns   critical path, 14 stages
+      data move          17,361 cc      13,888.8 ns   40.1% memtile/DMA/lock etc.
+
+Throughput  (steady state)
+    output interval        9,608 cc      7,686.8 ns   avg (7,683.2 min)
+    sample rate           0.130 MS/s   sustained, one sample per interval
+    compute rate       4,930.06 GOP/s    37,896,192 ops/inference
+
+Per-stage cost
+    op                         kernel                 tiles   cc/iter        ns   busy  prog B
+    attn_softmax_causal_softmax_aie causal_softmax_kernel      4     9,552   7,641.6  82.8%   2,464
+    attn_qk_scores_aie         qk_scores_kernel           4     5,265   4,212.0  52.0%   2,288
+    qkv_aie                    dense_middle              48     2,625   2,100.0  91.0%   2,288
+    mlp_fc2_aie                dense_last                24     2,122   1,697.6  16.5%   1,536
+    output_projection_aie      dense_last                12     1,574   1,259.2  13.1%   1,584
+    mlp_fc1_aie                dense_last                24     1,413   1,130.4  11.3%   1,760
+    norm2_aie                  layernorm_i8_tiled         3     1,015     812.0   8.3%   1,632
+    norm1_aie                  layernorm_i8_tiled         3     1,015     812.0  89.2%   2,736
+    qkv_repack_aie             qkv_repack_kernel          3       398     318.4   5.5%   1,552
+    attn_pv_value_product_aie  value_product_kernel       4       312     249.6   2.7%   1,440
+    dynamic_affine_add_residual_msa_aie dynamic_affine_kernel      1       236     188.8   1.9%   1,248
+    dynamic_affine_add_residual_mlp_aie dynamic_affine_kernel      1       236     188.8   1.8%   1,584
+    dynamic_affine_add_mod_mlp_aie dynamic_affine_kernel      3        92      73.6   0.8%   1,584
+    dynamic_affine_add_mod_msa_aie dynamic_affine_kernel      3        92      73.6   8.0%   1,264
+
+    by kernel class
+        causal_softmax_kernel      9,552 cc    7,641.6 ns   36.8%
+        qk_scores_kernel           5,265 cc    4,212.0 ns   20.3%
+        dense_last                 5,109 cc    4,087.2 ns   19.7%
+        dense_middle               2,625 cc    2,100.0 ns   10.1%
+        layernorm_i8_tiled         2,030 cc    1,624.0 ns    7.8%
+        dynamic_affine_kernel        656 cc      524.8 ns    2.5%
+        qkv_repack_kernel            398 cc      318.4 ns    1.5%
+        value_product_kernel         312 cc      249.6 ns    1.2%
+
+PLIO throughput
+    PLIO_ifm_0       IN      1076.23 MBps
+    PLIO_ifm_1       IN      1076.23 MBps
+    PLIO_ifm_2       IN      1076.23 MBps
+    PLIO_ifm_3       IN      1057.85 MBps
+    PLIO_ifm_4       IN      1059.25 MBps
+    PLIO_ifm_5       IN      1059.72 MBps
+    PLIO_ifm_6       IN      1059.25 MBps
+    PLIO_ifm_7       IN      1059.37 MBps
+    PLIO_ifm_8       IN      1059.37 MBps
+    PLIO_ifm_9       IN       282.55 MBps
+    PLIO_ifm_10      IN       282.54 MBps
+    PLIO_ifm_11      IN        92.68 MBps
+    PLIO_ifm_12      IN        92.67 MBps
+    PLIO_ifm_13      IN        92.68 MBps
+    PLIO_ifm_14      IN        92.68 MBps
+    PLIO_ifm_15      IN        92.67 MBps
+    PLIO_ifm_16      IN        92.68 MBps
+    PLIO_ifm_17      IN       260.78 MBps
+    PLIO_ofm_0       OUT      330.86 MBps
+
+Memory high-water (worst core)
+    program     2,736 /  16,384 B   16.7%  across 137 cores
+    stack         160 /   2,048 B    7.8%  across 137 cores
+    heap       26,640 /     613 B  4345.8%  across 137 cores
