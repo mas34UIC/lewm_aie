@@ -1,0 +1,19 @@
+{% set P = L.op_impl.parameters %}
+{% from 'variants/placement.jinja' import buffer_locations %}
+// One lane kernel retains two groups of two K/V tokens and computes one query.
+struct {{L.struct_name}} {
+  using qkv_t = {{P.precision.qkv.c_type}};
+  using result_t = {{P.precision.output.c_type}};
+  static constexpr int CAS_NUM = {{P.parallelism.cas_num}};
+  static constexpr int CAS_LENGTH = {{P.parallelism.cas_length}};
+  static constexpr int CACHE_BYTES = {{P.cache_bytes_per_kernel}};
+  static constexpr int32_t BIAS[48] = { {{ P.bias_codes | join(", ") }} };
+  // Round-to-even, unsigned Q15 values for exp(-gap / 16).
+  // exp(0) = 32768. The maximum gap between two int8 scores is 255.
+  static constexpr uint16_t EXP_LUT[256] = { {{ P.exp_lut | join(', ') }} };
+{{ buffer_locations('IN1_BUFFER_LOCATIONS', P.buffer_locations | selectattr('port_group', 'equalto', 'in1') | list) }}
+{{ buffer_locations('IN2_BUFFER_LOCATIONS', P.buffer_locations | selectattr('port_group', 'equalto', 'in2') | list) }}
+{{ buffer_locations('OUT1_BUFFER_LOCATIONS', P.buffer_locations | selectattr('port_group', 'equalto', 'out1') | list) }}
+  static constexpr int col_placement = {{L.placement.col}};
+  static constexpr int row_placement = {{L.placement.row}};
+};
