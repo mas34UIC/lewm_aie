@@ -6,6 +6,7 @@ from aie4ml.frontends.onnx import from_onnx
 from aie4ml.onnx_ops.cached_attention import make_cached_attention_model
 from .reference import CachedAttention, quantize_relative_bias, window_reference
 
+ITERS = 10
 
 def stimulus():
     rng = np.random.default_rng(731)
@@ -52,7 +53,7 @@ def main():
     bias,feeds,expected=stimulus()
     validate_controls(feeds['control'])
     model=from_onnx(make_cached_attention_model(bias),
-        {'Part':'xilinx_vek280_base','AIEConfig':{'Iterations':len(expected),'MaxTiles':8,'Optimize':'throughput'},
+        {'Part':'xilinx_vek280_base','AIEConfig':{'Iterations':ITERS,'MaxTiles':8,'Optimize':'throughput'},
          'LayerDirectives':{}},output_dir=str(Path('experiments/kv_cache/build')),project_name='cached_attention')
     assert [n.op_type for n in model.context.ir.logical.nodes]==['cached_attention']
     print(f'Reference and importer passed: {len(expected)} invocations, output {expected.shape}')
