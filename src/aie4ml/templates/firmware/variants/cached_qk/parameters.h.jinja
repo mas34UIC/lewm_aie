@@ -1,0 +1,17 @@
+{% set P = L.op_impl.parameters %}
+{% from 'variants/placement.jinja' import buffer_locations %}
+struct {{L.struct_name}} {
+ static constexpr int CAS_NUM=4;
+ using in1_t = {{P.precision.in1.c_type}};
+{{ buffer_locations('IN1_BUFFER_LOCATIONS', P.buffer_locations | selectattr('port_group', 'equalto', 'in1') | list) }}
+ using in2_t = {{P.precision.in2.c_type}};
+{{ buffer_locations('IN2_BUFFER_LOCATIONS', P.buffer_locations | selectattr('port_group', 'equalto', 'in2') | list) }}
+ using out1_t = {{P.precision.out1.c_type}};
+{{ buffer_locations('OUT1_BUFFER_LOCATIONS', P.buffer_locations | selectattr('port_group', 'equalto', 'out1') | list) }}
+ using out2_t = {{P.precision.out2.c_type}};
+{{ buffer_locations('OUT2_BUFFER_LOCATIONS', P.buffer_locations | selectattr('port_group', 'equalto', 'out2') | list) }}
+ static constexpr int32_t BIAS[48]={ {{P.bias_codes|join(", ")}} };
+ static constexpr uint16_t EXP_LUT[256]={ {{P.exp_lut|join(", ")}} };
+ static constexpr int col_placement={{L.placement.col}};
+ static constexpr int row_placement={{L.placement.row}};
+};

@@ -151,95 +151,92 @@ The first hardware test should run reset/warm-up/decode/interleaving in one
 simulator process. Restarting simulation between tokens cannot test persistent
 kernel state. The custom operation is now registered; see the implementation details below.
 
-## Run on the VM or workstation
+## Modular implementation (default)
 
-From the repository root, with NumPy installed:
+Three separate ONNX builders, handlers, registered families, and ADF/C++ kernels:
+`cached_qk`, `masked_softmax`, `cached_value_product`. The standalone builder
+composes them; `--fused` selects the original scalar baseline. Generation resolves
+to 12 tiles (four lanes per stage), with MaxTiles=16.
+
+QKV `[4,3072]` int8 2^-4 fans out to QK and P×V. QK emits scores `[4,48]`
+int8 2^-4 and a raw int32 `[4,4]` descriptor `[group,reset,old_count,valid_count]`.
+The descriptor fans out to softmax and P×V. Softmax emits `[4,48]` uint8 2^-8;
+P×V emits `[4,1024]` int8 2^-4. Relative bias is added before score shift 7;
+P×V rounds only after summation at shift 8. Invalid score slots are explicitly
+excluded from softmax and their probabilities are zero.
+
+QK owns K history and authoritative lengths; P×V owns V history. Each stateful
+lane has a concrete registered 4096-byte array `[group,head,history,channel]`,
+pinned to bank 2. Descriptor ordering determines V history selection and reset;
+old_count=0 excludes stale bytes without clearing. Total cache payload remains
+32 KiB. Input commands are host-validated; invalid device descriptors assert.
+Cross-lane consistency remains a caller obligation. No asynchronous epoch protocol.
+
+QK and P×V use AIE vector arithmetic and vector cache copies. Masked softmax and
+the existing causal-softmax wrapper share `attention_common/softmax.h`: one Q23
+reciprocal division per row, exact quotient correction and nearest-even rounding.
+A single valid probability saturates to 255, not 256.
+
+## Ten-invocation workloads
+
+`ITERS=10` controls AIEConfig, inputs and expected outputs together. Seed 731,
+nonzero relative biases, exact agreement on all 40,960 output codes. All tokens
+run within one simulator process so cache state persists.
+
+- Default `--workload performance`: group 0 reset once, then nine continuations.
+  First two calls have 1 and 2 keys; calls 3–10 have 3 keys. Report completion
+  times for all calls and seven intervals between full-history outputs.
+- `--workload regression`: groups 0/1 reset, both warm up, group 0 evicts,
+  group 0 resets, group 1 continues, group 0 resumes. This tests state isolation
+  and reuse, not sustained throughput. Longer sequences remain in NumPy tests.
+
+Completion means all four output lanes have completed. This measures prerecorded
+QKV pipeline throughput, not a live autoregressive feedback loop. First-output
+latency is one-key/reset prefill; ordinary stage profiles average all ten calls.
+Average stage cycles are never subtracted from first-invocation latency.
+`--trace` collects diagnostic events; the generic timeline currently describes
+sample 0, not every decode invocation. Full-history *stage* latency requires
+analysis of those returned events; full-history output spacing is reported now.
+`--no-profile` disables function profiling; keep profiling for bottleneck diagnosis.
+The harness prints predict-call wall time including host/build overhead; the
+simulator's own wall-time line remains the simulation-only measurement.
+
+## Checks and commands
+
+VM-safe:
 
 ```bash
-python3 -m unittest experiments.kv_cache.test_reference -v
-```
-
-Use the project's uv environment, including its declared ONNX extras:
-
-```bash
-uv sync --extra onnx
-uv run --extra onnx python -m unittest experiments.kv_cache.test_reference experiments.kv_cache.test_frontend -v
+uv run --extra onnx python -m unittest experiments.kv_cache.test_reference experiments.kv_cache.test_frontend experiments.kv_cache.test_modules -v
 uv run --extra onnx python -m experiments.kv_cache.test_cached_attention --write
 ```
 
-Validation on this VM: 15 tests passed; the standalone graph resolves and emits
-on four AIE tiles. Generation is not Vitis compilation or proof of bank/legal
-kernel placement. Generated projects live under ignored `experiments/kv_cache/build/`.
-The earlier temporary NumPy environment is no longer required.
+19 tests pass, including both generated modular workloads and host C++ execution
+of the shared softmax helper against exact division for all 256×256 score-gap
+pairs and each valid count. This does not compile AIE vector intrinsics.
 
-## Implemented graph and kernel
-
-`LeWMCachedAttention` has QKV and control inputs and one attention output.
-QKV/output use the table above. Bias is a compile-time 48-element int32 node
-attribute in head/distance order. The importer rejects incompatible scales,
-shapes, raw-control types, and bias ranges. The integrated builder accepts an
-existing QDQ view; the standalone builder adds its input DQ.
-
-Control is raw int32 `[4,2]`, columns `[group, reset_before_this_token]`.
-Group and reset are each 0 or 1. All lanes receive the same command. Every
-new group must first be reset; a reset invocation also processes its supplied
-new token. The Python harness validates the complete command sequence before
-simulation. Each kernel bounds-checks its own command and requires reset;
-invalid commands assert and, if assertions are disabled, emit zeros without
-accessing invalid cache storage. There is no status output or epoch protocol.
-Cross-lane agreement is a caller obligation, checked by the harness.
-
-Four lane kernels each own an 8192-byte registered mutable array reference:
-`[group=2][K/V=2][head=16][history=2][channel=64]`. ADF constrains this array to
-bank 2. Length and initialized flags are kernel members, independent per lane
-and per graph instance. Control is a single buffer in bank 1; QKV and outputs
-use the existing neighboring ping/pong convention. Cache reads finish before
-append/eviction; no cache bytes pass through PLIO each step. Total retained
-cache payload is 32 KiB across the four kernels.
-
-The scalar C++ implementation prioritizes correctness. It preserves integer
-score rounding after bias, LUT probabilities, and one final P*V rounding.
-No speedup or program-memory fit is claimed before Vitis validation. Internal
-score/probability traces are available in Python; the hardware ABI currently
-exposes only attention values. The `stateful` metadata records semantics;
-this is a custom stateful operator, not an ORT-executable standard ONNX graph.
-
-The 19-invocation stimulus uses seed 731, nonzero relative biases, both groups,
-repeated eviction, and reset/reuse of group zero while group one continues.
-Each Python result is also checked against the cache-free window oracle.
-Simulator output is reshaped to `[19,4,1024]` and all 77,824 codes must match
-exactly. A simulator is launched once for the whole sequence, preserving state.
-Calling the x86 and AIE commands separately creates fresh state for each run.
-
-## Workstation commands and evidence to return
-
-From the repository root inside the installed Vitis environment:
+Workstation (Vitis environment), first x86 then AIE:
 
 ```bash
 uv run --extra onnx python -m experiments.kv_cache.test_cached_attention --x86
+uv run --extra onnx python -m experiments.kv_cache.test_cached_attention --x86 --workload regression
 uv run --extra onnx python -m experiments.kv_cache.test_cached_attention --aie
+uv run --extra onnx python -m experiments.kv_cache.test_cached_attention --aie --workload regression
 ```
 
-Run x86 first. Return the first compiler diagnostic if either build fails;
-otherwise return both code-difference summaries and the AIE report. In
-particular, verify registered-array bank placement, persistent state across
-invocations, program/stack usage, and output interval. The AIE4ML four-tile
-result does not validate those Vitis properties. Neither simulation has been
-run on this VM. Shared-prefix snapshots and live autoregressive feedback are
-not part of this standalone boundary.
+Return first compiler diagnostics on failure; otherwise numerical summaries,
+per-stage report, workload timing table and simulator wall-time line. Vitis must
+verify vector legality, multi-output/fanout placement, registered arrays, memory
+usage, and performance. Build trees stay ignored under `experiments/kv_cache/build/`.
 
-### Vitis 2026.1.1 constructor-wrapper fix
+## Measured baseline versus pending modular results
 
-The first workstation x86 compile (`log`, November 24) failed in generated
-`app_kernels.cpp`: all four constructor wrappers used `dummyRef<void>()`,
-which cannot form a reference to void. The failure occurred before simulation.
-The source now gives the registered cache array and constructor a concrete
-`int8_t (&)[8192]` type, guarded by a configuration static assertion. Graph
-construction supplies zero initial values with `std::vector<int8_t>`, following
-UG1603 v2026.1, C++ Kernel Class Support, pages 248–250. ADF owns the resulting
-per-kernel arrays; the existing `param[0]` bank-2 constraint remains.
+`results.txt` is the original **19-call fused scalar** AIE run: exact 77,824 codes,
+120,150 average kernel cycles, 122,779 average output-interval cycles (98.223 µs),
+59.682 µs first-output latency, 1740.55 s simulator wall time. It verifies the
+concrete array-reference constructor workaround and state persistence. The mixed
+workload interval is not a steady decode benchmark.
 
-Python generation regressions check this constructor handoff, and all 15
-reference/frontend tests pass. This does not replace a workstation recompile.
-Rerun the same `--x86` command after updating source: the harness calls
-`write()` before compilation, so it refreshes generated kernel files itself.
+The new modular kernels have passed VM reference/import/generation checks only.
+No modular Vitis compile, numerical result or speedup is claimed. Shared-prefix
+restore, whole-block integration, trained-model validation, and live feedback are
+not implemented by this boundary.

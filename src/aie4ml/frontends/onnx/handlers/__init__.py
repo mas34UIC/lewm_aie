@@ -6,3 +6,9 @@ from .. import quantize  # noqa: F401 - registers QuantizeLinear/DequantizeLinea
 from . import activation, conv, elementwise, matmul, norm, pool, tensor, qk_scores, causal_softmax, value_product, qkv_repack  # noqa: F401
 
 from . import cached_attention  # noqa: F401
+
+from . import cached_qk
+
+from . import masked_softmax
+
+from . import cached_value_product

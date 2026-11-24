@@ -699,14 +699,8 @@ def report(model_or_path) -> 'Report':
             critical['estimated_stages'] = len(estimated)
         report['critical_path'] = critical
         first = (latency or {}).get('latency_cc')
-        if critical and first:
-            # A residual, not a measurement: end-to-end minus the kernel work on the critical path.
-            report['latency_split'] = {
-                'total_cc': first,
-                'compute_cc': critical['cycles'],
-                'data_movement_cc': first - critical['cycles'],
-                'data_movement_pct': round(100.0 * (first - critical['cycles']) / first, 1),
-            }
+        # Average stage costs cannot decompose first-invocation latency,
+        # especially for stateful kernels with warm-up/reset workloads.
 
     first = (latency or {}).get('latency_cc')
     if report['timeline'] and first:
@@ -783,7 +777,7 @@ def format_report(report: Dict[str, Any]) -> str:
         if first_cc is not None:
             add(
                 f'    latency        {first_cc:12,d} cc  {ns(first_cc):12,.1f} ns   '
-                'per sample, with samples at least one output interval apart'
+                'first invocation'
             )
         else:
             add('    latency               n/a   (not measured: see Not collected)')
@@ -795,16 +789,19 @@ def format_report(report: Dict[str, Any]) -> str:
             stages = f'{len(critical["chain"])} stages' + (f', {estimated} estimated' if estimated else '')
             add(
                 f'      compute      {approx(critical["cycles"], estimated, 12)} cc  '
-                f'{ns(critical["cycles"]):12,.1f} ns   critical path, {stages}'
+                f'{ns(critical["cycles"]):12,.1f} ns   average stage costs, {stages}; not first-sample decomposition'
             )
         if split and split['data_movement_cc'] < 0:
             # A stream kernel emits its first rows before it finishes, so the residual has no meaning.
-            add('      data move             n/a   (output streams out before the kernel finishes)')
+            add('      data move             n/a   (timing scopes overlap or differ)')
         elif split:
             add(
                 f'      data move    {approx(split["data_movement_cc"], estimated, 12)} cc  '
                 f'{ns(split["data_movement_cc"]):12,.1f} ns   {split["data_movement_pct"]}% memtile/DMA/lock etc.'
             )
+
+    if first_cc is not None and not split:
+        add('      data move             n/a   (requires matching per-invocation measurements)')
 
     timeline = report.get('timeline') or []
     if timeline:

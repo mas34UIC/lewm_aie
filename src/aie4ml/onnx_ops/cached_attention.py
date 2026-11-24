@@ -30,12 +30,20 @@ def build_cached_attention_onnx(nodes, initializers, value_infos, *, src, contro
     return dst
 
 
-def make_cached_attention_model(bias_q):
+def make_cached_attention_model(bias_q, *, modular=True):
     nodes, initializers, infos = [], [], []
     initializers.extend([numpy_helper.from_array(np.float32(2**-4), 'qkv_scale'),
                          numpy_helper.from_array(np.int8(0), 'qkv_zero')])
     nodes.append(helper.make_node('DequantizeLinear', ['qkv_q','qkv_scale','qkv_zero'], ['qkv']))
-    out = build_cached_attention_onnx(nodes, initializers, infos, src='qkv', control='control', bias_q=bias_q)
+    if modular:
+        from .cached_qk import build_cached_qk_onnx
+        from .masked_softmax import build_masked_softmax_onnx
+        from .cached_value_product import build_cached_value_product_onnx
+        scores, descriptor = build_cached_qk_onnx(nodes, initializers, infos, src='qkv', control='control', bias_q=bias_q, prefix='cached_qk')
+        probabilities = build_masked_softmax_onnx(nodes, initializers, infos, src=scores, descriptor=descriptor, prefix='masked_softmax')
+        out = build_cached_value_product_onnx(nodes, initializers, infos, src='qkv', probabilities=probabilities, descriptor=descriptor, prefix='cached_value_product')
+    else:
+        out = build_cached_attention_onnx(nodes, initializers, infos, src='qkv', control='control', bias_q=bias_q)
     graph = helper.make_graph(nodes, 'cached_attention', [
         helper.make_tensor_value_info('qkv_q', TensorProto.INT8, [4,3072]),
         helper.make_tensor_value_info('control', TensorProto.INT32, [4,2]),

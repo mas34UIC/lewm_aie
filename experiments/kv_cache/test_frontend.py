@@ -13,15 +13,15 @@ from .test_cached_attention import stimulus, validate_controls
 class CachedFrontendTests(unittest.TestCase):
     def lower(self, graph, directory):
         return from_onnx(graph, {'Part':'xilinx_vek280_base',
-                         'AIEConfig':{'Iterations':19,'MaxTiles':8},'LayerDirectives':{}},
+                         'AIEConfig':{'Iterations':10,'MaxTiles':8},'LayerDirectives':{}},
                          output_dir=directory,project_name='cached_test')
 
     def test_registration_precision_and_generated_state(self):
         bias, feeds, expected = stimulus()
         validate_controls(feeds['control'])
-        self.assertEqual(expected.shape,(19,4,1024))
+        self.assertEqual(expected.shape,(10,4,1024))
         with tempfile.TemporaryDirectory() as directory:
-            model=self.lower(make_cached_attention_model(bias),directory)
+            model=self.lower(make_cached_attention_model(bias, modular=False),directory)
             node=model.context.ir.logical.nodes[0]
             self.assertEqual(node.op_type,'cached_attention')
             self.assertTrue(node.metadata['stateful'])
@@ -47,7 +47,7 @@ class CachedFrontendTests(unittest.TestCase):
     def test_rejects_control_dtype_and_qkv_scale(self):
         bias,_,_=stimulus()
         for change in ('control','scale'):
-            graph=make_cached_attention_model(bias)
+            graph=make_cached_attention_model(bias, modular=False)
             if change=='control':
                 graph.graph.input[1].type.tensor_type.elem_type=TensorProto.INT8
             else:
@@ -60,7 +60,7 @@ class CachedFrontendTests(unittest.TestCase):
     def test_bias_validation(self):
         for bias in (np.zeros((16,3),np.float32),np.zeros((3,16),np.int32),
                      np.full((16,3),2**31-1,np.int32)):
-            with self.assertRaises(ValueError): make_cached_attention_model(bias)
+            with self.assertRaises(ValueError): make_cached_attention_model(bias, modular=False)
 
     def test_control_validation(self):
         _,feeds,_=stimulus()

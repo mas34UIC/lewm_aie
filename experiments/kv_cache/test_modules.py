@@ -1,0 +1,76 @@
+"""Modular interfaces, workload timing, and shared C++ arithmetic checks."""
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+import numpy as np
+from aie4ml.frontends.onnx import from_onnx
+from aie4ml.onnx_ops.cached_attention import make_cached_attention_model
+from .test_cached_attention import stimulus, validate_controls, ITERS
+from .timing import summarize
+
+class ModuleTests(unittest.TestCase):
+    def test_workloads_and_generation(self):
+        for workload in ('performance','regression'):
+            bias,feeds,expected=stimulus(workload)
+            self.assertEqual(expected.shape,(ITERS,4,1024))
+            validate_controls(feeds['control'])
+            with tempfile.TemporaryDirectory() as directory:
+                model=from_onnx(make_cached_attention_model(bias),{'Part':'xilinx_vek280_base',
+                    'AIEConfig':{'Iterations':ITERS,'MaxTiles':16},'LayerDirectives':{}},output_dir=directory)
+                self.assertEqual([n.op_type for n in model.context.ir.logical.nodes],['cached_qk','masked_softmax','cached_value_product'])
+                descriptor=model.context.ir.logical.nodes[0].outputs[1]
+                self.assertEqual(descriptor.precision.width,32)
+                self.assertEqual(len(descriptor.consumers),2)
+                model.write();model.write_inputs(feeds,quantize_in=False)
+                params=(Path(directory)/'src/parameters.h').read_text()
+                self.assertIn('out2_t = int32',params)
+
+    def test_report_scopes(self):
+        from aie4ml.report import format_report
+        text=format_report({'project':'test','aie_clock_ghz':1.25,
+            'latency':{'latency_cc':100},
+            'critical_path':{'cycles':200,'chain':['qk']}})
+        self.assertIn('not first-sample decomposition',text)
+        self.assertIn('requires matching per-invocation measurements',text)
+        self.assertNotIn('output streams out',text)
+
+    def test_timing(self):
+        _,feeds,_=stimulus()
+        rows,intervals=summarize(np.arange(10)*100,feeds['control'])
+        self.assertEqual([r['valid'] for r in rows],[1,2]+[3]*8)
+        self.assertEqual(intervals,[100]*7)
+        _,feeds,_=stimulus('regression')
+        rows,_=summarize(np.arange(10)*100,feeds['control'])
+        self.assertEqual([r['valid'] for r in rows],[1,1,2,2,3,3,3,1,3,2])
+        with self.assertRaises(ValueError): summarize([1],feeds['control'])
+
+    @unittest.skipUnless(shutil.which('g++'),'host C++ compiler unavailable')
+    def test_actual_shared_softmax_cpp(self):
+        # Execute the actual header on the host, with exhaustive sorted score gaps.
+        header=Path('src/aie4ml/templates/nnet_utils/attention_common/softmax.h').resolve()
+        lut=','.join(str(round(32768*np.exp(-g/16))) for g in range(256))
+        source='''#include <cassert>
+#include "HEADER"
+int main() {
+ const uint16_t lut[256]={LUT};
+ for(int valid=1;valid<=3;++valid) for(int a=0;a<256;++a) for(int b=0;b<256;++b) {
+   int8_t s[3]={127,int8_t(127-a),int8_t(127-b)}; uint8_t out[3];
+   lewm_softmax_row(s,out,valid,lut);
+   unsigned weights[3]={lut[0],lut[a],lut[b]},den=0;
+   for(int k=0;k<valid;++k) den+=weights[k];
+   for(int k=0;k<valid;++k) {
+     unsigned n=weights[k]*256u,q=n/den,r=n%den;
+     if(2*r>den || (2*r==den && (q&1))) ++q;
+     assert(out[k]==(q>255?255:q));
+   }
+ }
+}'''.replace('HEADER',str(header)).replace('LUT',lut)
+        with tempfile.TemporaryDirectory() as d:
+            cpp=Path(d)/'test.cpp';cpp.write_text(source)
+            exe=Path(d)/'test'
+            subprocess.run(['g++','-std=c++17','-O2',str(cpp),'-o',str(exe)],check=True)
+            subprocess.run([str(exe)],check=True)
+
+if __name__=='__main__': unittest.main()
