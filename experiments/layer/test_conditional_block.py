@@ -34,6 +34,7 @@ import onnxruntime as ort
 
 C, T, D, H, DH = 4, 3, 192, 16, 64
 ROWS = C * T
+ITERS = 10
 EPS = 2.0**-8
 BOUNDARIES = (
     'mod_msa', 'qkv', 'attention_values', 'attention_projection', 'post_attention',
@@ -480,7 +481,7 @@ def main() -> None:
     aie_model = from_onnx(
         model,
         {'Part': 'xilinx_vek280_base',
-         'AIEConfig': {'Iterations': 10, 'Optimize': 'throughput', 'MaxTiles': args.max_tiles, "SearchBuilds": 64, }, # "SearchBuilds": 32,
+         'AIEConfig': {'Iterations': ITERS, 'Optimize': 'throughput', 'MaxTiles': args.max_tiles, "SearchBuilds": 64, }, # "SearchBuilds": 32,
          'LayerDirectives': {'qkv': {'microtiling': {
              'microtile_m': 2, 'microtile_k': 8, 'microtile_n': 8,
          }, 'parallelism': {'cas_num': 8, 'cas_length': 6}}}
@@ -493,12 +494,12 @@ def main() -> None:
     if args.x86:
         aie_model.compile()
         actual = np.asarray(aie_model.predict(inputs, simulator='x86', quantize_in=False,
-                                              dequantize_out=False)).reshape(expected.shape)
+                                              dequantize_out=False)).reshape(ITERS, ROWS, D)
         compare(f'x86 / NumPy {args.boundary}', actual, expected, args.aie_tolerance)
     if args.aie:
         aie_model.build()
         actual = np.asarray(aie_model.predict(inputs, simulator='aie', quantize_in=False,
-                                              dequantize_out=False)).reshape(expected.shape)
+                                              dequantize_out=False)).reshape(ITERS, ROWS, D)
         compare(f'aiesim / NumPy {args.boundary}', actual, expected, args.aie_tolerance)
         print(aie_model.report())
 
