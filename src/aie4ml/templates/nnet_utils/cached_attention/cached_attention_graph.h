@@ -1,6 +1,7 @@
 #pragma once
 
 #include <adf.h>
+#include <vector>
 #include "buffer_location.h"
 #include "parameters.h"
 #include "cached_attention.h"
@@ -13,7 +14,6 @@ public:
   static constexpr int C = ConfigT::CAS_NUM;
   input_port in1[C];
   input_port in2[C];
-  alignas(32) int8_t state[C][ConfigT::CACHE_BYTES] = {};
   output_port out1[C];
   kernel kk[C];
 
@@ -34,7 +34,11 @@ public:
   cached_attention_graph()
   {
     for (int c = 0; c < C; ++c) {
-      kk[c] = kernel::create_object<cached_attention_kernel<ConfigT>>(state[c]);
+      // UG1603, C++ Kernel Class Support: vector supplies initial values for
+      // the registered array reference; ADF allocates a separate array per
+      // kernel. This is graph construction, not a runtime cache allocation.
+      kk[c] = kernel::create_object<cached_attention_kernel<ConfigT>>(
+          std::vector<int8_t>(ConfigT::CACHE_BYTES, 0));
       source(kk[c]) = "cached_attention.cpp";
       runtime<ratio>(kk[c]) = 1.0;
       connect<>(in1[c], kk[c].in[0]);

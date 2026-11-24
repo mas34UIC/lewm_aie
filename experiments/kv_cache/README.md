@@ -227,3 +227,19 @@ invocations, program/stack usage, and output interval. The AIE4ML four-tile
 result does not validate those Vitis properties. Neither simulation has been
 run on this VM. Shared-prefix snapshots and live autoregressive feedback are
 not part of this standalone boundary.
+
+### Vitis 2026.1.1 constructor-wrapper fix
+
+The first workstation x86 compile (`log`, November 24) failed in generated
+`app_kernels.cpp`: all four constructor wrappers used `dummyRef<void>()`,
+which cannot form a reference to void. The failure occurred before simulation.
+The source now gives the registered cache array and constructor a concrete
+`int8_t (&)[8192]` type, guarded by a configuration static assertion. Graph
+construction supplies zero initial values with `std::vector<int8_t>`, following
+UG1603 v2026.1, C++ Kernel Class Support, pages 248–250. ADF owns the resulting
+per-kernel arrays; the existing `param[0]` bank-2 constraint remains.
+
+Python generation regressions check this constructor handoff, and all 15
+reference/frontend tests pass. This does not replace a workstation recompile.
+Rerun the same `--x86` command after updating source: the harness calls
+`write()` before compilation, so it refreshes generated kernel files itself.

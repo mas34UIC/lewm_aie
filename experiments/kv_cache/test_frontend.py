@@ -33,6 +33,14 @@ class CachedFrontendTests(unittest.TestCase):
             self.assertIn('kk[c].param[0]',graph)
             self.assertIn('bank(tileCol, tileRow, 2)',graph)
             self.assertIn('single_buffer(kk[c].in[1])',graph)
+            # Constructor ABI regression: Vitis generated dummyRef<void>()
+            # for the dependent array-reference/raw graph-array handoff.
+            self.assertIn('std::vector<int8_t>(ConfigT::CACHE_BYTES, 0)',graph)
+            self.assertNotIn('state[c]',graph)
+            header=(Path(directory)/'src/kernels/cached_attention/cached_attention.h').read_text()
+            self.assertIn('cached_attention_kernel(int8_t (&storage)[8192])',header)
+            self.assertIn('int8_t (&state)[8192]',header)
+            self.assertIn('REGISTER_PARAMETER(state)',header)
             params=(Path(directory)/'src/parameters.h').read_text()
             self.assertIn('CACHE_BYTES = 8192',params)
 
