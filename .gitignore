@@ -9,3 +9,4 @@ experiments/*/*/
 uv.lock
 AGENTS.md
 docs/
+experiments/perf_test/
