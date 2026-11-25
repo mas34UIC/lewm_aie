@@ -50,6 +50,19 @@ class ModuleTests(unittest.TestCase):
                             self.assertIn('aie::set_rounding(aie::rounding_mode::conv_even)', cpp)
                             self.assertIn('aie::set_saturation(aie::saturation_mode::saturate)', cpp)
 
+    def test_timing_uses_layout(self):
+        from unittest.mock import patch
+        from .timing import report_workload
+        import contextlib
+        import io
+        _,feeds,_=stimulus()
+        layout={'physical':{'plan':{'io_ports':[
+            {'direction':'output','port':2,'staging':{'io_tiling_dimension':[4,192]}},
+            {'direction':'output','port':7,'staging':{'io_tiling_dimension':[4,96]}}]}}}
+        with patch('experiments.kv_cache.timing._pipeline',return_value=layout), patch('experiments.kv_cache.timing._parse_timing',return_value=list(range(10))) as parse, contextlib.redirect_stdout(io.StringIO()):
+            report_workload(Path('/unused'),feeds['control'],'performance')
+        self.assertEqual([call.args[1] for call in parse.call_args_list],[768,384])
+
     def test_report_scopes(self):
         from aie4ml.report import format_report
         text=format_report({'project':'test','aie_clock_ghz':1.25,

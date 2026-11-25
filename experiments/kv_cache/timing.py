@@ -1,6 +1,6 @@
 """Workload labels and output completion timing (not feedback latency)."""
 import numpy as np
-from aie4ml.report import _parse_timing
+from aie4ml.report import _parse_timing, _pipeline, _output_elements_per_inference
 
 
 def summarize(completions, controls):
@@ -22,9 +22,9 @@ def summarize(completions, controls):
 
 
 def report_workload(project,controls,workload):
-    paths=sorted((project/'aiesimulator_output/data').glob('y_p*.txt'))
-    if len(paths)!=4: raise ValueError('expected four candidate output ports')
-    per_port=[_parse_timing(p,1024) for p in paths]
+    sizes=_output_elements_per_inference(_pipeline(project))
+    if not sizes: raise ValueError('no output port metadata')
+    per_port=[_parse_timing(project/'aiesimulator_output/data'/f'y_p{port}.txt',size) for port,size in sorted(sizes.items())]
     if any(len(t)!=len(controls) for t in per_port): raise ValueError('unexpected output frame count')
     # Complete means all four candidate outputs have arrived.
     rows,intervals=summarize(np.max(per_port,axis=0),controls)
@@ -33,6 +33,6 @@ def report_workload(project,controls,workload):
         print(r['invocation'],r['group'],r['reset'],r['valid'],r['complete_ns'],r['interval_ns'])
     if workload=='performance':
         print(f'Full-history output spacing: n={len(intervals)}, mean={np.mean(intervals):.3f} ns, min={min(intervals):.3f} ns, max={max(intervals):.3f} ns')
-        print('Prerecorded QKV throughput; not autoregressive feedback latency.')
+        print('Prerecorded-input throughput; not autoregressive feedback latency.')
     else:
         print('Mixed state regression: intervals are not a sustained-decode measurement.')

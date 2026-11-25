@@ -36,12 +36,7 @@ def make_cached_attention_model(bias_q, *, modular=True):
                          numpy_helper.from_array(np.int8(0), 'qkv_zero')])
     nodes.append(helper.make_node('DequantizeLinear', ['qkv_q','qkv_scale','qkv_zero'], ['qkv']))
     if modular:
-        from .cached_qk import build_cached_qk_onnx
-        from .masked_softmax import build_masked_softmax_onnx
-        from .cached_value_product import build_cached_value_product_onnx
-        scores, descriptor = build_cached_qk_onnx(nodes, initializers, infos, src='qkv', control='control', bias_q=bias_q, prefix='cached_qk')
-        probabilities = build_masked_softmax_onnx(nodes, initializers, infos, src=scores, descriptor=descriptor, prefix='masked_softmax')
-        out = build_cached_value_product_onnx(nodes, initializers, infos, src='qkv', probabilities=probabilities, descriptor=descriptor, prefix='cached_value_product')
+        out = build_modular_cached_attention_onnx(nodes, initializers, infos, src='qkv', control='control', bias_q=bias_q)
     else:
         out = build_cached_attention_onnx(nodes, initializers, infos, src='qkv', control='control', bias_q=bias_q)
     graph = helper.make_graph(nodes, 'cached_attention', [
@@ -53,3 +48,14 @@ def make_cached_attention_model(bias_q, *, modular=True):
                               helper.make_operatorsetid('lewm',1)], ir_version=9)
     onnx.checker.check_model(model)
     return model
+
+
+def build_modular_cached_attention_onnx(nodes, initializers, infos, *, src, control, bias_q, prefix=""):
+    """Compose three modules from an existing QDQ view and raw control."""
+    from .cached_qk import build_cached_qk_onnx
+    from .masked_softmax import build_masked_softmax_onnx
+    from .cached_value_product import build_cached_value_product_onnx
+    scores, descriptor = build_cached_qk_onnx(nodes, initializers, infos, src=src, control=control, bias_q=bias_q, prefix=prefix+'cached_qk')
+    probabilities = build_masked_softmax_onnx(nodes, initializers, infos, src=scores, descriptor=descriptor, prefix=prefix+'masked_softmax')
+    out = build_cached_value_product_onnx(nodes, initializers, infos, src=src, probabilities=probabilities, descriptor=descriptor, prefix=prefix+'cached_value_product')
+    return out
