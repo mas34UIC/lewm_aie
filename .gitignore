@@ -12,3 +12,24 @@ docs/
 experiments/perf_test/
 
 !experiments/*/results/*.txt
+
+/experiments/autoregression_2/*
+!/experiments/autoregression_2/build/
+/experiments/autoregression_2/build/*
+!/experiments/autoregression_2/build/dense_aie_1795635091543587892/
+/experiments/autoregression_2/build/dense_aie_1795635091543587892/*
+!/experiments/autoregression_2/build/dense_aie_1795635091543587892/bounded_aiesim.log
+
+
+!/experiments/autoregression_2/build/dense_aie_1795635091543587892/aiesimulator_output/
+/experiments/autoregression_2/build/dense_aie_1795635091543587892/aiesimulator_output/*
+!/experiments/autoregression_2/build/dense_aie_1795635091543587892/aiesimulator_output/data/
+/experiments/autoregression_2/build/dense_aie_1795635091543587892/aiesimulator_output/data/*
+!/experiments/autoregression_2/build/dense_aie_1795635091543587892/aiesimulator_output/data/*.txt
+
+!experiments/autoregression_2/build/dense_aie_1795635091543587892/app.cpp
+
+!experiments/autoregression_2/build/dense_aie_1795635091543587892/src/
+experiments/autoregression_2/build/dense_aie_1795635091543587892/src/*
+!experiments/autoregression_2/build/dense_aie_1795635091543587892/src/graph_plan.h
+!experiments/autoregression_2/build/dense_aie_1795635091543587892/src/parameters.h
