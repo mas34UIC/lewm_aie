@@ -90,7 +90,7 @@ class FeedbackTests(unittest.TestCase):
             np.testing.assert_array_equal(emitted_seeds, seeds()[:3].reshape(-1))
             header = (kernel_dir/'rollout_controller.h').read_text()
             self.assertIn('input_stream<int8>* feedback, output_stream<int8>* forward', header)
-            self.assertIn('alignas(32) int8 previous[128]', header)
+            self.assertIn('alignas(32) int8 previous[ROLLOUT_ELEMENTS]', header)
             source = (kernel_dir/'rollout_controller.cpp').read_text()
             self.assertIn('#include <aie_api/aie.hpp>', source)
             self.assertIn('#include <aie_api/aie_adf.hpp>', source)

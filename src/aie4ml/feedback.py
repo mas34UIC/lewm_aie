@@ -1,6 +1,16 @@
-"""Opt-in, single-port feedback boundary for the first rollout compile gate."""
-from .simulation import IOPortLayout
+"""Opt-in feedback wiring derived from the resolved physical IO layout."""
+import numpy as np
+from .simulation import IOPortLayout, _extract_port_tile
 from .aie_types import AIEDataType
+
+
+def port_mapping(port):
+    """Physical transfer offsets -> logical flattened indices; -1 denotes padding."""
+    shape = port.numpy_boundary_shape
+    indices = np.arange(np.prod(shape), dtype=np.int32).reshape((1, *shape)) + 1
+    tile = _extract_port_tile(indices, port).reshape(-1) - 1
+    count = port.transfer_bytes // (port.dtype.width // 8)
+    return np.pad(tile, (0, count-len(tile)), constant_values=-1).tolist()
 
 
 def feedback_context(ctx):
@@ -8,21 +18,82 @@ def feedback_context(ctx):
     if config is None:
         return None
     if config.get('HistoryTokens') != 3 or int(ctx.aie_config['Iterations']) != 10:
-        raise ValueError('Feedback milestone 1 requires HistoryTokens=3 and Iterations=10')
+        raise ValueError('Feedback requires HistoryTokens=3 and Iterations=10')
     ports = ctx.ir.physical.plan['io_ports']
-    inputs = [p for p in ports if p['direction'] == 'input']
-    outputs = [p for p in ports if p['direction'] == 'output']
-    if len(inputs) != 1 or len(outputs) != 1:
-        raise ValueError('Feedback milestone 1 requires one physical input and output port')
-    layouts = [IOPortLayout(p['port'], p['tensor'], p['staging'], AIEDataType.from_dict(p['dtype']))
-               for p in (inputs[0], outputs[0])]
-    for p in layouts:
-        if (p.port != 0 or p.dtype.width != 8 or not p.dtype.signed or p.dtype.frac != 4
-                or p.numpy_boundary_shape != (4, 32) or p.numpy_tile_shape != (4, 32)
-                or any(p.logical_origin) or p.transfer_bytes != 128):
-            raise ValueError('Feedback milestone 1 requires full unpadded [4,32] int8 / 2^-4 ports')
+    names = {}
+    for direction, key in [('input', 'InputTensor'), ('output', 'OutputTensor')]:
+        available = {p['tensor'] for p in ports if p['direction'] == direction}
+        name = config.get(key)
+        if name is None and len(available) == 1:
+            name = next(iter(available))
+        if name not in available:
+            raise ValueError(f'Feedback requires an unambiguous {key}')
+        names[direction] = name
+    selected = {}
+    shape = None
+    for direction in ('input', 'output'):
+        selected[direction] = []
+        for p in sorted(ports, key=lambda x: x['port']):
+            if p['direction'] != direction or p['tensor'] != names[direction]:
+                continue
+            layout = IOPortLayout(p['port'], p['tensor'], p['staging'], AIEDataType.from_dict(p['dtype']))
+            if shape is None:
+                shape = layout.numpy_boundary_shape
+            if (shape not in ((4, 32), (4, 192)) or layout.numpy_boundary_shape != shape
+                    or layout.dtype.width != 8 or not layout.dtype.signed or layout.dtype.frac != 4):
+                raise ValueError('Feedback requires matching [4,32] or [4,192] int8 / 2^-4 boundaries')
+            mapping = port_mapping(layout)
+            if len(mapping) % 16:
+                raise ValueError('Feedback transfers must contain whole 16-byte vectors')
+            selected[direction].append({'port': p['port'], 'mapping': mapping, 'elements': len(mapping)})
+        coverage = np.zeros(np.prod(shape), dtype=int)
+        for p in selected[direction]:
+            for index in p['mapping']:
+                if index >= 0:
+                    coverage[index] += 1
+        if np.any(coverage == 0) or (direction == 'output' and np.any(coverage != 1)):
+            raise ValueError('Feedback requires complete coverage and nonoverlapping output shards')
+    elements = int(np.prod(shape))
     seeds = config.get('SeedCodes')
-    if (not isinstance(seeds, list) or len(seeds) != 384
+    if (not isinstance(seeds, list) or len(seeds) != 3*elements
             or any(type(v) is not int or not -128 <= v <= 127 for v in seeds)):
-        raise ValueError('Feedback requires 384 signed int8 SeedCodes (three [4,32] frames)')
-    return {'history_tokens': 3, 'elements': 128, 'seeds': seeds}
+        raise ValueError(f'Feedback requires {3*elements} signed int8 SeedCodes')
+    direct = all(len(selected[d]) == 1 and selected[d][0]['mapping'] == list(range(elements))
+                 for d in selected) and not config.get('ForceAdapters', False)
+    return dict(history_tokens=3, elements=elements, shape=list(shape), seeds=seeds,
+                inputs=selected['input'], outputs=selected['output'], direct=direct,
+                external_ports=[p['port'] for p in ports if p['direction']=='input' and p['tensor']!=names['input']],
+                input_tensor=names['input'], output_tensor=names['output'])
+
+
+def write_feedback_sources(directory, feedback):
+    """Generate buffer adapters with static maps, never placement coordinates."""
+    root = directory / 'src/kernels'
+    controller = root / 'rollout_controller'
+    n = feedback['elements']
+    (controller/'rollout_config.h').write_text(f'#pragma once\n#define ROLLOUT_ELEMENTS {n}\n')
+    (controller/'rollout_seeds.h').write_text('#pragma once\nalignas(32) static const int8 rollout_seeds['
+        + str(3*n) + '] = {' + ','.join(map(str, feedback['seeds'])) + '};\n')
+    if feedback['direct']:
+        return
+    target = root/'rollout_adapters'
+    target.mkdir(exist_ok=True)
+    header = '#pragma once\n#include <adf.h>\nusing namespace adf;\n'
+    source = '#include "rollout_adapters.h"\n#include <aie_api/aie.hpp>\n#include <aie_api/aie_adf.hpp>\n'
+    for i, p in enumerate(feedback['inputs']):
+        name = f'rollout_scatter_{i}'
+        signature = 'input_buffer<int8>& frame, output_stream<int8>* shard'
+        header += f'class {name} {{ public: void run({signature}); static void registerKernelClass() {{ REGISTER_FUNCTION({name}::run); }} }};\n'
+        mapping = ','.join(map(str, p['mapping']))
+        source += f'void {name}::run({signature}) {{\n static const int map[] = {{{mapping}}};\n alignas(32) int8 values[16];\n'
+        source += f' for (int i=0; i<{p["elements"]}; i+=16) {{ for (int j=0;j<16;++j) values[j] = map[i+j]<0 ? 0 : frame.data()[map[i+j]]; writeincr(shard, aie::load_v<16>(values)); }}\n}}\n'
+    args = ', '.join(f'input_buffer<int8>& shard{i}' for i in range(len(feedback['outputs'])))
+    signature = args + ', output_stream<int8>* frame'
+    header += f'class rollout_gather {{ public: void run({signature}); static void registerKernelClass() {{ REGISTER_FUNCTION(rollout_gather::run); }} }};\n'
+    source += f'void rollout_gather::run({signature}) {{\n alignas(32) int8 values[{n}];\n'
+    for i,p in enumerate(feedback['outputs']):
+        source += ' static const int map'+str(i)+'[] = {'+','.join(map(str,p['mapping']))+'};\n'
+        source += f' for(int j=0;j<{p["elements"]};++j) if(map{i}[j]>=0) values[map{i}[j]]=shard{i}.data()[j];\n'
+    source += f' for(int i=0;i<{n};i+=16) writeincr(frame,aie::load_v<16>(values+i));\n}}\n'
+    (target/'rollout_adapters.h').write_text(header)
+    (target/'rollout_adapters.cpp').write_text(source)

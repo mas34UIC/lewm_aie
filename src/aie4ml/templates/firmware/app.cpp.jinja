@@ -2,6 +2,9 @@
 #include "top_graph.h"
 {% if feedback %}
 #include "kernels/rollout_controller/rollout_controller.h"
+{% if not feedback.direct %}
+#include "kernels/rollout_adapters/rollout_adapters.h"
+{% endif %}
 {% endif %}
 #if defined(__AIESIM__)
 #include <cstdio>
@@ -23,6 +26,10 @@ class dut_graph : public graph {
 public:
 {% if feedback %}
   kernel controller;
+{% if not feedback.direct %}
+  kernel scatter[{{ feedback.inputs|length }}];
+  kernel gather;
+{% endif %}
   output_plio observed_input;
 {% endif %}
   input_plio plio_data[{{ graph_plan.graph_input_count }}];
@@ -55,7 +62,31 @@ public:
 {% endif %}
 {% if feedback %}
     observed_input = output_plio::create("feedback_input", plio_{{ plio_bitwidth }}_bits, "data/feedback_input.txt");
-    connect<>(controller.out[0], dut.ifm[0]);
+{% if feedback.direct %}
+    connect<>(controller.out[0], dut.ifm[{{ feedback.inputs[0].port }}]);
+{% else %}
+{% for p in feedback.inputs %}
+    scatter[{{ loop.index0 }}] = kernel::create_object<rollout_scatter_{{ loop.index0 }}>();
+    source(scatter[{{ loop.index0 }}]) = "src/kernels/rollout_adapters/rollout_adapters.cpp";
+    runtime<ratio>(scatter[{{ loop.index0 }}]) = 0.9;
+    connect<>(controller.out[0], scatter[{{ loop.index0 }}].in[0]);
+    dimensions(scatter[{{ loop.index0 }}].in[0]) = { {{ feedback.elements }} };
+    connect<>(scatter[{{ loop.index0 }}].out[0], dut.ifm[{{ p.port }}]);
+{% endfor %}
+    gather = kernel::create_object<rollout_gather>();
+    source(gather) = "src/kernels/rollout_adapters/rollout_adapters.cpp";
+    runtime<ratio>(gather) = 0.9;
+    stack_size(gather) = 4096;
+{% for p in feedback.outputs %}
+    connect<>(dut.ofm[{{ p.port }}], gather.in[{{ loop.index0 }}]);
+    dimensions(gather.in[{{ loop.index0 }}]) = { {{ p.elements }} };
+{% endfor %}
+    connect<>(gather.out[0], controller.in[0]);
+{% endif %}
+{% for port in feedback.external_ports %}
+    plio_data[{{ port }}] = input_plio::create("PLIO_ifm_{{ port }}", plio_{{ plio_bitwidth }}_bits, "data/ifm_c{{ port }}.txt");
+    connect<>(plio_data[{{ port }}].out[0], dut.ifm[{{ port }}]);
+{% endfor %}
     connect<>(controller.out[0], observed_input.in[0]);
 {% else %}
     for (int col = 0; col < {{ graph_plan.graph_input_count }}; ++col) {
@@ -95,7 +126,9 @@ public:
         "data/y_p" + std::to_string(ch) + ".txt"
       );
 {% if feedback %}
-      connect<>(dut.ofm[ch], controller.in[0]);
+{% if feedback.direct %}
+      if (ch == {{ feedback.outputs[0].port }}) connect<>(dut.ofm[ch], controller.in[0]);
+{% endif %}
       connect<>(dut.ofm[ch], plio_ofm[ch].in[0]);
 {% else %}
       connect<>(dut.ofm[ch], plio_ofm[ch].in[0]);

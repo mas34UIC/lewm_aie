@@ -5,8 +5,8 @@
 
 void rollout_controller::run(input_stream<int8>* feedback, output_stream<int8>* forward) {
   // Streaming inputs intentionally avoid acquiring a feedback buffer before emitting.
-  const int8* frame = iteration < 3 ? rollout_seeds + iteration*128 : previous;
-  for (int i = 0; i < 128; i += 16) {
+  const int8* frame = iteration < 3 ? rollout_seeds + iteration*ROLLOUT_ELEMENTS : previous;
+  for (int i = 0; i < ROLLOUT_ELEMENTS; i += 16) {
     auto value = aie::load_v<16>(frame + i);
     writeincr(forward, value);
   }
@@ -16,7 +16,7 @@ void rollout_controller::run(input_stream<int8>* feedback, output_stream<int8>* 
   // Separator): a stalled read would prevent that write from completing.
   chess_separator_scheduler(1);
 #endif
-  for (int i = 0; i < 128; i += 16) {
+  for (int i = 0; i < ROLLOUT_ELEMENTS; i += 16) {
     auto value = readincr_v<16>(feedback);
     aie::store_v(previous + i, value);
   }

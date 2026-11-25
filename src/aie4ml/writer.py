@@ -156,9 +156,8 @@ class AIEProjectEmitter:
             'weight_bank': WEIGHT_BANK,
         }
         if context['feedback']:
-            seed_file = output_dir / 'src/kernels/rollout_controller/rollout_seeds.h'
-            seed_file.write_text('#pragma once\nalignas(32) static const int8 rollout_seeds[384] = {' +
-                                ','.join(map(str, context['feedback']['seeds'])) + '};\n')
+            from .feedback import write_feedback_sources
+            write_feedback_sources(output_dir, context['feedback'])
         self._render_template(env, 'aie.cfg.jinja', output_dir / 'aie.cfg', context)
         self._render_template(env, 'graph_plan.h.jinja', output_dir / 'src' / 'graph_plan.h', context)
         self._render_template(env, 'parameters.h.jinja', output_dir / 'src' / 'parameters.h', context)
