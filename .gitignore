@@ -11,5 +11,4 @@ AGENTS.md
 docs/
 experiments/perf_test/
 
-!experiments/cached_block/results/*.txt
-!experiments/predictor_output/results/*.txt
+!experiments/*/results/*.txt

@@ -1,0 +1,8 @@
+seed_inputs: True
+live_feedback: True
+dense_replay: True
+trajectory: True
+build wall seconds: 38.640
+simulation wall seconds: 0.195
+Multicast observers capture input and prediction; observation overhead included.
+Compiler resources include controller; AIE4ML logical resource estimate excludes it.
