@@ -1,0 +1,79 @@
+build wall 283.43s; predict wall 187.38s (includes host overhead)
+aie: max code diff=0, mismatches=0/7680, tolerance=0
+invocation 1: max=0, mismatches=0
+invocation 2: max=0, mismatches=0
+invocation 3: max=0, mismatches=0
+invocation 4: max=0, mismatches=0
+invocation 5: max=0, mismatches=0
+invocation 6: max=0, mismatches=0
+invocation 7: max=0, mismatches=0
+invocation 8: max=0, mismatches=0
+invocation 9: max=0, mismatches=0
+invocation 10: max=0, mismatches=0
+First latency: reset/one-key prefill. Stage profiles average all ten calls.
+==============================================================================
+  aie4ml  |  AIE project report
+  /workspace/eda/aie4ml/experiments/cached_block/build/projection_attention_projection_performance_aie
+==============================================================================
+  6 ops on 65 AIE tiles, 4 memtile buffers (40,960 B)
+  Device: xcve2802-vsvh1760-2MP-e-S (AIE-ML), AIE clock: 1.25 GHz
+  Design search (throughput): 65 tiles of 160, 4 legs through a memory tile
+
+Latency  (first input beat to output complete; excludes start-up and initial weight initialization)
+    latency              15,875 cc      12,700.0 ns   first invocation
+      compute            11,057 cc       8,845.6 ns   average stage costs, 6 stages; not first-sample decomposition
+      data move             n/a   (requires matching per-invocation measurements)
+
+Throughput  (steady state)
+    output interval        4,017 cc      3,213.5 ns   avg (3,078.4 min)
+    sample rate           0.311 MS/s   sustained, one sample per interval
+    compute rate       1,957.81 GOP/s    6,291,456 ops/inference
+
+Per-stage cost
+    op                         kernel                 tiles   cc/iter        ns   busy  prog B
+    masked_softmax_aie         masked_softmax_kernel      4     3,666   2,932.8  74.0%   1,872
+    cached_qk_aie              cached_qk_kernel           4     3,171   2,536.8  70.1%   2,160
+    qkv_aie                    dense_vector_middle       36     2,066   1,652.8  96.9%   1,408
+    cached_value_product_aie   cached_value_product_kernel     4       911     728.8  18.0%   1,776
+    output_projection_aie      dense_vector_last         16       845     676.0  16.2%   1,456
+    qkv_repack_aie             qkv_repack_kernel          1       398     318.4  12.1%     864
+
+    by kernel class
+        masked_softmax_kernel      3,666 cc    2,932.8 ns   33.2%
+        cached_qk_kernel           3,171 cc    2,536.8 ns   28.7%
+        dense_vector_middle        2,066 cc    1,652.8 ns   18.7%
+        cached_value_product_kernel       911 cc      728.8 ns    8.2%
+        dense_vector_last            845 cc      676.0 ns    7.6%
+        qkv_repack_kernel            398 cc      318.4 ns    3.6%
+
+PLIO throughput
+    PLIO_ifm_0       IN       287.67 MBps
+    PLIO_ifm_1       IN       286.79 MBps
+    PLIO_ifm_2       IN       285.71 MBps
+    PLIO_ifm_3       IN       284.65 MBps
+    PLIO_ifm_4       IN       283.59 MBps
+    PLIO_ifm_5       IN       282.49 MBps
+    PLIO_ifm_6       IN      6250.00 MBps
+    PLIO_ifm_7       IN      6250.00 MBps
+    PLIO_ifm_8       IN      6250.00 MBps
+    PLIO_ifm_9       IN      6250.00 MBps
+    PLIO_ofm_0       OUT      132.44 MBps
+    PLIO_ofm_1       OUT      132.44 MBps
+
+Memory high-water (worst core)
+    program     2,160 /  16,384 B   13.2%  across 65 cores
+    stack         192 /   2,048 B    9.4%  across 65 cores
+    heap          516 /     613 B   84.2%  across 65 cores
+Invocation group reset keys completion_ns interval_ns
+1 0 1 1 17209.6 None
+2 0 0 2 21052.8 3843.2000000000007
+3 0 0 3 24524.8 3472.0
+4 0 0 3 27622.4 3097.600000000002
+5 0 0 3 30700.8 3078.399999999998
+6 0 0 3 33782.4 3081.600000000002
+7 0 0 3 36873.6 3091.199999999997
+8 0 0 3 39971.2 3097.5999999999985
+9 0 0 3 43049.6 3078.4000000000015
+10 0 0 3 46131.2 3081.5999999999985
+Full-history output spacing: n=7, mean=3086.629 ns, min=3078.400 ns, max=3097.600 ns
+Prerecorded-input throughput; not autoregressive feedback latency.
