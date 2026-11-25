@@ -8,7 +8,7 @@ import time
 import numpy as np
 from aie4ml.frontends.onnx import from_onnx
 from aie4ml.report import _parse_timing
-from aie4ml.simulation import build_io_layout, collect_outputs, read_aiesim_output
+from aie4ml.simulation import read_aiesim_output
 from .reference import graph, seeds, sequence, transform, ITERS, SHAPE
 
 ROOT = Path(__file__).resolve().parent
@@ -19,20 +19,17 @@ def lower(path, feedback=True):
         'Iterations': ITERS, 'MaxTiles': 1, 'Optimize': 'throughput', 'SearchBuilds': 1},
         'LayerDirectives': {}}, output_dir=str(path), project_name='feedback_dense')
     if feedback:
-        model.context.aie_config['Feedback'] = {'HistoryTokens': 3, 'SeedWords': pack(seeds()[:3]).tolist()}
+        model.context.aie_config['Feedback'] = {'HistoryTokens': 3, 'SeedCodes': seeds()[:3].reshape(-1).tolist()}
     return model
-
-
-def pack(x):
-    return np.ascontiguousarray(x, dtype=np.int8).view('<i4').reshape(-1)
 
 
 def read_capture(path):
     values = [int(v) for _, frame, _ in read_aiesim_output(path) for v in frame]
-    if len(values) != ITERS * 32:
-        raise ValueError(f'Expected 320 packed words; got {len(values)}')
-    words = np.asarray([v & 0xffffffff for v in values], dtype='<u4')
-    return words.view(np.int8).reshape(ITERS, *SHAPE)
+    if len(values) != ITERS * 128:
+        raise ValueError(f'Expected 1280 int8 codes (ten [4,32] frames); got {len(values)}')
+    if any(not -128 <= v <= 127 for v in values):
+        raise ValueError('Capture contains values outside signed int8 range')
+    return np.asarray(values, dtype=np.int8).reshape(ITERS, *SHAPE)
 
 
 def main():
@@ -72,13 +69,7 @@ def main():
         capture = project/f'{mode}simulator_output/data/y_p0.txt'
         input_capture = project/f'{mode}simulator_output/data/feedback_input.txt'
         actual_x = read_capture(input_capture)
-        raw_y = next(iter(collect_outputs(project, mode, build_io_layout(model)).values()))
-        output_values = [v for _, frame, _ in read_aiesim_output(capture) for v in frame]
-        if len(output_values) != ITERS * 128 or np.any((raw_y < -128) | (raw_y > 127)):
-            raise ValueError('Prediction capture must contain exactly ten signed int8 frames')
-        actual_y = raw_y.astype(np.int8)
-        if actual_y.shape != expected_y.shape:
-            raise ValueError(f'Unexpected output shape {actual_y.shape}')
+        actual_y = read_capture(capture)
         archive.with_suffix('.input_capture.txt').write_text(input_capture.read_text())
         archive.with_suffix('.capture.txt').write_text(capture.read_text())
         np.savez(archive.with_name(tag+'_actual.npz'), inputs=actual_x, outputs=actual_y)
@@ -91,7 +82,7 @@ def main():
                   'Multicast observers capture input and prediction; observation overhead included.',
                   'Compiler resources include controller; AIE4ML logical resource estimate excludes it.']
         if mode == 'aie':
-            input_times = _parse_timing(input_capture, 32)
+            input_times = _parse_timing(input_capture, 128)
             output_times = _parse_timing(capture, 128)
             if len(input_times) != ITERS or len(output_times) != ITERS:
                 raise ValueError('Expected ten input and output completion timestamps')

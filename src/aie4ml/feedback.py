@@ -21,8 +21,8 @@ def feedback_context(ctx):
                 or p.numpy_boundary_shape != (4, 32) or p.numpy_tile_shape != (4, 32)
                 or any(p.logical_origin) or p.transfer_bytes != 128):
             raise ValueError('Feedback milestone 1 requires full unpadded [4,32] int8 / 2^-4 ports')
-    seeds = config.get('SeedWords')
-    if (not isinstance(seeds, list) or len(seeds) != 96
-            or any(not isinstance(v, int) or not -(2**31) <= v < 2**31 for v in seeds)):
-        raise ValueError('Feedback requires 96 signed int32 packed seed words')
-    return {'history_tokens': 3, 'words': 32, 'seeds': seeds}
+    seeds = config.get('SeedCodes')
+    if (not isinstance(seeds, list) or len(seeds) != 384
+            or any(type(v) is not int or not -128 <= v <= 127 for v in seeds)):
+        raise ValueError('Feedback requires 384 signed int8 SeedCodes (three [4,32] frames)')
+    return {'history_tokens': 3, 'elements': 128, 'seeds': seeds}

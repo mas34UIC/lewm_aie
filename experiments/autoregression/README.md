@@ -11,7 +11,10 @@ reference outputs. Ten calls: three seed inputs and seven feedback inputs.
 The acyclic ONNX graph is wrapped in an opt-in cyclic ADF graph. A controller
 stores the three seeds as generated constants, emits a complete input before
 reading feedback, and drains the tenth output. Predictions remain on-array.
-One input/output stream pair fits the AIE-ML core interface. Multicast branches
+One int8 input/output stream pair fits the AIE-ML core interface. Frames move
+as eight 16-element vectors, preserving codes without conversion. The declared
+stream element type matches the dense int8 buffers (ADF rejects int32 streams
+even when those words contain packed int8 values). Multicast branches
 observe controller inputs and dense outputs. They may add backpressure: this
 is an instrumented feedback benchmark, not an uninstrumented latency claim.
 
@@ -41,15 +44,19 @@ a text summary. Preserve the build/compiler logs if compilation fails. Transfer
 the summaries and captures back to the VM. Do not proceed to milestone 2 until
 both simulations terminate and all four exact checks pass.
 
-Timing reports input/prediction observation completion timestamps and seven
+Both captures contain 128 signed int8 values per invocation; the harness rejects
+incorrect counts or out-of-range values before conversion. Timing groups both
+captures by 128 values and reports observation completion timestamps and seven
 feedback prediction spacings. Their difference is an observation-boundary
 proxy, not kernel-only latency. Simulator wall time is reported separately.
-Multicast routing, stream packing, cycle startup/draining and compiler placement
-remain workstation checks. The local AMD guide is 2026.2; workstation tools are
-2026.1.1, so compilation is the compatibility gate.
+Multicast routing, cycle startup/draining and compiler placement remain workstation
+checks. Int8 vector stream reads/writes follow local UG1603 v2026.1 Chapter 9;
+the tools-flow guide UG1076 is v2026.2. Workstation tools are 2026.1.1, so
+compilation remains the compatibility gate.
 
 `AIEConfig.Feedback` is an experimental opt-in dictionary with `HistoryTokens=3`
-and 96 packed signed int32 `SeedWords`. Its generated constants require a rebuild
+and 384 signed int8 `SeedCodes` in frame/row/feature order (three `[4,32]` frames).
+This replaces the erroneous packed `SeedWords` interface. Generated constants require a rebuild
 when seeds change. The regular `predict()` method rejects this mode; the harness
 launches one simulator and parses observations explicitly. Default graphs retain
 the existing PLIO driver. This is intentionally not a general interactive API.
