@@ -1,5 +1,6 @@
 #include "rollout_controller.h"
-#include <aie_adf.hpp>
+#include <aie_api/aie.hpp>
+#include <aie_api/aie_adf.hpp>
 #include "rollout_seeds.h"
 
 void rollout_controller::run(input_stream<int8>* feedback, output_stream<int8>* forward) {
