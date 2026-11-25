@@ -1,0 +1,19 @@
+Analysis only: /workspace/eda/aie4ml/experiments/autoregression/build/dense_aie_1795639327827927628; simulator=aie; no new simulation
+seed_inputs: True
+live_feedback: True
+dense_replay: True
+trajectory: True
+Multicast observers capture input and prediction; observation overhead included.
+Compiler resources include controller; AIE4ML logical resource estimate excludes it.
+invocation 1: input_observed_ns=256.0, prediction_observed_ns=384.0, observation_gap_ns=128.0
+invocation 2: input_observed_ns=451.2, prediction_observed_ns=579.2, observation_gap_ns=128.00000000000006
+invocation 3: input_observed_ns=646.4, prediction_observed_ns=774.4, observation_gap_ns=128.0
+invocation 4: input_observed_ns=841.6, prediction_observed_ns=969.6, observation_gap_ns=128.0
+invocation 5: input_observed_ns=1036.8, prediction_observed_ns=1164.8, observation_gap_ns=128.0
+invocation 6: input_observed_ns=1232.0, prediction_observed_ns=1360.0, observation_gap_ns=128.0
+invocation 7: input_observed_ns=1427.2, prediction_observed_ns=1555.2, observation_gap_ns=128.0
+invocation 8: input_observed_ns=1622.4, prediction_observed_ns=1750.4, observation_gap_ns=128.0
+invocation 9: input_observed_ns=1817.6, prediction_observed_ns=1945.6, observation_gap_ns=128.0
+invocation 10: input_observed_ns=2012.8, prediction_observed_ns=2140.8, observation_gap_ns=128.00000000000023
+Feedback prediction spacing ns (seven steps): [195.20000000000005, 195.19999999999993, 195.20000000000005, 195.20000000000005, 195.20000000000005, 195.19999999999982, 195.20000000000027]
+Observation gap is a boundary proxy, not kernel-only latency; inspect compiler resources in build tree.
