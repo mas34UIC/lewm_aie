@@ -99,7 +99,7 @@ def add_dense(parts: GraphParts, x: str, params: DenseParams, prefix: str,
 
 
 
-def build_cached_block_model(params, bias_q, *, entry='block', boundary='layer_output'):
+def build_cached_block_parts(params, bias_q, *, entry='block', boundary='layer_output'):
     if entry not in ('block','projection') or boundary not in BOUNDARIES:
         raise ValueError('unknown entry/boundary')
     if entry=='projection' and boundary not in BOUNDARIES[2:6]:
@@ -112,12 +112,7 @@ def build_cached_block_model(params, bias_q, *, entry='block', boundary='layer_o
     x0=input_view('x_q',-4)
     def cond(role,branch): return input_view(f'{role}_{branch}_q',EXPS[role])
     def finish(value):
-        graph=helper.make_graph(parts.nodes,'cached_block',inputs,
-             [helper.make_tensor_value_info(value,TensorProto.FLOAT,[4,WIDTHS[boundary]])],
-             initializer=parts.initializers,value_info=parts.value_infos)
-        model=helper.make_model(graph,opset_imports=[helper.make_operatorsetid('',17),helper.make_operatorsetid('lewm',1)],ir_version=9)
-        onnx.checker.check_model(model)
-        return model
+        return parts, inputs, value, WIDTHS[boundary]
     x=x0
     if entry=='block':
         x=add_ln(parts,x,'norm1')
@@ -144,3 +139,13 @@ def build_cached_block_model(params, bias_q, *, entry='block', boundary='layer_o
     x=add_dense(parts,x,params['fc2'],'mlp_fc2',-4,x_exp=-4)
     if boundary=='mlp_projection': return finish(x)
     return finish(add_affine(parts,x,cond('gate','mlp'),x1,-4,'residual_mlp'))
+
+
+def build_cached_block_model(params, bias_q, *, entry='block', boundary='layer_output'):
+    parts,inputs,value,width=build_cached_block_parts(params,bias_q,entry=entry,boundary=boundary)
+    graph=helper.make_graph(parts.nodes,'cached_block',inputs,
+        [helper.make_tensor_value_info(value,TensorProto.FLOAT,[4,width])],
+        initializer=parts.initializers,value_info=parts.value_infos)
+    model=helper.make_model(graph,opset_imports=[helper.make_operatorsetid('',17),helper.make_operatorsetid('lewm',1)],ir_version=9)
+    onnx.checker.check_model(model)
+    return model
