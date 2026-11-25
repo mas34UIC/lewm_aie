@@ -11,6 +11,10 @@ reference outputs. Ten calls: three seed inputs and seven feedback inputs.
 The acyclic ONNX graph is wrapped in an opt-in cyclic ADF graph. A controller
 stores the three seeds as generated constants, emits a complete input before
 reading feedback, and drains the tenth output. Predictions remain on-array.
+AIE compilation uses `chess_separator_scheduler(1)` between the send and receive
+loops (UG1603 v2026.1, Scheduling Separator, pp.96–97). This prevents a blocking
+feedback read from being scheduled with the last input write. It is guarded by
+`__AIENGINE__`, following the repository's target-only scheduler convention.
 One int8 input/output stream pair fits the AIE-ML core interface. Frames move
 as eight 16-element vectors, preserving codes without conversion. The declared
 stream element type matches the dense int8 buffers (ADF rejects int32 streams
@@ -35,7 +39,7 @@ Workstation gates, in order:
 
 ```bash
 uv run --extra onnx python -m experiments.autoregression.test_autoregression --x86
-uv run --extra onnx python -m experiments.autoregression.test_autoregression --aie
+uv run --extra onnx python -m experiments.autoregression.test_autoregression --aie --aie-cycle-limit 100000
 ```
 
 Each command creates a fresh build tree and archives manifests/reference arrays
@@ -43,6 +47,13 @@ under `results/`; successful simulations also save captures, actual arrays, and
 a text summary. Preserve the build/compiler logs if compilation fails. Transfer
 the summaries and captures back to the VM. Do not proceed to milestone 2 until
 both simulations terminate and all four exact checks pass.
+
+AIE runs default to a 100,000-cycle diagnostic limit (80 us at 1.25 GHz), not
+a wall-clock timeout. Increase `--aie-cycle-limit` only if returned evidence
+justifies it. A zero simulator exit status at the limit is not a pass: both
+captures must contain ten complete frames and pass the numerical checks.
+Partial captures are archived before frame validation; the original simulator
+log remains in the generated build tree.
 
 Both captures contain 128 signed int8 values per invocation; the harness rejects
 incorrect counts or out-of-range values before conversion. Timing groups both

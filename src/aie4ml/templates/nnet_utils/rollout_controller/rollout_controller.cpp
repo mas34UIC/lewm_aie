@@ -10,6 +10,12 @@ void rollout_controller::run(input_stream<int8>* feedback, output_stream<int8>* 
     auto value = aie::load_v<16>(frame + i);
     writeincr(forward, value);
   }
+#if defined(__AIENGINE__)
+  // Dense cannot respond until its full input buffer arrives. Do not schedule
+  // the final write with the first blocking feedback read (UG1603, Scheduling
+  // Separator): a stalled read would prevent that write from completing.
+  chess_separator_scheduler(1);
+#endif
   for (int i = 0; i < 128; i += 16) {
     auto value = readincr_v<16>(feedback);
     aie::store_v(previous + i, value);

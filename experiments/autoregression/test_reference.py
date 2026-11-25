@@ -64,6 +64,10 @@ class FeedbackTests(unittest.TestCase):
             self.assertIn('#include <aie_api/aie_adf.hpp>', source)
             self.assertNotIn('#include <aie_adf.hpp>', source)
             self.assertIn('readincr_v<16>(feedback)', source)
+            self.assertIn('#if defined(__AIENGINE__)', source)
+            separator = source.index('chess_separator_scheduler(1);')
+            self.assertLess(source.index('writeincr(forward, value);'), separator)
+            self.assertLess(separator, source.index('readincr_v<16>(feedback)'))
             self.assertNotIn('input_stream<int32>', header + source)
             with self.assertRaises(ValueError): model.predict(seeds())
             config = model.context.aie_config['Feedback']

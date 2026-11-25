@@ -36,7 +36,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for flag in ('write', 'x86', 'aie'):
         parser.add_argument('--' + flag, action='store_true')
+    parser.add_argument('--aie-cycle-limit', type=int, default=100000,
+                        help='Positive AIE simulation cycle limit (not a wall-clock timeout)')
     args = parser.parse_args()
+    if args.aie_cycle_limit <= 0:
+        parser.error('--aie-cycle-limit must be positive')
     expected_x, expected_y = sequence()
     print('Reference: ten invocations, three seeds, seven live feedback steps; exact int8 codes.')
     for mode in [m for m in ('x86', 'aie') if getattr(args, m)] or (['write'] if args.write else []):
@@ -48,6 +52,7 @@ def main():
         model = lower(project)
         model.write()
         manifest = {'iterations': ITERS, 'history_tokens': 3, 'shape': SHAPE, 'scale': 2**-4,
+                    'aie_cycle_limit': args.aie_cycle_limit if mode == 'aie' else None,
                     'mode': mode, 'project': str(project), 'seed': 1901,
                     'onnx_sha256': hashlib.sha256(graph().SerializeToString()).hexdigest(),
                     'commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
@@ -64,14 +69,16 @@ def main():
         start = time.perf_counter()
         # One simulator launch. Never call predict(), which assumes ordinary output frames.
         model.build('x86sim' if mode == 'x86' else 'aiesim',
-                    variables={'AIESIM_FLAGS': '--profile'} if mode == 'aie' else None)
+                    variables={'AIESIM_FLAGS': f'--profile --simulation-cycle-timeout={args.aie_cycle_limit}'}
+                    if mode == 'aie' else None)
         sim_seconds = time.perf_counter() - start
         capture = project/f'{mode}simulator_output/data/y_p0.txt'
         input_capture = project/f'{mode}simulator_output/data/feedback_input.txt'
-        actual_x = read_capture(input_capture)
-        actual_y = read_capture(capture)
+        # Preserve even incomplete captures before the strict frame-count checks.
         archive.with_suffix('.input_capture.txt').write_text(input_capture.read_text())
         archive.with_suffix('.capture.txt').write_text(capture.read_text())
+        actual_x = read_capture(input_capture)
+        actual_y = read_capture(capture)
         np.savez(archive.with_name(tag+'_actual.npz'), inputs=actual_x, outputs=actual_y)
         checks = {'seed_inputs': np.array_equal(actual_x[:3], seeds()[:3]),
                   'live_feedback': np.array_equal(actual_x[3:], actual_y[2:-1]),
