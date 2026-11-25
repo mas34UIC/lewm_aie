@@ -48,6 +48,17 @@ a text summary. Preserve the build/compiler logs if compilation fails. Transfer
 the summaries and captures back to the VM. Do not proceed to milestone 2 until
 both simulations terminate and all four exact checks pass.
 
+Reanalyze a completed build without compiling or simulating (also recovers runs
+whose old timing parser failed after simulation):
+
+```bash
+uv run --extra onnx python -m experiments.autoregression.test_autoregression --analyze experiments/autoregression/build/dense_aie_1795639327827927628
+```
+
+This defaults to AIE captures; add `--simulator x86` for x86. It reads the existing
+files and saves a new analysis summary/NPZ under `results/`, without modifying
+the build. It compares against this milestone's fixed seed1901 reference.
+
 AIE runs default to a 100,000-cycle diagnostic limit (80 us at 1.25 GHz), not
 a wall-clock timeout. Increase `--aie-cycle-limit` only if returned evidence
 justifies it. A zero simulator exit status at the limit is not a pass: both
@@ -60,6 +71,8 @@ incorrect counts or out-of-range values before conversion. Timing groups both
 captures by 128 values and reports observation completion timestamps and seven
 feedback prediction spacings. Their difference is an observation-boundary
 proxy, not kernel-only latency. Simulator wall time is reported separately.
+The controller does not emit TLAST. Experiment timing therefore uses element
+counts, not TLAST boundaries; optional DMA TLAST markers do not change framing.
 Multicast routing, cycle startup/draining and compiler placement remain workstation
 checks. Int8 vector stream reads/writes follow local UG1603 v2026.1 Chapter 9;
 the tools-flow guide UG1076 is v2026.2. Workstation tools are 2026.1.1, so

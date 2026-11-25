@@ -7,9 +7,9 @@ import subprocess
 import time
 import numpy as np
 from aie4ml.frontends.onnx import from_onnx
-from aie4ml.report import _parse_timing
 from aie4ml.simulation import read_aiesim_output
 from .reference import graph, seeds, sequence, transform, ITERS, SHAPE
+from .timing import completion_times
 
 ROOT = Path(__file__).resolve().parent
 
@@ -32,15 +32,53 @@ def read_capture(path):
     return np.asarray(values, dtype=np.int8).reshape(ITERS, *SHAPE)
 
 
+def analyze(project, mode):
+    data = project/f'{mode}simulator_output/data'
+    actual_x = read_capture(data/'feedback_input.txt')
+    actual_y = read_capture(data/'y_p0.txt')
+    _, expected_y = sequence()
+    checks = {'seed_inputs': np.array_equal(actual_x[:3], seeds()[:3]),
+              'live_feedback': np.array_equal(actual_x[3:], actual_y[2:-1]),
+              'dense_replay': np.array_equal(actual_y, transform(actual_x)),
+              'trajectory': np.array_equal(actual_y, expected_y)}
+    lines = [f'{k}: {v}' for k, v in checks.items()]
+    lines += ['Multicast observers capture input and prediction; observation overhead included.',
+              'Compiler resources include controller; AIE4ML logical resource estimate excludes it.']
+    if mode == 'aie':
+        pairs = np.column_stack((completion_times(data/'feedback_input.txt'),
+                                 completion_times(data/'y_p0.txt')))
+        lines += [f'invocation {i+1}: input_observed_ns={a}, prediction_observed_ns={b}, observation_gap_ns={b-a}'
+                  for i, (a, b) in enumerate(pairs)]
+        lines += [f'Feedback prediction spacing ns (seven steps): {np.diff(pairs[2:,1]).tolist()}',
+                  'Observation gap is a boundary proxy, not kernel-only latency; inspect compiler resources in build tree.']
+    return actual_x, actual_y, checks, lines
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for flag in ('write', 'x86', 'aie'):
         parser.add_argument('--' + flag, action='store_true')
     parser.add_argument('--aie-cycle-limit', type=int, default=100000,
                         help='Positive AIE simulation cycle limit (not a wall-clock timeout)')
+    parser.add_argument('--analyze', type=Path, help='Analyze an existing build without compiling or simulating')
+    parser.add_argument('--simulator', choices=('aie', 'x86'), default='aie', help='Capture type for --analyze')
     args = parser.parse_args()
     if args.aie_cycle_limit <= 0:
         parser.error('--aie-cycle-limit must be positive')
+    if args.analyze is not None:
+        if args.write or args.x86 or args.aie:
+            parser.error('--analyze cannot be combined with --write, --x86 or --aie')
+        actual_x, actual_y, checks, lines = analyze(args.analyze, args.simulator)
+        lines.insert(0, f'Analysis only: {args.analyze.resolve()}; simulator={args.simulator}; no new simulation')
+        archive = ROOT/'results'/f'{args.analyze.name}_analysis_{time.time_ns()}'
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        archive.with_suffix('.txt').write_text('\n'.join(lines)+'\n')
+        np.savez(archive.with_suffix('.npz'), inputs=actual_x, outputs=actual_y)
+        print('\n'.join(lines))
+        print(f'Saved {archive.with_suffix(".txt")}')
+        if not all(checks.values()):
+            raise AssertionError('Feedback validation failed; inspect captures')
+        return
     expected_x, expected_y = sequence()
     print('Reference: ten invocations, three seeds, seven live feedback steps; exact int8 codes.')
     for mode in [m for m in ('x86', 'aie') if getattr(args, m)] or (['write'] if args.write else []):
@@ -77,27 +115,9 @@ def main():
         # Preserve even incomplete captures before the strict frame-count checks.
         archive.with_suffix('.input_capture.txt').write_text(input_capture.read_text())
         archive.with_suffix('.capture.txt').write_text(capture.read_text())
-        actual_x = read_capture(input_capture)
-        actual_y = read_capture(capture)
+        actual_x, actual_y, checks, lines = analyze(project, mode)
         np.savez(archive.with_name(tag+'_actual.npz'), inputs=actual_x, outputs=actual_y)
-        checks = {'seed_inputs': np.array_equal(actual_x[:3], seeds()[:3]),
-                  'live_feedback': np.array_equal(actual_x[3:], actual_y[2:-1]),
-                  'dense_replay': np.array_equal(actual_y, transform(actual_x)),
-                  'trajectory': np.array_equal(actual_y, expected_y)}
-        lines = [f'{k}: {v}' for k, v in checks.items()]
-        lines += [f'build wall seconds: {build_seconds:.3f}', f'simulation wall seconds: {sim_seconds:.3f}',
-                  'Multicast observers capture input and prediction; observation overhead included.',
-                  'Compiler resources include controller; AIE4ML logical resource estimate excludes it.']
-        if mode == 'aie':
-            input_times = _parse_timing(input_capture, 128)
-            output_times = _parse_timing(capture, 128)
-            if len(input_times) != ITERS or len(output_times) != ITERS:
-                raise ValueError('Expected ten input and output completion timestamps')
-            pairs = np.column_stack((input_times, output_times))
-            lines += [f'invocation {i+1}: input_observed_ns={a}, prediction_observed_ns={b}, observation_gap_ns={b-a}'
-                      for i, (a, b) in enumerate(pairs)]
-            lines += [f'Feedback prediction spacing ns (seven steps): {np.diff(pairs[2:,1]).tolist()}',
-                      'Observation gap is a boundary proxy, not kernel-only latency; inspect compiler resources in build tree.']
+        lines += [f'build wall seconds: {build_seconds:.3f}', f'simulation wall seconds: {sim_seconds:.3f}']
         archive.with_suffix('.txt').write_text('\n'.join(lines)+'\n')
         print('\n'.join(lines))
         if not all(checks.values()):

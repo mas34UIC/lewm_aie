@@ -4,9 +4,9 @@ from pathlib import Path
 import numpy as np
 import onnxruntime as ort
 from aie4ml.feedback import feedback_context
-from aie4ml.report import _parse_timing
 from .reference import graph, sequence, seeds
-from .test_autoregression import lower, read_capture
+from .test_autoregression import lower, read_capture, analyze
+from .timing import completion_times
 
 
 class FeedbackTests(unittest.TestCase):
@@ -31,7 +31,7 @@ class FeedbackTests(unittest.TestCase):
             path.write_text(''.join(f'T {i*100} ns\n'+' '.join(map(str, frame.reshape(-1)))+'\nTLAST\n'
                                     for i, frame in enumerate(x)))
             np.testing.assert_array_equal(read_capture(path), x)
-            np.testing.assert_array_equal(_parse_timing(path, 128), np.arange(10)*100)
+            np.testing.assert_array_equal(completion_times(path), np.arange(10)*100)
             for count in (0, 1279, 1281):
                 with self.subTest(count=count):
                     path.write_text('0\n'*count)
@@ -40,6 +40,38 @@ class FeedbackTests(unittest.TestCase):
                 with self.subTest(value=value):
                     path.write_text(str(value)+'\n'+'0\n'*1279)
                     with self.assertRaises(ValueError): read_capture(path)
+
+    def test_stream_timing_without_tlast_and_reanalysis(self):
+        xs, ys = sequence()
+        with tempfile.TemporaryDirectory() as d:
+            project = Path(d)
+            data = project/'aiesimulator_output/data'
+            data.mkdir(parents=True)
+            for filename, values, offset in [('feedback_input.txt', xs, 0), ('y_p0.txt', ys, 100)]:
+                beats = values.reshape(-1, 16)
+                text = ''.join(f'T {(i*10+offset)*1000} ps\n'+' '.join(map(str, beat))+'\n'
+                               for i, beat in enumerate(beats))
+                (data/filename).write_text(text)
+            ax, ay, checks, lines = analyze(project, 'aie')
+            np.testing.assert_array_equal(ax, xs)
+            np.testing.assert_array_equal(ay, ys)
+            self.assertTrue(all(checks.values()))
+            p = data/'feedback_input.txt'
+            expected = np.arange(7, 80, 8)*10
+            np.testing.assert_array_equal(completion_times(p), expected)
+            # DMA-style TLASTs may also occur within a logical frame.
+            p.write_text(p.read_text().replace('\nT', '\nTLAST\nT')+'TLAST\n')
+            np.testing.assert_array_equal(completion_times(p), expected)
+
+    def test_timing_rejects_incomplete_and_untimed_data(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)/'capture.txt'
+            for text in ('T 0 ns\n'+'1 '*112,
+                         'T 0 ns\n'+'1 '*1281,
+                         '1 '*1280,
+                         'T 2 ns\n'+'1 '*640+'\nT 1 ns\n'+'1 '*640):
+                p.write_text(text)
+                with self.assertRaises(ValueError): completion_times(p)
 
     def test_generation_and_opt_out(self):
         with tempfile.TemporaryDirectory() as d:
