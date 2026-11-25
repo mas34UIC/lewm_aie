@@ -144,7 +144,9 @@ class AIEProjectEmitter:
 
     def _render_aie_templates(self, output_dir: Path, ctx, layers, graph_plan, env: Environment):
         """Render the AIE compute sources (always, hardware-agnostic)."""
+        from .feedback import feedback_context
         context = {
+            'feedback': feedback_context(ctx),
             'layers': layers,
             'graph_plan': graph_plan,
             'plio_bitwidth': ctx.device.plio_width_bits,
@@ -153,6 +155,10 @@ class AIEProjectEmitter:
             'stack_bank': STACK_BANK,
             'weight_bank': WEIGHT_BANK,
         }
+        if context['feedback']:
+            seed_file = output_dir / 'src/kernels/rollout_controller/rollout_seeds.h'
+            seed_file.write_text('#pragma once\nstatic const int32_t rollout_seeds[96] = {' +
+                                ','.join(map(str, context['feedback']['seeds'])) + '};\n')
         self._render_template(env, 'aie.cfg.jinja', output_dir / 'aie.cfg', context)
         self._render_template(env, 'graph_plan.h.jinja', output_dir / 'src' / 'graph_plan.h', context)
         self._render_template(env, 'parameters.h.jinja', output_dir / 'src' / 'parameters.h', context)

@@ -1,5 +1,8 @@
 #include "parameters.h"
 #include "top_graph.h"
+{% if feedback %}
+#include "kernels/rollout_controller/rollout_controller.h"
+{% endif %}
 #if defined(__AIESIM__)
 #include <cstdio>
 #endif
@@ -18,6 +21,10 @@ template<typename... Ts> struct type_list {};
 
 class dut_graph : public graph {
 public:
+{% if feedback %}
+  kernel controller;
+  output_plio observed_input;
+{% endif %}
   input_plio plio_data[{{ graph_plan.graph_input_count }}];
 
 {% for L in layers %}
@@ -40,6 +47,17 @@ public:
   > dut;
 
   dut_graph() {
+{% if feedback %}
+    controller = kernel::create_object<rollout_controller>();
+    source(controller) = "src/kernels/rollout_controller/rollout_controller.cpp";
+    runtime<ratio>(controller) = 0.9;
+    // Compiler places this extra controller around the predictor's pinned tiles.
+{% endif %}
+{% if feedback %}
+    observed_input = output_plio::create("feedback_input", plio_{{ plio_bitwidth }}_bits, "data/feedback_input.txt");
+    connect<>(controller.out[0], dut.ifm[0]);
+    connect<>(controller.out[0], observed_input.in[0]);
+{% else %}
     for (int col = 0; col < {{ graph_plan.graph_input_count }}; ++col) {
       plio_data[col] = input_plio::create(
         "PLIO_ifm_" + std::to_string(col),
@@ -48,6 +66,7 @@ public:
       );
       connect<>(plio_data[col].out[0], dut.ifm[col]);
     }
+{% endif %}
 
 {% for L in layers %}
     {% set Lidx = loop.index %}
@@ -75,7 +94,12 @@ public:
         plio_{{ plio_bitwidth }}_bits,
         "data/y_p" + std::to_string(ch) + ".txt"
       );
+{% if feedback %}
+      connect<>(dut.ofm[ch], controller.in[0]);
       connect<>(dut.ofm[ch], plio_ofm[ch].in[0]);
+{% else %}
+      connect<>(dut.ofm[ch], plio_ofm[ch].in[0]);
+{% endif %}
     }
   }
 };
@@ -128,6 +152,10 @@ int main() {
 {% endfor %}
 
 #if defined(__AIESIM__)
+{% if feedback %}
+  dut.run(N_ITER);
+  dut.wait();
+{% else %}
   // First input to first output beat, in AIE cycles. Input flows only after run(), even with async RTP weights,
   // so array configuration and weight writes never count. Every input starts at run(), so any input's first beat
   // marks the start: the first input whose shim tile can broadcast its event to the output's is taken (a free
@@ -142,6 +170,7 @@ int main() {
     std::printf("AIE4ML_LATENCY_START_CC %lld\n", static_cast<long long>(event::read_profiling(latency)));
     event::stop_profiling(latency);
   }
+{% endif %}
 #else
   dut.run(N_ITER);
 #endif

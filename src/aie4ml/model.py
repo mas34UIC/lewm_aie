@@ -105,6 +105,8 @@ class AIEModel:
         aie_profile: aiesim with per-kernel profiling, for report(); slower.
         aie_trace: aiesim with an event trace, for report()'s timeline of one sample; slower.
         """
+        if self.context.aie_config.get('Feedback') is not None:
+            raise ValueError('Feedback captures input/output pairs; use the autoregression harness, not predict()')
         sim_key = simulator.lower()
         if sim_key == 'x86':
             make_target = 'x86sim'
