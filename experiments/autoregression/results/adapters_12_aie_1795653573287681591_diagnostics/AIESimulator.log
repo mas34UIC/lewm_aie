@@ -1,0 +1,294 @@
+WARNING: The locale 'en_US.UTF-8' is not installed on your system.\nPlease install it by running:\n  Ubuntu/Debian: sudo locale-gen en_US.UTF-8 && sudo update-locale\n  RHEL/CentOS:   sudo localedef -i en_US -f UTF-8 en_US.UTF-8
+                                           AI Engine Simulator
+                                     Version 2026.1.1 (linux64-bit)
+                                     SW Build 6605050 on 2026-09-03-22:15:55
+                          Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+                          Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+AIEMLsim feature license is found.
+INFO: Executing config: ./Work/config/scsim_config.json
+[INFO]: If you are running trace or profile, AMD recommends to use --xlopt=0. This will give a greater visibility into the design. One can verify --xlopt level in the aiecompiler command line.
+profile data for cores: All
+set use_simple_noc to: 1
+Loading device config from: /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/devices/VC2802.json
+[INFO] AIE Frequency: 1.25e+09 Hz 
+AIE_WORK_DIR = /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/./Work
+Initializing AIE driver...
+Initializing ADF API...
+XAIEFAL: INFO: Resource group Avail is created.
+XAIEFAL: INFO: Resource group Static is created.
+XAIEFAL: INFO: Resource group Generic is created.
+IP-INFO: [ps_i23_ps_main] IP loaded.
+Warning: ps_lib_path is empty, And supported simulators are XSIM, RIVIERA, XCELIUM, VCS and QUESTA
+
+Info: DEVICE FILE: /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/devices/VC2802.json
+
+Info: AIE SOLUTION FILE: ./Work/arch/aieshim_solution.aiesol
+ AIE CLUSTER LIB PATH : libaie2_cluster_msm_v1_0_0_dbg.osci.so
+[INFO]: Disable Unused Core Tiles
+xpe directory: /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/./Work
+Found xpe file /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/./Work/reports/app.xpe
+[AIESIM_OPTIONS]: aiesim_options file path aiesimulator_output/aiesim_options.txt
+[INFO]: AIE Cycle-approximate Model
+INFO: Running AIE2 MTMODEL Simulation with 4 threads
+[INFO]: Disable Unused Memory Tiles 
+RPC SERVER MESSAGE
+RPC SERVER MESSAGE iss rpc_server available on port 40581
+RPC SERVER MESSAGE
+AIE2 ISS r1p9 with Profiling and License Bypassing
+ISS disables unused tiles
+ISS created for row 0 col 0
+ISS created for row 0 col 1
+ISS created for row 0 col 2
+ISS created for row 0 col 3
+ISS created for row 0 col 4
+ISS created for row 0 col 5
+ISS created for row 0 col 6
+ISS created for row 0 col 7
+ISS created for row 0 col 8
+ISS created for row 1 col 4
+ISS created for row 1 col 5
+ISS created for row 1 col 6
+ISS created for row 1 col 7
+ISS created for row 1 col 8
+ISS created for row 2 col 4
+ISS created for row 2 col 5
+ISS created for row 2 col 6
+ISS created for row 2 col 7
+ISS created for row 2 col 8
+ISS created for row 3 col 4
+ISS created for row 3 col 5
+ISS created for row 3 col 6
+ISS created for row 3 col 7
+ISS created for row 3 col 8
+ISS created for row 4 col 4
+ISS created for row 4 col 5
+ISS created for row 4 col 6
+ISS created for row 5 col 4
+ISS created for row 5 col 5
+ISS created for row 5 col 6
+ISS created for row 6 col 5
+ISS created for row 6 col 6
+[INFO]: Array constructed 
+[INFO]: Shim row constructed 
+[INFO]: Mem row constructed 
+--------------------------------------------------------------------------------------------------
+MASTER STREAM INFO: | Port Name         | Port Width        | Stream Type       | Channel Index     
+                    | M00_AXIS          | 128               | PL STREAM         | 48, 49            
+                    | M01_AXIS          | 128               | PL STREAM         | 32, 33            
+                    | M02_AXIS          | 128               | PL STREAM         | 34, 35            
+                    | M03_AXIS          | 128               | PL STREAM         | 44, 45            
+                    | M04_AXIS          | 128               | PL STREAM         | 46, 47            
+                    | M05_AXIS          | 128               | PL STREAM         | 38, 39            
+                    | M06_AXIS          | 128               | PL STREAM         | 40, 41            
+--------------------------------------------------------------------------------------------------
+Using new arbitration logic
+Enabled fast PM writes.
+Enabled fast DM writes.
+0 s Starting to receive data into file: aiesimulator_output/data/feedback_input.txt
+IP-INFO: AMD recommends using the CSV based file format for simulating PLIO based input and outputs which provides support for enhanced data control. For more details, please refer UG 1076 https://docs.xilinx.com/r/en-US/ug1076-ai-engine-environment/Simulation-Input-and-Output-Data-Streams 
+Starting to receive data into file: aiesimulator_output/data/y_p0.txt
+Starting to receive data into file: aiesimulator_output/data/y_p1.txt
+Starting to receive data into file: aiesimulator_output/data/y_p2.txt
+Starting to receive data into file: aiesimulator_output/data/y_p3.txt
+Starting to receive data into file: aiesimulator_output/data/y_p4.txt
+Starting to receive data into file: aiesimulator_output/data/y_p5.txt
+IP-INFO: [ps_i23_ps_main] IP started.
+Loading elfs of graph dut...
+me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_5.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/4_2/Release/4_2 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/4_2/Release/4_2.cmic2_2803231264 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F
+me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_3.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/5_0/Release/5_0 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/5_0/Release/5_0.cmic2_127766113411088 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F
+me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_4.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/5_1/Release/5_1 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/5_1/Release/5_1.cmic2_127765929787408 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F
+me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_5.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/5_2/Release/5_2 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/5_2/Release/5_2.cmic2_2900692224 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F
+me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_6.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/5_3/Release/5_3 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/5_3/Release/5_3.cmic2_3720007472 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F
+me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_7.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/5_4/Release/5_4 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/5_4/Release/5_4.cmic2_4541294816 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F
+me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_8.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/5_5/Release/5_5 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/5_5/Release/5_5.cmic2_5185539408 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F
+me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_3.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/6_0/Release/6_0 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/6_0/Release/6_0.cmic2_127766076686352 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F
+MSG :   -1 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_3.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/5_0/Release/5_0 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/5_0/Release/5_0.cmic2_127766113411088 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F : checkers_Disassemble_Elf32File
+MSG :   -1 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_5.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/4_2/Release/4_2 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/4_2/Release/4_2.cmic2_2803231264 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F : checkers_Disassemble_Elf32File
+MSG :   -1 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_4.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/5_1/Release/5_1 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/5_1/Release/5_1.cmic2_127765929787408 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F : checkers_Disassemble_Elf32File
+MSG :   -1 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_5.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/5_2/Release/5_2 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/5_2/Release/5_2.cmic2_2900692224 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F : checkers_Disassemble_Elf32File
+MSG :   -1 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_6.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/5_3/Release/5_3 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/5_3/Release/5_3.cmic2_3720007472 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F : checkers_Disassemble_Elf32File
+MSG :   -1 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_7.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/5_4/Release/5_4 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/5_4/Release/5_4.cmic2_4541294816 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F : checkers_Disassemble_Elf32File
+MSG :   -1 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_8.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/5_5/Release/5_5 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/5_5/Release/5_5.cmic2_5185539408 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F : checkers_Disassemble_Elf32File
+MSG :   -1 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_3.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/6_0/Release/6_0 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/6_0/Release/6_0.cmic2_127766076686352 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F : checkers_Disassemble_Elfme[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_4.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/6_1/Release/6_1 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/6_1/Release/6_1.cmic2_127765893062672 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F
+me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_5.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/6_2/Release/6_2 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/6_2/Release/6_2.cmic2_2998151872 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F
+me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_6.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/6_3/Release/6_3 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/6_3/Release/6_3.cmic2_3817466848 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F
+me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_7.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/6_4/Release/6_4 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/6_4/Release/6_4.cmic2_4638760912 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F
+me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_8.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/6_5/Release/6_5 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/6_5/Release/6_5.cmic2_5282998768 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F
+me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_7_5.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/7_2/Release/7_2 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/7_2/Release/7_2.cmic2_3095611440 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F
+me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_7_6.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/7_3/Release/7_3 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/7_3/Release/7_3.cmic2_3914926224 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F
+me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_8_5.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/8_2/Release/8_2 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/8_2/Release/8_2.cmic2_3193065568 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F
+32File
+MSG :   -1 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_4.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/6_1/Release/6_1 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/6_1/Release/6_1.cmic2_127765893062672 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F : checkers_Disassemble_Elf32File
+MSG :   -1 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_5.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/6_2/Release/6_2 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/6_2/Release/6_2.cmic2_2998151872 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F : checkers_Disassemble_Elf32File
+MSG :   -1 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_6.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/6_3/Release/6_3 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/6_3/Release/6_3.cmic2_3817466848 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F : checkers_Disassemble_Elf32File
+MSG :   -1 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_7.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/6_4/Release/6_4 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/6_4/Release/6_4.cmic2_4638760912 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F : checkers_Disassemble_Elf32File
+MSG :   -1 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_8.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/6_5/Release/6_5 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/6_5/Release/6_5.cmic2_5282998768 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F : checkers_Disassemble_Elf32File
+Initializing graph dut...
+MSG :   -1 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_7_5.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/7_2/Release/7_2 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/7_2/Release/7_2.cmic2_3095611440 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F : checkers_Disassemble_Elf32File
+MSG :   -1 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_8_5.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/8_2/Release/8_2 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/8_2/Release/8_2.cmic2_3193065568 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F : checkers_Disassemble_Elf32File
+MSG :   -1 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_7_6.cm.proc.iss] : Disassemble command used: darts -c /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/7_3/Release/7_3 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib me -o /workspace/eda/aie4ml/experiments/autoregression/build/adapters_12_aie_1795653573287681591/Work/aie/7_3/Release/7_3.cmic2_3914926224 "-I<BOOST_DIR>" -D__tct_tgt__=260216    +F : checkers_Disassemble_Elf32File
+Resetting cores of graph dut...
+Configuring DMAs of graph dut...
+Configuring PL-Interface for graph dut...
+Set 10 iterations for the core(s) of graph dut
+Enabling core(s) of graph dut
+Waiting for core(s) of graph dut to finish execution ...
+core(s) are done executing
+Waiting for core(s) of graph dut to finish execution ...
+core(s) are done executing
+10 us Exiting!
+Cores are done executing but the simulation will run for some more cycles to allow PLIO to be flushed
+generate profile data for all cores
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_7.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_7.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_7.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_7.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_7_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_7_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_7_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_7_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_8_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_8_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_8_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_8_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_8.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_8.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_8.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_8.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_7.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_7.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_7.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_7_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_7_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_7_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_7_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_8_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_8_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_8_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_8_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_8.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_8.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_8.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_8.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_7.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_7.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_7.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_7_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_7_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_7_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_8_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_8_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_8_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_8_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_9.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_9.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_9.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_8.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_8.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_9.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_8.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_8_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_8_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_8_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_8_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_9.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_9.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_9.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_9.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_0_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_0_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_0_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_0_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_1_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_1_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_1_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_1_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_2_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_2_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_2_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_2_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_3_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_3_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_3_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_3_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_4_6.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_5_5.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_7_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_7_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_7_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_7_3.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+WARNING : WRN (-2) : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : in function chkapi_function_profiling
+WRN :   -2 : me[::tl.aie_logical.aie_xtlm.math_engine.array.tile_6_4.cm.proc.iss] : Execution tracing should be enabled when requesting function details : chkapi_function_profiling
+generate profile data for all cores
+Stopping Simulator.
+
+Info: /OSCI/SystemC: Simulation stopped by user.
+--------------------------------------------------------------------------------
+| Intf Type   | Port Name                          | Type  | Throughput(MBps)  |
+--------------------------------------------------------------------------------
+| plio        | feedback_input                     | OUT   | 1053.09           |
+|             | PLIO_ofm_0                         | OUT   | 178.65            |
+|             | PLIO_ofm_1                         | OUT   | 178.65            |
+|             | PLIO_ofm_2                         | OUT   | 178.65            |
+|             | PLIO_ofm_3                         | OUT   | 178.65            |
+|             | PLIO_ofm_4                         | OUT   | 178.65            |
+|             | PLIO_ofm_5                         | OUT   | 178.65            |
+aiesimulator_output/data/y_p0.txt
+aiesimulator_output/data/y_p5.txt
+aiesimulator_output/data/y_p2.txt
+aiesimulator_output/data/y_p3.txt
+aiesimulator_output/data/feedback_input.txt
+aiesimulator_output/data/y_p4.txt
+aiesimulator_output/data/y_p1.txt
+IP-INFO: deleting ip PSIP_ps_i23 
+IP-INFO: deleting packet ip 
+IP-INFO: deleting packet ip 
+IP-INFO: deleting packet ip 
+IP-INFO: deleting packet ip 
+IP-INFO: deleting packet ip 
+IP-INFO: deleting packet ip 
+IP-INFO: deleting packet ip 
+[INFO] : Simulation Finished, Sim result: 0 Total Simulation time 14758001 ps, Wall clock time 31.49 s 
+AIEMLsim feature license is released.

@@ -1,0 +1,7 @@
+seed_inputs: True
+live_feedback: True
+dense_replay: True
+trajectory: True
+Instrumented observations include gather/scatter and multicast overhead. Logical dense tile budget excludes wrapper kernels.
+build wall seconds: 44.819
+simulation wall seconds: 0.221

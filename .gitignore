@@ -45,6 +45,5 @@ experiments/autoregression_2/build/dense_aie_1795635091543587892/src/*
 !/experiments/autoregression/build/adapters_6_aie_1795649406803056583/
 /experiments/autoregression/build/adapters_6_aie_1795649406803056583/Work/
 
-
-
+!experiments/autoregression/results/*_diagnostics/
 
