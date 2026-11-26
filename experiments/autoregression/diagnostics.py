@@ -23,7 +23,7 @@ def archive_diagnostics(project, archive, mode):
     """Preserve logs even when capture validation fails; tolerate old builds."""
     destination = archive.with_name(archive.name+'_diagnostics')
     destination.mkdir(parents=True, exist_ok=True)
-    files = [project/name for name in ('log','AIESimulator.log','AIECompiler.log','Map_Report.csv')]
+    files = [project/name for name in ('log','AIESimulator.log','AIECompiler.log','Map_Report.csv','aie_pipeline.json')]
     profiles = sorted((project/f'{mode}simulator_output').glob('profile_funct*.txt'))
     for path in files+profiles:
         if path.is_file():

@@ -180,3 +180,65 @@ Transfer that directory with the summary/captures for performance analysis;
 it is not automatically tracked by the existing Git ignore exceptions.
 Analyze-only mode still supports old manifests. A cycle cap is not an acceptance
 criterion: require all ten complete frames and all four exact checks.
+
+## Milestone 2B: full cached predictor feedback
+
+`test_full_block` composes the existing cached conditional block, final affine
+LayerNorm (eps2^-8), and prediction MLP (folded eval BatchNorm, ReLU). All model
+parameters are synthetic. The `[4,192]` int8 scale2^-4 prediction is fed back
+without requantization. Three common history latents initialize one group of
+four candidates; first two conditioning frames are common, third uses candidate
+action0. Calls4–10 use actual preceding predictions with candidate actions1–7.
+Conditioning is supplied in advance, not generated from actions in this harness.
+Group0 is reset only on call1; the cache persists for all ten invocations.
+Calls3–10 produce eight future predictions. Outputs1/2 are drained and observed.
+
+Two references are maintained: autonomous rollout and persistent reference replay
+of actual hardware inputs. Replay still owns software KV, so it does not isolate
+hardware internal-cache differences. Exact seed and feedback checks plus maximum
+one-code replay disagreement are required. Autonomous drift is reported per call,
+not hidden by changing tolerance. The fixture is tested to change predictions if
+cache resets or conditioning order are wrong. Synthetic agreement is not model
+accuracy. Failed replay is a diagnostic gate, not grounds to widen tolerance.
+
+VM:
+
+```bash
+uv run --extra onnx python -m unittest experiments.autoregression.test_full_block_reference -v
+uv run --extra onnx python -m experiments.autoregression.test_full_block --write --search-builds 1
+```
+
+VM generation found198 predictor tiles, two full768-byte latent replicas, six
+128-byte output shards, and ten external input ports. Two scatters, gather, and
+controller add four kernels; this is not a measured occupied tile count. Only
+external conditioning/control inputs receive input files/PLIO connections.
+The default search budget is64; the recorded VM check used1, so placement may
+change in a default search. Adapters derive their maps after the selected lowering.
+
+Workstation, stop on failure:
+
+```bash
+uv run --extra onnx python -m experiments.autoregression.test_full_block --x86 --search-builds 1
+uv run --extra onnx python -m experiments.autoregression.test_full_block --aie --search-builds 1
+```
+
+Use fresh builds (the harness creates them), and transfer result summaries,
+captures, fixture/comparison NPZs and diagnostics directories. No default cycle
+limit; simulated-time updates every10000ns. Existing optional flags
+`--aie-cycle-limit`, `--display-run-interval-ns`, `--hang-detect-time-ns` apply.
+One simulator launch owns the cache and feedback loop. Do not call model.predict.
+
+Reanalyze without compiling or launching simulation:
+
+```bash
+uv run --extra onnx python -m experiments.autoregression.test_full_block --analyze BUILD_DIRECTORY --simulator aie
+```
+
+The build's saved rollout_fixture.npz is the source for reanalysis (not newly
+randomized weights). Manifests archive action schedule, physical ports, input
+file hashes, graph hash and commit. Logs/profiles and partial captures survive
+validation failure. Initialization is first observed history input beat to third
+output completion; per-call gaps and seven dependent prediction intervals are
+reported separately. Timing includes observation and adapter effects; it does
+not measure independent-group throughput. Shared-prefix operations and full
+conditioning generation remain deferred until the 2B workstation gate passes.
