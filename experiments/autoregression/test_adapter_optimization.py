@@ -1,4 +1,5 @@
 import shutil
+import itertools
 import subprocess
 import tempfile
 import unittest
@@ -37,12 +38,15 @@ template<size_t N> void store_v(int8* p,const std::array<int8,N>& a){for(int i=0
 }
 template<size_t N> void writeincr(std::vector<int8>* out,const std::array<int8,N>& a){out->insert(out->end(),a.begin(),a.end());}
 '''
-        for mapping in mappings:
-            with self.subTest(mapping=mapping[:4]),tempfile.TemporaryDirectory() as tmp:
+        for mapping,buffered in itertools.product(mappings,(False,True)):
+            with self.subTest(mapping=mapping[:4],buffered=buffered),tempfile.TemporaryDirectory() as tmp:
                 for start,origin,count in copy_segments(mapping):
                     self.assertEqual(mapping[start:start+count],[-1]*count if origin<0 else list(range(origin,origin+count)))
                 code=prelude+'int main(){Buffer frame,shard0; std::vector<int8> output;auto* shard=&output; alignas(32) int8 values[1024]{}; for(int i=0;i<1024;++i)frame.v[i]=(i%201)-100;\n'
-                code+=scatter_body(mapping)+'for(int i=0;i<output.size();++i)shard0.v[i]=output[i];\n'+gather_body(mapping,'shard0')
+                if buffered:code=code.replace('auto* shard=&output;', 'Buffer shard;')
+                code+=scatter_body(mapping,buffered)
+                if buffered:code+=f'output.assign(shard.data(),shard.data()+{len(mapping)});\n'
+                code+='for(int i=0;i<output.size();++i)shard0.v[i]=output[i];\n'+gather_body(mapping,'shard0')
                 code+='for(auto v:output)std::cout<<int(v)<<" ";std::cout<<"\\n";for(auto v:values)std::cout<<int(v)<<" ";}'
                 root=Path(tmp);(root/'copy.cpp').write_text(code)
                 subprocess.run([compiler,'-std=c++17',str(root/'copy.cpp'),'-o',str(root/'copy')],check=True,capture_output=True)

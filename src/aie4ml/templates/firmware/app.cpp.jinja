@@ -1,7 +1,11 @@
 #include "parameters.h"
 #include "top_graph.h"
 {% if feedback %}
+{% if feedback.mode == 'acyclic' %}
+#include "kernels/rollout_diagnostic/rollout_diagnostic.h"
+{% else %}
 #include "kernels/rollout_controller/rollout_controller.h"
+{% endif %}
 {% if not feedback.direct %}
 #include "kernels/rollout_adapters/rollout_adapters.h"
 {% endif %}
@@ -25,7 +29,12 @@ template<typename... Ts> struct type_list {};
 class dut_graph : public graph {
 public:
 {% if feedback %}
+{% if feedback.mode == 'acyclic' %}
+  kernel diagnostic_source;
+  kernel diagnostic_sink;
+{% else %}
   kernel controller;
+{% endif %}
 {% if not feedback.direct %}
   kernel scatter[{{ feedback.inputs|length }}];
   kernel gather;
@@ -55,22 +64,34 @@ public:
 
   dut_graph() {
 {% if feedback %}
+{% if feedback.mode == 'acyclic' %}
+    diagnostic_source = kernel::create_object<rollout_source>();
+    diagnostic_sink = kernel::create_object<rollout_sink>();
+    source(diagnostic_source) = "src/kernels/rollout_diagnostic/rollout_diagnostic.cpp";
+    source(diagnostic_sink) = "src/kernels/rollout_diagnostic/rollout_diagnostic.cpp";
+    runtime<ratio>(diagnostic_source) = 0.9;
+    runtime<ratio>(diagnostic_sink) = 0.9;
+{% else %}
     controller = kernel::create_object<rollout_controller>();
     source(controller) = "src/kernels/rollout_controller/rollout_controller.cpp";
     runtime<ratio>(controller) = 0.9;
+{% endif %}
     // Compiler places this extra controller around the predictor's pinned tiles.
 {% endif %}
 {% if feedback %}
     observed_input = output_plio::create("feedback_input", plio_{{ plio_bitwidth }}_bits, "data/feedback_input.txt");
 {% if feedback.direct %}
-    connect<>(controller.out[0], dut.ifm[{{ feedback.inputs[0].port }}]);
+    connect<>({{ feedback.emitter }}.out[0], dut.ifm[{{ feedback.inputs[0].port }}]);
 {% else %}
 {% for p in feedback.inputs %}
     scatter[{{ loop.index0 }}] = kernel::create_object<rollout_scatter_{{ loop.index0 }}>();
     source(scatter[{{ loop.index0 }}]) = "src/kernels/rollout_adapters/rollout_adapters.cpp";
     runtime<ratio>(scatter[{{ loop.index0 }}]) = 0.9;
-    connect<>(controller.out[0], scatter[{{ loop.index0 }}].in[0]);
+    connect<>({{ feedback.emitter }}.out[0], scatter[{{ loop.index0 }}].in[0]);
     dimensions(scatter[{{ loop.index0 }}].in[0]) = { {{ feedback.elements }} };
+{% if feedback.scatter_output == 'buffer' %}
+    dimensions(scatter[{{ loop.index0 }}].out[0]) = { {{ p.elements }} };
+{% endif %}
     connect<>(scatter[{{ loop.index0 }}].out[0], dut.ifm[{{ p.port }}]);
 {% endfor %}
     gather = kernel::create_object<rollout_gather>();
@@ -81,13 +102,13 @@ public:
     connect<>(dut.ofm[{{ p.port }}], gather.in[{{ loop.index0 }}]);
     dimensions(gather.in[{{ loop.index0 }}]) = { {{ p.elements }} };
 {% endfor %}
-    connect<>(gather.out[0], controller.in[0]);
+    connect<>(gather.out[0], {{ feedback.receiver }}.in[0]);
 {% endif %}
 {% for port in feedback.external_ports %}
     plio_data[{{ port }}] = input_plio::create("PLIO_ifm_{{ port }}", plio_{{ plio_bitwidth }}_bits, "data/ifm_c{{ port }}.txt");
     connect<>(plio_data[{{ port }}].out[0], dut.ifm[{{ port }}]);
 {% endfor %}
-    connect<>(controller.out[0], observed_input.in[0]);
+    connect<>({{ feedback.emitter }}.out[0], observed_input.in[0]);
 {% else %}
     for (int col = 0; col < {{ graph_plan.graph_input_count }}; ++col) {
       plio_data[col] = input_plio::create(
@@ -127,7 +148,7 @@ public:
       );
 {% if feedback %}
 {% if feedback.direct %}
-      if (ch == {{ feedback.outputs[0].port }}) connect<>(dut.ofm[ch], controller.in[0]);
+      if (ch == {{ feedback.outputs[0].port }}) connect<>(dut.ofm[ch], {{ feedback.receiver }}.in[0]);
 {% endif %}
       connect<>(dut.ofm[ch], plio_ofm[ch].in[0]);
 {% else %}

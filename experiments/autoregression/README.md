@@ -242,3 +242,54 @@ output completion; per-call gaps and seven dependent prediction intervals are
 reported separately. Timing includes observation and adapter effects; it does
 not measure independent-group throughput. Shared-prefix operations and full
 conditioning generation remain deferred until the 2B workstation gate passes.
+
+### Isolating the AIE translation exception
+
+The original full-block x86 run passes; AIE fails during MeIr→UDM translation
+before simulation. Root cause remains unconfirmed. Do not change control framing
+or predictor placement while comparing these diagnostic modes.
+
+`--topology acyclic --replay-inputs FILE` replaces the controller with two
+independent kernels: a source emits all ten saved input frames; a sink drains
+all ten predictions. There is no sink-to-source edge or synchronization token.
+The source stores7680 int8 bytes; ITERS remains10. This graph can pipeline inputs,
+so its output intervals are NOT dependent autoregressive response times.
+Analysis checks exact prerecorded inputs and stateful replay, and explicitly
+omits live-feedback acceptance. It cannot pass milestone2B.
+
+`--scatter-output buffer` independently changes scatter outputs to explicitly
+sized output buffers. Vector copy mappings are unchanged. Default is still
+closed-loop/stream, including the controller scheduling separator.
+
+First comparison, on workstation (compile only, no simulation):
+
+```bash
+uv run --extra onnx python -m experiments.autoregression.test_full_block --aie --compile-only --search-builds 1 --topology acyclic --replay-inputs experiments/autoregression/results/full_block_x86_1795657472121482517_feedback_input.txt
+```
+
+If this passes while the original closed-loop/stream fails, stop and transfer
+logs/intermediates: the structural cycle is implicated, not proven to be the sole
+cause. If it fails at the same phase, test buffered scatter without changing other
+settings:
+
+```bash
+uv run --extra onnx python -m experiments.autoregression.test_full_block --aie --compile-only --search-builds 1 --topology acyclic --scatter-output buffer --replay-inputs experiments/autoregression/results/full_block_x86_1795657472121482517_feedback_input.txt
+```
+
+If buffered scatter passes, test it with real feedback:
+
+```bash
+uv run --extra onnx python -m experiments.autoregression.test_full_block --aie --compile-only --search-builds 1 --scatter-output buffer
+```
+
+Remove `--compile-only` and run x86 followed by AIE to validate whichever mode is
+being tested numerically. Every command generates a fresh build. Compile success
+is not simulation success. To simulate an already compiled tree without rebuilding,
+run its `make x86sim` or `make aiesim AIESIM_FLAGS='--profile --display-run-interval=10000'`,
+then use harness `--analyze BUILD_DIRECTORY --simulator x86|aie`.
+Diagnostic frame arrays are saved in the build and results archive for reanalysis.
+No default cycle cap is introduced. `--compile-only` requires --x86 or --aie.
+Compiler Work/temp/*.json are archived under results/<run>_diagnostics/Work_temp
+when the build returns or raises; if the compiler hangs, preserve them manually.
+PCH files are excluded. Logs, generated layouts and node IDs must be compared
+within their own build, since added source/sink kernels change compiler numbering.

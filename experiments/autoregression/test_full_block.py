@@ -48,7 +48,12 @@ def analyze(path, mode, manifest):
         y[:,mapping[valid]]=values[:,valid]
     y=y.reshape(10,4,192)
     checks,delta,drift,replay,autonomous=compare(x,y,params,raw,bias,feeds)
+    acyclic=manifest.get('topology','closed-loop')=='acyclic'
+    if acyclic:
+        checks.pop('live_feedback')
+        checks['prerecorded_inputs']=np.array_equal(x,np.load(path/'diagnostic_inputs.npy',allow_pickle=False))
     lines=[f'{k}: {v}' for k,v in checks.items()]
+    if acyclic:lines.insert(0,'ACYCLIC DIAGNOSTIC ONLY: no live feedback; cannot satisfy milestone 2B.')
     for i in range(10):
         lines.append(f'invocation {i+1}: action={ACTION_SCHEDULE[i]}, valid_keys={min(i+1,3)}, replay_max={delta[i].max()}, replay_mismatches={np.count_nonzero(delta[i])}/768, autonomous_drift_max={drift[i].max()}, autonomous_drift_mismatches={np.count_nonzero(drift[i])}/768')
     lines += [f'Output saturation codes: {np.count_nonzero((y==-128)|(y==127))}/{y.size}',
@@ -61,15 +66,20 @@ def analyze(path, mode, manifest):
         lines += [f'Observed history initialization to first future prediction ns: {ty[2]-first}']
         lines += [f'invocation {i+1}: input_complete_ns={a}, prediction_complete_ns={b}, observation_gap_ns={b-a}' for i,(a,b) in enumerate(zip(tx,ty))]
         spacing=np.diff(ty[2:])
-        lines += [f'Dependent prediction intervals ns: {spacing.tolist()}',f'Mean dependent prediction interval ns: {spacing.mean()}',
+        label='Prerecorded output' if acyclic else 'Dependent prediction'
+        lines += [f'{label} intervals ns: {spacing.tolist()}',f'Mean {label.lower()} interval ns: {spacing.mean()}',
                   f'Output-to-next-input observation gaps ns: {(tx[3:]-ty[2:-1]).tolist()}',
-                  'Instrumented single-group closed loop; includes adapter/observer effects, not independent-group throughput.']
+                  ('Acyclic pipeline observations; negative output-to-next-input gaps can reflect overlap.' if acyclic else 'Instrumented single-group closed loop; includes adapter/observer effects, not independent-group throughput.')]
     return dict(inputs=x,outputs=y,replay=replay['prediction_output'],autonomous=autonomous['prediction_output'],replay_delta=delta,drift=drift),checks,lines
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for mode in ('write','x86','aie'):parser.add_argument('--'+mode,action='store_true')
+    parser.add_argument('--topology',choices=('closed-loop','acyclic'),default='closed-loop')
+    parser.add_argument('--scatter-output',choices=('stream','buffer'),default='stream')
+    parser.add_argument('--replay-inputs',type=Path,help='Passing x86 feedback_input text capture, required for acyclic diagnostic')
+    parser.add_argument('--compile-only',action='store_true',help='Compile --x86 or --aie, never simulate')
     parser.add_argument('--max-tiles',type=int,default=240)
     parser.add_argument('--search-builds',type=int,default=64)
     parser.add_argument('--aie-cycle-limit',type=int)
@@ -81,13 +91,15 @@ def main():
     try:flags=aie_flags(args.aie_cycle_limit,args.display_run_interval_ns,args.hang_detect_time_ns)
     except ValueError as error:parser.error(str(error))
     if args.analyze and any((args.write,args.x86,args.aie)):parser.error('analyze cannot launch a build')
+    if args.compile_only and (args.analyze or args.write or not (args.x86 or args.aie)):parser.error('compile-only requires --x86 or --aie without write/analyze')
+    if not args.analyze and ((args.topology=='acyclic') != (args.replay_inputs is not None)):parser.error('acyclic requires --replay-inputs; closed-loop does not accept it')
     modes=[m for m in ('x86','aie') if getattr(args,m)] or (['write'] if args.write else [])
     if args.analyze:modes=[args.simulator]
     if not modes:
         p,r,b,f=fixture();x,traces=sequence(p,r,b,f)
         print(f'Reference ready: {x.shape}; eight future predictions, three history calls plus seven feedback calls.')
     for mode in modes:
-        tag=f'full_block_{mode}_{time.time_ns()}'
+        tag=f'full_block_{args.topology}_{args.scatter_output}_{mode}_{time.time_ns()}'
         if args.analyze:tag=f'{args.analyze.name}_analysis_{time.time_ns()}'
         path=args.analyze or ROOT/'build'/tag
         archive=ROOT/'results'/tag;archive.parent.mkdir(exist_ok=True)
@@ -96,10 +108,19 @@ def main():
         else:
             p,r,b,f=fixture();x,traces=sequence(p,r,b,f)
             model,digest=lower(path,p,r,b,f,args.max_tiles,args.search_builds)
+            config=model.context.aie_config['Feedback']
+            config.update(Mode=args.topology,ScatterOutput=args.scatter_output)
+            if args.topology=='acyclic':
+                replay_inputs=read_frames(args.replay_inputs,768).reshape(10,4,192)
+                if not np.array_equal(replay_inputs[:3],f['x_q'][:3]):raise ValueError('Replay history does not match this fixture')
+                config['FrameCodes']=replay_inputs.reshape(-1).tolist()
             model.write();write_external_inputs(model,f)
+            if args.topology=='acyclic':np.save(path/'diagnostic_inputs.npy',replay_inputs)
             save_fixture(path/'rollout_fixture.npz',p,r,b,f)
             np.savez(archive.with_name(tag+'_reference.npz'),inputs=x,**traces)
-            manifest={'feedback':feedback_context(model.context),'iterations':10,'action_schedule':ACTION_SCHEDULE,
+            manifest={'topology':args.topology,'scatter_output':args.scatter_output,'compile_only':args.compile_only,
+                'replay_input_sha256':hashlib.sha256(args.replay_inputs.read_bytes()).hexdigest() if args.replay_inputs else None,
+                'feedback':feedback_context(model.context),'iterations':10,'action_schedule':ACTION_SCHEDULE,
                 'max_tiles':args.max_tiles,'search_builds':args.search_builds,'onnx_sha256':digest,
                 'commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
                 'git_status':subprocess.check_output(['git','status','--short'],text=True),
@@ -110,6 +131,7 @@ def main():
             (path/'feedback_manifest.json').write_text(json.dumps(manifest,indent=2))
         archive.with_suffix('.json').write_text(json.dumps(manifest,indent=2))
         shutil.copyfile(path/'rollout_fixture.npz',archive.with_name(tag+'_fixture.npz'))
+        if (path/'diagnostic_inputs.npy').exists():shutil.copyfile(path/'diagnostic_inputs.npy',archive.with_name(tag+'_diagnostic_inputs.npy'))
         print(f'Project: {path}',flush=True)
         if mode=='write':continue
         wall=[]
@@ -118,6 +140,10 @@ def main():
             try:
                 model.compile() if mode=='x86' else model.build()
                 wall.append(f'build wall seconds: {time.perf_counter()-start:.3f}')
+                if args.compile_only:
+                    archive.with_suffix('.txt').write_text('Compile-only completed; no simulation or correctness gate claimed.\n'+'\n'.join(wall)+'\n')
+                    print('Compile-only completed; no simulation.',flush=True)
+                    continue
                 start=time.perf_counter(); print(f'Simulator flags: {flags if mode=="aie" else "x86"}',flush=True)
                 model.build(mode+'sim',variables={'AIESIM_FLAGS':flags} if mode=='aie' else None)
                 wall.append(f'simulation wall seconds: {time.perf_counter()-start:.3f}')

@@ -28,6 +28,11 @@ def archive_diagnostics(project, archive, mode):
     for path in files+profiles:
         if path.is_file():
             shutil.copyfile(path,destination/path.name)
+    compiler_temp=project/'Work/temp'
+    for path in sorted(compiler_temp.glob('*.json')):
+        temp_target=destination/'Work_temp'
+        temp_target.mkdir(exist_ok=True)
+        shutil.copyfile(path,temp_target/path.name)
     return diagnostic_summary(project, mode)
 
 

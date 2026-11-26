@@ -58,9 +58,19 @@ def feedback_context(ctx):
     if (not isinstance(seeds, list) or len(seeds) != 3*elements
             or any(type(v) is not int or not -128 <= v <= 127 for v in seeds)):
         raise ValueError(f'Feedback requires {3*elements} signed int8 SeedCodes')
+    mode = config.get('Mode', 'closed-loop')
+    scatter_output = config.get('ScatterOutput', 'stream')
+    if mode not in ('closed-loop', 'acyclic') or scatter_output not in ('stream', 'buffer'):
+        raise ValueError('Invalid feedback Mode or ScatterOutput')
+    frames = config.get('FrameCodes')
+    if mode == 'acyclic' and (not isinstance(frames, list) or len(frames) != 10*elements
+            or any(type(v) is not int or not -128 <= v <= 127 for v in frames)):
+        raise ValueError('Acyclic diagnostic requires ten complete signed int8 FrameCodes')
     direct = all(len(selected[d]) == 1 and selected[d][0]['mapping'] == list(range(elements))
-                 for d in selected) and not config.get('ForceAdapters', False)
-    return dict(history_tokens=3, elements=elements, shape=list(shape), seeds=seeds,
+                 for d in selected) and not config.get('ForceAdapters', False) and mode == 'closed-loop' and scatter_output == 'stream'
+    return dict(mode=mode, scatter_output=scatter_output, frames=frames if mode == 'acyclic' else None,
+                emitter='diagnostic_source' if mode == 'acyclic' else 'controller',
+                receiver='diagnostic_sink' if mode == 'acyclic' else 'controller', history_tokens=3, elements=elements, shape=list(shape), seeds=seeds,
                 inputs=selected['input'], outputs=selected['output'], direct=direct,
                 external_ports=[p['port'] for p in ports if p['direction']=='input' and p['tensor']!=names['input']],
                 input_tensor=names['input'], output_tensor=names['output'])
@@ -79,7 +89,7 @@ def copy_segments(mapping):
     return result
 
 
-def scatter_body(mapping):
+def scatter_body(mapping, buffered=False):
     lines = []
     i = 0
     while i < len(mapping):
@@ -90,16 +100,17 @@ def scatter_body(mapping):
             end = i+16
             while end < len(mapping) and mapping[end:end+16] == list(range(start+end-i,start+end-i+16)):
                 end += 16
-            lines.append(f' for (int j=0;j<{end-i};j+=16) writeincr(shard, aie::load_v<16>(frame.data()+{start}+j));')
+            operation = (f'aie::store_v(shard.data()+{i}+j, ' if buffered else 'writeincr(shard, ')
+            lines.append(f' for (int j=0;j<{end-i};j+=16) '+operation+f'aie::load_v<16>(frame.data()+{start}+j));')
             i = end
         elif all(v < 0 for v in chunk):
-            lines.append(' writeincr(shard, aie::zeros<int8,16>());')
+            lines.append(f' aie::store_v(shard.data()+{i}, aie::zeros<int8,16>());' if buffered else ' writeincr(shard, aie::zeros<int8,16>());')
             i += 16
         else:
             # Small unaligned or mixed-padding fragment; no runtime index table.
             lines.append(' { alignas(32) int8 fragment[16];')
             lines.extend(f' fragment[{j}] = '+('0;' if v<0 else f'frame.data()[{v}];') for j,v in enumerate(chunk))
-            lines.append(' writeincr(shard,aie::load_v<16>(fragment)); }')
+            lines.append(f' aie::store_v(shard.data()+{i},aie::load_v<16>(fragment)); }}' if buffered else ' writeincr(shard,aie::load_v<16>(fragment)); }')
             i += 16
     return '\n'.join(lines)+'\n'
 
@@ -130,6 +141,28 @@ def write_feedback_sources(directory, feedback):
     (controller/'rollout_config.h').write_text(f'#pragma once\n#define ROLLOUT_ELEMENTS {n}\n')
     (controller/'rollout_seeds.h').write_text('#pragma once\nalignas(32) static const int8 rollout_seeds['
         + str(3*n) + '] = {' + ','.join(map(str, feedback['seeds'])) + '};\n')
+    if feedback['mode'] == 'acyclic':
+        diagnostic = root/'rollout_diagnostic'
+        diagnostic.mkdir(exist_ok=True)
+        (diagnostic/'rollout_diagnostic.h').write_text("""#pragma once
+#include <adf.h>
+class rollout_source {
+  int iteration = 0;
+public:
+  void run(output_stream<int8>* forward);
+  static void registerKernelClass() { REGISTER_FUNCTION(rollout_source::run); }
+};
+class rollout_sink {
+public:
+  void run(input_stream<int8>* prediction);
+  static void registerKernelClass() { REGISTER_FUNCTION(rollout_sink::run); }
+};
+""")
+        code = '#include "rollout_diagnostic.h"\n#include <aie_api/aie.hpp>\n#include <aie_api/aie_adf.hpp>\n'
+        code += f'alignas(32) static const int8 frames[{10*n}] = {{' + ','.join(map(str,feedback['frames'])) + '};\n'
+        code += f'void rollout_source::run(output_stream<int8>* forward) {{ for(int i=0;i<{n};i+=16) writeincr(forward,aie::load_v<16>(frames+iteration*{n}+i)); ++iteration; }}\n'
+        code += f'void rollout_sink::run(input_stream<int8>* prediction) {{ for(int i=0;i<{n};i+=16) {{ auto value=readincr_v<16>(prediction); (void)value; }} }}\n'
+        (diagnostic/'rollout_diagnostic.cpp').write_text(code)
     if feedback['direct']:
         return
     target = root/'rollout_adapters'
@@ -138,9 +171,10 @@ def write_feedback_sources(directory, feedback):
     source = '#include "rollout_adapters.h"\n#include <aie_api/aie.hpp>\n#include <aie_api/aie_adf.hpp>\n'
     for i, p in enumerate(feedback['inputs']):
         name = f'rollout_scatter_{i}'
-        signature = 'input_buffer<int8>& frame, output_stream<int8>* shard'
+        buffered = feedback['scatter_output'] == 'buffer'
+        signature = 'input_buffer<int8>& frame, ' + ('output_buffer<int8>& shard' if buffered else 'output_stream<int8>* shard')
         header += f'class {name} {{ public: void run({signature}); static void registerKernelClass() {{ REGISTER_FUNCTION({name}::run); }} }};\n'
-        source += f'void {name}::run({signature}) {{\n' + scatter_body(p['mapping']) + '}\n'
+        source += f'void {name}::run({signature}) {{\n' + scatter_body(p['mapping'], buffered) + '}\n'
     args = ', '.join(f'input_buffer<int8>& shard{i}' for i in range(len(feedback['outputs'])))
     signature = args + ', output_stream<int8>* frame'
     header += f'class rollout_gather {{ public: void run({signature}); static void registerKernelClass() {{ REGISTER_FUNCTION(rollout_gather::run); }} }};\n'
