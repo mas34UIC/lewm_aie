@@ -66,8 +66,64 @@ def feedback_context(ctx):
                 input_tensor=names['input'], output_tensor=names['output'])
 
 
+def copy_segments(mapping):
+    """Coalesce physical positions into contiguous logical runs or padding."""
+    result = []
+    for physical, logical in enumerate(mapping):
+        if result:
+            start, origin, count = result[-1]
+            if (origin < 0 and logical < 0) or (origin >= 0 and logical == origin+count):
+                result[-1] = (start, origin, count+1)
+                continue
+        result.append((physical, logical, 1))
+    return result
+
+
+def scatter_body(mapping):
+    lines = []
+    i = 0
+    while i < len(mapping):
+        chunk = mapping[i:i+16]
+        start = chunk[0]
+        vector = start >= 0 and start % 16 == 0 and chunk == list(range(start,start+16))
+        if vector:
+            end = i+16
+            while end < len(mapping) and mapping[end:end+16] == list(range(start+end-i,start+end-i+16)):
+                end += 16
+            lines.append(f' for (int j=0;j<{end-i};j+=16) writeincr(shard, aie::load_v<16>(frame.data()+{start}+j));')
+            i = end
+        elif all(v < 0 for v in chunk):
+            lines.append(' writeincr(shard, aie::zeros<int8,16>());')
+            i += 16
+        else:
+            # Small unaligned or mixed-padding fragment; no runtime index table.
+            lines.append(' { alignas(32) int8 fragment[16];')
+            lines.extend(f' fragment[{j}] = '+('0;' if v<0 else f'frame.data()[{v}];') for j,v in enumerate(chunk))
+            lines.append(' writeincr(shard,aie::load_v<16>(fragment)); }')
+            i += 16
+    return '\n'.join(lines)+'\n'
+
+
+def gather_body(mapping, shard):
+    lines = []
+    for physical, logical, count in copy_segments(mapping):
+        if logical < 0:
+            continue
+        # Both addresses must align; otherwise retain the exact scalar copy.
+        lead = min(count, (-physical)%16) if physical%16 == logical%16 else count
+        bulk = (count-lead)//16*16
+        if lead:
+            lines.append(f' for(int j=0;j<{lead};++j) values[{logical}+j]={shard}.data()[{physical}+j];')
+        if bulk:
+            lines.append(f' for(int j=0;j<{bulk};j+=16) aie::store_v(values+{logical+lead}+j, aie::load_v<16>({shard}.data()+{physical+lead}+j));')
+        tail = count-lead-bulk
+        if tail:
+            lines.append(f' for(int j=0;j<{tail};++j) values[{logical+lead+bulk}+j]={shard}.data()[{physical+lead+bulk}+j];')
+    return '\n'.join(lines)+'\n'
+
+
 def write_feedback_sources(directory, feedback):
-    """Generate buffer adapters with static maps, never placement coordinates."""
+    """Generate vector copies from static layouts, never placement coordinates."""
     root = directory / 'src/kernels'
     controller = root / 'rollout_controller'
     n = feedback['elements']
@@ -84,16 +140,13 @@ def write_feedback_sources(directory, feedback):
         name = f'rollout_scatter_{i}'
         signature = 'input_buffer<int8>& frame, output_stream<int8>* shard'
         header += f'class {name} {{ public: void run({signature}); static void registerKernelClass() {{ REGISTER_FUNCTION({name}::run); }} }};\n'
-        mapping = ','.join(map(str, p['mapping']))
-        source += f'void {name}::run({signature}) {{\n static const int map[] = {{{mapping}}};\n alignas(32) int8 values[16];\n'
-        source += f' for (int i=0; i<{p["elements"]}; i+=16) {{ for (int j=0;j<16;++j) values[j] = map[i+j]<0 ? 0 : frame.data()[map[i+j]]; writeincr(shard, aie::load_v<16>(values)); }}\n}}\n'
+        source += f'void {name}::run({signature}) {{\n' + scatter_body(p['mapping']) + '}\n'
     args = ', '.join(f'input_buffer<int8>& shard{i}' for i in range(len(feedback['outputs'])))
     signature = args + ', output_stream<int8>* frame'
     header += f'class rollout_gather {{ public: void run({signature}); static void registerKernelClass() {{ REGISTER_FUNCTION(rollout_gather::run); }} }};\n'
     source += f'void rollout_gather::run({signature}) {{\n alignas(32) int8 values[{n}];\n'
     for i,p in enumerate(feedback['outputs']):
-        source += ' static const int map'+str(i)+'[] = {'+','.join(map(str,p['mapping']))+'};\n'
-        source += f' for(int j=0;j<{p["elements"]};++j) if(map{i}[j]>=0) values[map{i}[j]]=shard{i}.data()[j];\n'
+        source += gather_body(p['mapping'], f'shard{i}')
     source += f' for(int i=0;i<{n};i+=16) writeincr(frame,aie::load_v<16>(values+i));\n}}\n'
     (target/'rollout_adapters.h').write_text(header)
     (target/'rollout_adapters.cpp').write_text(source)

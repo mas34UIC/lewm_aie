@@ -13,6 +13,7 @@ from aie4ml.feedback import feedback_context
 from aie4ml.simulation import read_aiesim_output
 from .reference import transform
 from .timing import completion_times
+from .diagnostics import aie_flags, archive_diagnostics
 
 ROOT = Path(__file__).resolve().parent
 ITERS = 10
@@ -87,16 +88,22 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for mode in ('write','x86','aie'): parser.add_argument('--'+mode,action='store_true')
     parser.add_argument('--tiles',type=int,choices=(6,12),default=6)
-    parser.add_argument('--aie-cycle-limit',type=int,default=1000000)
+    parser.add_argument('--aie-cycle-limit',type=int,help='Optional diagnostic cycle cap; omitted by default')
+    parser.add_argument('--display-run-interval-ns',type=int,default=10000,help='Simulated ns between timestamps; 0 disables')
+    parser.add_argument('--hang-detect-time-ns',type=int,help='Optional all-core stall detection interval; -1 disables simulator hang detection')
     parser.add_argument('--analyze',type=Path)
     parser.add_argument('--simulator',choices=('x86','aie'),default='aie')
     args=parser.parse_args()
-    if args.aie_cycle_limit<=0: parser.error('cycle limit must be positive')
+    try:
+        flags=aie_flags(args.aie_cycle_limit,args.display_run_interval_ns,args.hang_detect_time_ns)
+    except ValueError as error:
+        parser.error(str(error))
     if args.analyze and any((args.write,args.x86,args.aie)): parser.error('analyze cannot launch a build')
     modes=[m for m in ('x86','aie') if getattr(args,m)] or (['write'] if args.write else [])
     if args.analyze: modes=[args.simulator]
     for mode in modes:
         tag=f'adapters_{args.tiles}_{mode}_{time.time_ns()}'
+        if args.analyze: tag=f'{args.analyze.name}_analysis_{time.time_ns()}'
         path=args.analyze or ROOT/'build'/tag
         archive=ROOT/'results'/tag; archive.parent.mkdir(exist_ok=True)
         if args.analyze:
@@ -105,6 +112,9 @@ def main():
             model=lower(path,args.tiles); model.write()
             manifest={'feedback':feedback_context(model.context),'tiles':args.tiles,'iterations':10,
                       'aie_cycle_limit':args.aie_cycle_limit,'mode':mode,
+                      'display_run_interval_ns':args.display_run_interval_ns,'hang_detect_time_ns':args.hang_detect_time_ns,
+                      'aiesim_flags':flags if mode=='aie' else None,
+                      'simulator_command':f'aiesimulator --pkg-dir=./Work {flags}' if mode=='aie' else None,
                       'commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
                       'git_status':subprocess.check_output(['git','status','--short'],text=True),
                       'onnx_sha256':hashlib.sha256(graph().SerializeToString()).hexdigest(),
@@ -119,11 +129,21 @@ def main():
             model.compile() if mode=='x86' else model.build()
             wall.append(f'build wall seconds: {time.perf_counter()-start:.3f}')
             start=time.perf_counter()
-            model.build(mode+'sim',variables={'AIESIM_FLAGS':f'--profile --simulation-cycle-timeout={args.aie_cycle_limit}'} if mode=='aie' else None)
+            print('AIE simulator flags: '+flags,flush=True) if mode=='aie' else None
+            try:
+                model.build(mode+'sim',variables={'AIESIM_FLAGS':flags} if mode=='aie' else None)
+            finally:
+                archive_diagnostics(path,archive,mode)
             wall.append(f'simulation wall seconds: {time.perf_counter()-start:.3f}')
         for capture in (path/f'{mode}simulator_output/data').glob('*.txt'):
             archive.with_name(tag+'_'+capture.name).write_text(capture.read_text())
+        diagnostics=archive_diagnostics(path,archive,mode)
+        # Write diagnostics before strict capture checks, including interrupted runs.
+        archive.with_suffix('.txt').write_text('\n'.join(diagnostics+wall)+'\n')
         x,y,checks,lines=analyze(path,mode,manifest)
+        if args.analyze:
+            lines.insert(0,f'Analysis only: {path.resolve()}; no new simulation or optimized-kernel measurement')
+        lines += diagnostics
         np.savez(archive.with_suffix('.npz'),inputs=x,outputs=y)
         archive.with_suffix('.txt').write_text('\n'.join(lines+wall)+'\n')
         print('\n'.join(lines+wall))

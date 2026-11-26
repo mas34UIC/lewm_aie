@@ -111,13 +111,13 @@ one input shard and six output shards; budget 12 produces two input shards and
 six output shards. Wrapper kernels add 3 and 4 kernels respectively, outside
 those dense budgets. Actual placement, routing, memory allocation, and timing
 remain workstation checks; kernel counts are not measured occupied tile counts.
-Gather stack is explicitly provisioned at 4096 bytes. Adapters currently use
-static index maps for correctness; their latency is included in observations.
+Gather stack is explicitly provisioned at 4096 bytes. Adapters emit contiguous aligned vector copies and scalar fragment fallbacks;
+their latency is included in observations. No runtime index lookup tables remain.
 
 VM checks:
 
 ```bash
-uv run --extra onnx python -m unittest experiments.autoregression.test_reference experiments.autoregression.test_adapter_reference -v
+uv run --extra onnx python -m unittest experiments.autoregression.test_reference experiments.autoregression.test_adapter_reference experiments.autoregression.test_adapter_optimization -v
 uv run --extra onnx python -m experiments.autoregression.test_adapters --write --tiles 6
 uv run --extra onnx python -m experiments.autoregression.test_adapters --write --tiles 12
 ```
@@ -131,8 +131,12 @@ uv run --extra onnx python -m experiments.autoregression.test_adapters --x86 --t
 uv run --extra onnx python -m experiments.autoregression.test_adapters --aie --tiles 12
 ```
 
-AIE defaults to 1,000,000 diagnostic cycles (800 us at 1.25 GHz), configurable
-with `--aie-cycle-limit`; this is not a wall timeout. Require all four exact
+The adapter harness has **no default cycle limit**. It prints simulated-time
+progress every 10,000 ns (`--display-run-interval-ns`; use 0 to disable).
+An explicit `--aie-cycle-limit N` caps a diagnostic rerun, not wall time.
+Optional `--hang-detect-time-ns N` forwards the all-active-core stall detector;
+omit it to retain simulator defaults, or use -1 to disable that detector.
+Neither progress timestamps nor hang detection measure completed invocations. Require all four exact
 checks, complete ten-frame captures, and termination. Simulation exit alone is
 insufficient. The manifest archives physical maps, seed/transform identity,
 commit, dirty status and graph hash. Build trees are unique. Captures and results
@@ -149,3 +153,30 @@ the latest completion across output shards. Reported feedback spacing is
 output-to-next-output; output-to-next-input is reported separately. These include
 observer/adapter effects and are not isolated kernel costs. No full-block
 integration or tile reduction should start before this workstation gate passes.
+
+### Adapter optimization baseline and rerun
+
+Both original 6/12-tile layouts passed x86 and AIE exactly. Original AIE mean
+feedback intervals were12.2775/9.2133us; simulation wall867.136/633.521s.
+The 6-tile log reports800us total simulation despite last prediction117.776us.
+Its profiles report scatter7548cc, gather7129cc, controller15333cc per call.
+Controller cycles include waits and must not be summed with the other stages.
+
+The generator now uses aligned16-byte copies for contiguous runs, zero vectors
+for padding and scalar fragments where required. VM host emulation checks copy
+indices only; Vitis compilation, cycle reductions and wall savings remain pending.
+Run both x86/AIE commands above in fresh builds. Default AIE flags are now
+`--profile --display-run-interval=10000`; no cycle cap is passed.
+For an explicitly bounded diagnostic rerun, for example:
+
+```bash
+uv run --extra onnx python -m experiments.autoregression.test_adapters --aie --tiles 6 --aie-cycle-limit 1000000
+```
+
+Logs, Map_Report.csv and available function-profile text files are copied to
+`results/<run>_diagnostics/`. Summary text includes the recorded command, final
+simulator duration and controller/adapter cycle statistics when available.
+Transfer that directory with the summary/captures for performance analysis;
+it is not automatically tracked by the existing Git ignore exceptions.
+Analyze-only mode still supports old manifests. A cycle cap is not an acceptance
+criterion: require all ten complete frames and all four exact checks.
