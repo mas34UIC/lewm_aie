@@ -1,0 +1,18 @@
+seed_inputs: True
+live_feedback: True
+stateful_replay_within_one_code: True
+invocation 1: action=past_action_0, valid_keys=1, replay_max=1, replay_mismatches=40/768, autonomous_drift_max=1, autonomous_drift_mismatches=40/768
+invocation 2: action=past_action_1, valid_keys=2, replay_max=1, replay_mismatches=24/768, autonomous_drift_max=1, autonomous_drift_mismatches=24/768
+invocation 3: action=candidate_action_0, valid_keys=3, replay_max=1, replay_mismatches=26/768, autonomous_drift_max=1, autonomous_drift_mismatches=26/768
+invocation 4: action=candidate_action_1, valid_keys=3, replay_max=1, replay_mismatches=95/768, autonomous_drift_max=1, autonomous_drift_mismatches=139/768
+invocation 5: action=candidate_action_2, valid_keys=3, replay_max=1, replay_mismatches=65/768, autonomous_drift_max=1, autonomous_drift_mismatches=256/768
+invocation 6: action=candidate_action_3, valid_keys=3, replay_max=1, replay_mismatches=94/768, autonomous_drift_max=2, autonomous_drift_mismatches=314/768
+invocation 7: action=candidate_action_4, valid_keys=3, replay_max=1, replay_mismatches=96/768, autonomous_drift_max=2, autonomous_drift_mismatches=330/768
+invocation 8: action=candidate_action_5, valid_keys=3, replay_max=1, replay_mismatches=68/768, autonomous_drift_max=2, autonomous_drift_mismatches=366/768
+invocation 9: action=candidate_action_6, valid_keys=3, replay_max=1, replay_mismatches=17/768, autonomous_drift_max=2, autonomous_drift_mismatches=386/768
+invocation 10: action=candidate_action_7, valid_keys=3, replay_max=1, replay_mismatches=75/768, autonomous_drift_max=2, autonomous_drift_mismatches=361/768
+Output saturation codes: 0/7680
+Replay owns a persistent software KV cache, not captured hardware KV; LN/cache numerical differences can accumulate.
+Synthetic quantization agreement is not trained-model accuracy. Autonomous drift is reported separately, not accepted by a widened tolerance.
+build wall seconds: 99.230
+simulation wall seconds: 1.685

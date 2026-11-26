@@ -47,3 +47,6 @@ experiments/autoregression_2/build/dense_aie_1795635091543587892/src/*
 
 !experiments/autoregression/results/*_diagnostics/
 
+!experiments/autoregression/build/full_block_aie_1795657477049709233/
+experiments/autoregression/build/full_block_aie_1795657477049709233/*
+!experiments/autoregression/build/full_block_aie_1795657477049709233/log
