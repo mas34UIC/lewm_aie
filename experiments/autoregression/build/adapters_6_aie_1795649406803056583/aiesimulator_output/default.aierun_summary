@@ -1,0 +1,1809 @@
+<ENTRY>
+{
+ "thisFile": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/default.aierun_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:32:15 2026",
+ "timestampMillis": "1795649535925",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/Work",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "AIE_COMPILER_WORKDIR",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Wed Nov 25 23:32:15 2026",
+ "timestampMillis": "1795649535925",
+ "buildStep": {
+  "cmdId": "af7a73f6-b83c-4925-a086-b73b4d694a0e",
+  "name": "aiesim",
+  "logFile": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/AIESimulator.log",
+  "commandLine": "aiesimulator --pkg-dir ./Work --profile --simulation-cycle-timeout=1000000 ",
+  "args": [
+   "aiesimulator",
+   "--pkg-dir ./Work",
+   "--profile",
+   "--simulation-cycle-timeout=1000000"
+  ],
+  "iniFiles": [],
+  "cwd": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Nov 25 23:32:15 2026",
+ "timestampMillis": "1795649535926",
+ "status": {
+  "cmdId": "af7a73f6-b83c-4925-a086-b73b4d694a0e",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Wed Nov 25 23:32:15 2026",
+ "timestampMillis": "1795649535926",
+ "buildSummary": {
+  "hardwarePlatform": "xcve2802-vsvh1760-2MP-e-S",
+  "hardwareDsa": "VC2802",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_COMPILE",
+  "target": "TT_AIESIM",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "",
+     "file": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/Work/temp/app.json",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/app.cpp"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "AIE",
+    "frequency": 1250,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2026.1"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:32:15 2026",
+ "timestampMillis": "1795649535927",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/throughput_info.json",
+  "name": "",
+  "fileType": "JSON",
+  "reportType": "AIE_THROUGHPUT",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:32:15 2026",
+ "timestampMillis": "1795649535927",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/AIESim_FIFO_Guidance.json",
+  "name": "",
+  "fileType": "JSON",
+  "reportType": "AIE_SIM_FIFO_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:32:15 2026",
+ "timestampMillis": "1795649535927",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/AIESim_Guidance.json",
+  "name": "",
+  "fileType": "JSON",
+  "reportType": "AIE_SIM_MEMORY_ACCESS_VIOLATION_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398496",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_4_5.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398497",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_5_2.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398497",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_7_1.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398497",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_4_0.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398497",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_5_0.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398497",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_4_5.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398497",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_6_4.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398498",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_5_4.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398498",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_5_0.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398498",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_8_2.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398498",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_7_2.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398498",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_7_1.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398498",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_6_4.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398498",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_4_2.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398498",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_6_1.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398498",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_4_1.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398499",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_4_4.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398499",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_1_0.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398499",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_5_5.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398499",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_8_1.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398499",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_7_0.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398499",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_8_2.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398499",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_4_3.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398499",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_5_3.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398499",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_5_3.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398499",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_4_4.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398500",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_5_5.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398500",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_7_0.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398500",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_0_0.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398500",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_5_6.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398500",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_4_2.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398500",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_4_0.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398500",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_6_3.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398500",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_4_0.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398500",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_5_0.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398500",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_5_1.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398501",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_5_4.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398501",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_6_0.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398501",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_5_2.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398501",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_5_3.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398501",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_8_0.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398501",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_1_0.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398501",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_6_3.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398501",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_0_0.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398501",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_2_0.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398501",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_7_2.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398502",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_4_3.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398502",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_4_1.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398502",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_5_3.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398502",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_6_2.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398502",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_8_1.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398502",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_3_0.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398502",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_5_2.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398502",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_5_6.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398502",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_2_0.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398502",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_1_0.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398502",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_8_0.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398503",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_5_5.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398503",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_6_0.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398503",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_6_3.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398503",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_8_1.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398503",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_4_0.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398503",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_3_0.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398503",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_5_4.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398503",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_7_2.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398503",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_0_0.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398503",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_8_2.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398504",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_7_2.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398504",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_6_2.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398504",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_5_5.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398504",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_4_4.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398504",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_1_0.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398504",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_7_1.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398504",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_8_1.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398504",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_5_1.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398504",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_6_0.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398504",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_4_2.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398505",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_6_1.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398505",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_5_6.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398505",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_6_0.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398505",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_6_4.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398505",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_6_3.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398505",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_4_1.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398505",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_6_4.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398505",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_3_0.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398505",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_2_0.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398505",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_5_4.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398506",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_8_0.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398506",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_3_0.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398506",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_6_2.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398506",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_5_0.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398506",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_7_0.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398506",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_8_0.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398506",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_6_1.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398506",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_4_1.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398506",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_4_5.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398506",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_4_2.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398507",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_6_1.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398507",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_2_0.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398507",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_5_1.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398507",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_6_2.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398507",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_0_0.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398507",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_7_0.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398507",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_4_4.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398507",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_5_6.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398508",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_5_2.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398508",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_8_2.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398508",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_4_3.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398508",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_5_1.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398508",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_4_3.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398508",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_funct_7_1.xml",
+  "name": "",
+  "fileType": "XML",
+  "reportType": "AIE_FUNCT_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398508",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/profile_instr_4_5.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "AIE_INSTR_PROFILE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398508",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/data/y_p0.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "SIMULATOR_OUTPUT",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398508",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/data/y_p5.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "SIMULATOR_OUTPUT",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398509",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/data/y_p2.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "SIMULATOR_OUTPUT",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398509",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/data/y_p3.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "SIMULATOR_OUTPUT",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398509",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/data/feedback_input.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "SIMULATOR_OUTPUT",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398509",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/data/y_p4.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "SIMULATOR_OUTPUT",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398509",
+ "report": {
+  "path": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/aiesimulator_output/data/y_p1.txt",
+  "name": "",
+  "fileType": "TEXT",
+  "reportType": "SIMULATOR_OUTPUT",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Nov 25 23:46:38 2026",
+ "timestampMillis": "1795650398509",
+ "status": {
+  "cmdId": "af7a73f6-b83c-4925-a086-b73b4d694a0e",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>

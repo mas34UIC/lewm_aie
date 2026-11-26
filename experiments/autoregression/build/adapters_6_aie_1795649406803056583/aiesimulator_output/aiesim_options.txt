@@ -1,0 +1,3 @@
+AIE_PKG_DIR=/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795649406803056583/./Work
+AIE_SIM_TIMEOUT=1000000
+AIE_PROFILE=All

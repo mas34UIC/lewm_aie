@@ -1,0 +1,39 @@
+{
+    "plio_throughput": {
+        "port0": {
+            "port name": "feedback_input",
+            "Type": "OUT",
+            "Throughput": "69.408796 MBps"
+        },
+        "port1": {
+            "port name": "PLIO_ofm_0",
+            "Type": "OUT",
+            "Throughput": "11.581530 MBps"
+        },
+        "port2": {
+            "port name": "PLIO_ofm_1",
+            "Type": "OUT",
+            "Throughput": "11.581530 MBps"
+        },
+        "port3": {
+            "port name": "PLIO_ofm_2",
+            "Type": "OUT",
+            "Throughput": "11.581530 MBps"
+        },
+        "port4": {
+            "port name": "PLIO_ofm_3",
+            "Type": "OUT",
+            "Throughput": "11.581530 MBps"
+        },
+        "port5": {
+            "port name": "PLIO_ofm_4",
+            "Type": "OUT",
+            "Throughput": "11.581530 MBps"
+        },
+        "port6": {
+            "port name": "PLIO_ofm_5",
+            "Type": "OUT",
+            "Throughput": "11.581530 MBps"
+        }
+    }
+}

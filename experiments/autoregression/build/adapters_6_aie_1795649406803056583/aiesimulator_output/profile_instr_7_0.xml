@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<profile>
+    <processor>::tl.aie_logical.aie_xtlm.math_engine.array.tile_7_3.cm.proc.iss</processor>
+    <total_cycle_count>0</total_cycle_count>
+    <total_instruction_count>0</total_instruction_count>
+    <report_cycle_count>0</report_cycle_count>
+    <report_instruction_count>0</report_instruction_count>
+    <report_command>::tl.aie_logical.aie_xtlm.math_engine.array.tile_7_3.cm.proc.iss profile save aiesimulator_output/profile_instr_7_0.xml -type instruction_profiling -user_cycle_count On -xml 1 -source_refs Off -asm_remove_white_space 1</report_command>
+    <checkers_version>X-2025.06#764cd94af1#260213</checkers_version>
+    <iss_build_date_time>Mar 19 2026 11:03:05</iss_build_date_time>
+    <release_version>ipp-X-2025.06-TGT-260216</release_version>
+</profile>
+

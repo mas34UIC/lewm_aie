@@ -1,0 +1,19 @@
+seed_inputs: True
+live_feedback: True
+dense_replay: True
+trajectory: True
+invocation 1: input_observed_ns=1139.2, prediction_observed_ns=4419.2, observation_gap_ns=3280.0
+invocation 2: input_observed_ns=10355.2, prediction_observed_ns=13632.0, observation_gap_ns=3276.7999999999993
+invocation 3: input_observed_ns=19568.0, prediction_observed_ns=22848.0, observation_gap_ns=3280.0
+invocation 4: input_observed_ns=28780.8, prediction_observed_ns=32060.8, observation_gap_ns=3280.0
+invocation 5: input_observed_ns=37993.6, prediction_observed_ns=41273.6, observation_gap_ns=3280.0
+invocation 6: input_observed_ns=47209.6, prediction_observed_ns=50486.4, observation_gap_ns=3276.800000000003
+invocation 7: input_observed_ns=56422.4, prediction_observed_ns=59702.4, observation_gap_ns=3280.0
+invocation 8: input_observed_ns=65635.2, prediction_observed_ns=68915.2, observation_gap_ns=3280.0
+invocation 9: input_observed_ns=74848.0, prediction_observed_ns=78128.0, observation_gap_ns=3280.0
+invocation 10: input_observed_ns=84064.0, prediction_observed_ns=87340.8, observation_gap_ns=3276.800000000003
+Feedback prediction spacing ns: [9212.8, 9212.8, 9212.800000000003, 9216.0, 9212.799999999996, 9212.800000000003, 9212.800000000003]
+Output-to-next-input observation gaps ns: [5932.799999999999, 5932.799999999999, 5936.0, 5936.0, 5932.799999999996, 5932.800000000003, 5936.0]
+Instrumented observations include gather/scatter and multicast overhead. Logical dense tile budget excludes wrapper kernels.
+build wall seconds: 130.062
+simulation wall seconds: 633.521

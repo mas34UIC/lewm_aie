@@ -1,0 +1,4 @@
+aiesimulator
+--pkg-dir ./Work
+--profile
+--simulation-cycle-timeout=1000000
