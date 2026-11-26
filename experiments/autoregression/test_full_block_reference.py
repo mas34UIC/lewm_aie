@@ -13,6 +13,18 @@ class FullBlockTests(unittest.TestCase):
         cls.p,cls.r,cls.b,cls.f=fixture()
         cls.x,cls.traces=sequence(cls.p,cls.r,cls.b,cls.f)
 
+    def test_physical_manifest_serialization(self):
+        from aie4ml.ir.graph import PhysicalIR
+        from aie4ml.op_impls.utils.tensor_view import TraversalStep
+        physical=PhysicalIR()
+        step=TraversalStep(dimension=0,stride=16,wrap=12)
+        physical.plan={'io_ports':[{'staging':{'tile_traversal':[step]}}]}
+        manifest={'io_ports':physical.to_dict()['plan']['io_ports']}
+        restored=json.loads(json.dumps(manifest))
+        self.assertEqual(restored['io_ports'][0]['staging']['tile_traversal'],
+                         [{'dimension':0,'stride':16,'wrap':12}])
+        self.assertIs(physical.plan['io_ports'][0]['staging']['tile_traversal'][0],step)
+
     def test_sequence_and_replay(self):
         x,y=self.x,self.traces['prediction_output']
         np.testing.assert_array_equal(x[3:],y[2:-1])

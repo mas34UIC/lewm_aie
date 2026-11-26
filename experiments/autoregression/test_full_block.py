@@ -104,7 +104,7 @@ def main():
                 'commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
                 'git_status':subprocess.check_output(['git','status','--short'],text=True),
                 'aiesim_flags':flags if mode=='aie' else None,'aie_cycle_limit':args.aie_cycle_limit,
-                'io_ports':model.context.ir.physical.plan['io_ports'],
+                'io_ports':model.context.ir.physical.to_dict()['plan']['io_ports'],
                 'external_input_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (path/'data').glob('ifm_c*.txt')},
                 'reference_saturation':{k:int(np.count_nonzero((v==-128)|(v==127))) for k,v in traces.items() if v.dtype==np.int8}}
             (path/'feedback_manifest.json').write_text(json.dumps(manifest,indent=2))
