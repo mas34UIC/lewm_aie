@@ -30,7 +30,7 @@ class dut_graph : public graph {
 public:
 {% if feedback %}
 {% if feedback.mode != 'closed-loop' %}
-{% if feedback.mode == 'acyclic' %}
+{% if feedback.has_source %}
   kernel diagnostic_source;
 {% endif %}
   kernel diagnostic_sink;
@@ -38,12 +38,12 @@ public:
   kernel controller;
 {% endif %}
 {% if not feedback.direct %}
-{% if feedback.mode != 'plio-gather' %}
-  kernel scatter[{{ feedback.inputs|length }}];
+{% if feedback.scatter_inputs %}
+  kernel scatter[{{ feedback.scatter_inputs|length }}];
 {% endif %}
   kernel gather;
 {% endif %}
-{% if feedback.mode != 'plio-gather' %}
+{% if feedback.observe_input %}
   output_plio observed_input;
 {% endif %}
 {% endif %}
@@ -71,7 +71,7 @@ public:
   dut_graph() {
 {% if feedback %}
 {% if feedback.mode != 'closed-loop' %}
-{% if feedback.mode == 'acyclic' %}
+{% if feedback.has_source %}
     diagnostic_source = kernel::create_object<rollout_source>();
     source(diagnostic_source) = "src/kernels/rollout_diagnostic/rollout_diagnostic.cpp";
     runtime<ratio>(diagnostic_source) = 0.9;
@@ -87,14 +87,14 @@ public:
     // Compiler places the selected wrapper kernels around the predictor's pinned tiles.
 {% endif %}
 {% if feedback %}
-{% if feedback.mode != 'plio-gather' %}
+{% if feedback.observe_input %}
     observed_input = output_plio::create("feedback_input", plio_{{ plio_bitwidth }}_bits, "data/feedback_input.txt");
 {% endif %}
 {% if feedback.direct %}
     connect<>({{ feedback.emitter }}.out[0], dut.ifm[{{ feedback.inputs[0].port }}]);
 {% else %}
-{% if feedback.mode != 'plio-gather' %}
-{% for p in feedback.inputs %}
+{% if feedback.scatter_inputs %}
+{% for p in feedback.scatter_inputs %}
     scatter[{{ loop.index0 }}] = kernel::create_object<rollout_scatter_{{ loop.index0 }}>();
     source(scatter[{{ loop.index0 }}]) = "src/kernels/rollout_adapters/rollout_adapters.cpp";
     runtime<ratio>(scatter[{{ loop.index0 }}]) = 0.9;
@@ -120,7 +120,7 @@ public:
     plio_data[{{ port }}] = input_plio::create("PLIO_ifm_{{ port }}", plio_{{ plio_bitwidth }}_bits, "data/ifm_c{{ port }}.txt");
     connect<>(plio_data[{{ port }}].out[0], dut.ifm[{{ port }}]);
 {% endfor %}
-{% if feedback.mode != 'plio-gather' %}
+{% if feedback.observe_input %}
     connect<>({{ feedback.emitter }}.out[0], observed_input.in[0]);
 {% endif %}
 {% else %}

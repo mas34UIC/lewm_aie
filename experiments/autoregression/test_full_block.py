@@ -84,7 +84,10 @@ def analyze(path, mode, manifest):
     if plio_gather:
         checks.pop('live_feedback'); checks.pop('seed_inputs')
         checks['supplied_input_files_unchanged']=True
+        if manifest.get('observe_source'):
+            checks['source_frames_exact']=np.array_equal(read_frames(data/'feedback_input.txt',768).reshape(10,4,192),x)
     lines=[f'{k}: {v}' for k,v in checks.items()]
+    if manifest.get('evaluate_fifo_depth'):lines.insert(0,'FIFO EVALUATION: infinite-FIFO diagnostic; timing is not a hardware performance result.')
     if plio_gather:lines.insert(0,'PLIO-GATHER DIAGNOSTIC ONLY: inputs are supplied files, not captured inputs; no autoregression gate.')
     if acyclic:lines.insert(0,'ACYCLIC DIAGNOSTIC ONLY: no live feedback; cannot satisfy milestone 2B.')
     for i in range(10):
@@ -99,7 +102,7 @@ def analyze(path, mode, manifest):
         ty=np.max([completion_times(data/f'y_p{p["port"]}.txt',p['elements']) for p in manifest['feedback']['outputs']],axis=0)
         lines += [f'Prediction completion timestamps ns: {ty.tolist()}',
                   f'Prerecorded full-history output spacing ns: {np.diff(ty[2:]).tolist()}',
-                  'No input observer: input-to-output latency and feedback response are not measured.']
+                  ('Source observer enabled; prerecorded inputs, no feedback response measurement.' if manifest.get('observe_source') else 'No input observer: input-to-output latency and feedback response are not measured.')]
     if mode=='aie' and not plio_gather:
         tx=np.array(completion_times(data/'feedback_input.txt',768))
         ty=np.max([completion_times(data/f'y_p{p["port"]}.txt',p['elements']) for p in manifest['feedback']['outputs']],axis=0)
@@ -118,6 +121,9 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for mode in ('write','x86','aie'):parser.add_argument('--'+mode,action='store_true')
     parser.add_argument('--topology',choices=('closed-loop','acyclic','plio-gather'),default='closed-loop')
+    parser.add_argument('--source-inputs',choices=('none','norm','residual','both'),default='none')
+    parser.add_argument('--observe-source',action='store_true')
+    parser.add_argument('--evaluate-fifo-depth',action='store_true')
     parser.add_argument('--baseline-project',type=Path,help='Reuse compatible predictor placement for PLIO-gather isolation')
     parser.add_argument('--scatter-output',choices=('stream','buffer'),default='stream')
     parser.add_argument('--replay-inputs',type=Path,help='Passing x86 feedback_input text capture, required for acyclic diagnostic')
@@ -137,13 +143,16 @@ def main():
     if not args.analyze and ((args.topology=='acyclic') != (args.replay_inputs is not None)):parser.error('acyclic requires --replay-inputs; closed-loop does not accept it')
     if args.topology=='plio-gather' and args.scatter_output!='stream':parser.error('plio-gather has no scatter; omit --scatter-output')
     if args.baseline_project and (args.topology!='plio-gather' or args.analyze):parser.error('baseline-project is only for generating plio-gather')
+    if args.source_inputs!='none' and args.topology!='plio-gather':parser.error('source-inputs requires plio-gather')
+    if args.observe_source and args.source_inputs=='none':parser.error('observe-source requires source-inputs')
+    if args.evaluate_fifo_depth and (args.x86 or not (args.aie or args.write)):parser.error('evaluate-fifo-depth requires --aie or --write')
     modes=[m for m in ('x86','aie') if getattr(args,m)] or (['write'] if args.write else [])
     if args.analyze:modes=[args.simulator]
     if not modes:
         p,r,b,f=fixture();x,traces=sequence(p,r,b,f)
         print(f'Reference ready: {x.shape}; eight future predictions, three history calls plus seven feedback calls.')
     for mode in modes:
-        tag=f'full_block_{args.topology}_{args.scatter_output}_{mode}_{time.time_ns()}'
+        tag=f'full_block_{args.topology}_{args.scatter_output}_{args.source_inputs}{'_observed' if args.observe_source else ''}{'_fifo' if args.evaluate_fifo_depth else ''}_{mode}_{time.time_ns()}'
         if args.analyze:tag=f'{args.analyze.name}_analysis_{time.time_ns()}'
         path=args.analyze or ROOT/'build'/tag
         archive=ROOT/'results'/tag;archive.parent.mkdir(exist_ok=True)
@@ -157,7 +166,8 @@ def main():
             else:x,traces=sequence(p,r,b,f)
             model,digest=lower(path,p,r,b,f,args.max_tiles,args.search_builds)
             config=model.context.aie_config['Feedback']
-            config.update(Mode=args.topology,ScatterOutput=args.scatter_output)
+            config.update(Mode=args.topology,ScatterOutput=args.scatter_output,SourceInputs=args.source_inputs,ObserveSource=args.observe_source)
+            if args.source_inputs!='none':config['FrameCodes']=f['x_q'].reshape(-1).tolist()
             if args.topology=='acyclic':
                 replay_inputs=read_frames(args.replay_inputs,768).reshape(10,4,192)
                 if not np.array_equal(replay_inputs[:3],f['x_q'][:3]):raise ValueError('Replay history does not match this fixture')
@@ -167,7 +177,7 @@ def main():
             if args.topology=='acyclic':np.save(path/'diagnostic_inputs.npy',replay_inputs)
             save_fixture(path/'rollout_fixture.npz',p,r,b,f)
             np.savez(archive.with_name(tag+'_reference.npz'),inputs=x,**traces)
-            manifest={'baseline_placement':baseline_placement,'topology':args.topology,'scatter_output':args.scatter_output,'compile_only':args.compile_only,
+            manifest={'source_inputs':args.source_inputs,'observe_source':args.observe_source,'evaluate_fifo_depth':args.evaluate_fifo_depth,'baseline_placement':baseline_placement,'topology':args.topology,'scatter_output':args.scatter_output,'compile_only':args.compile_only,
                 'input_workload':'ordinary_performance' if args.topology=='plio-gather' else 'rollout',
                 'replay_input_sha256':hashlib.sha256(args.replay_inputs.read_bytes()).hexdigest() if args.replay_inputs else None,
                 'feedback':feedback_context(model.context),'iterations':10,'action_schedule':None if args.topology=='plio-gather' else ACTION_SCHEDULE,
@@ -184,18 +194,18 @@ def main():
         if (path/'diagnostic_inputs.npy').exists():shutil.copyfile(path/'diagnostic_inputs.npy',archive.with_name(tag+'_diagnostic_inputs.npy'))
         print(f'Project: {path}',flush=True)
         if mode=='write':continue
-        wall=[]
+        wall=['FIFO EVALUATION: diagnostic only; not hardware performance.'] if manifest.get('evaluate_fifo_depth') else []
         if not args.analyze:
             start=time.perf_counter()
             try:
-                model.compile() if mode=='x86' else model.build()
+                model.build(variables={'EVALUATE_FIFO_DEPTH':'true'}) if manifest.get('evaluate_fifo_depth') else (model.compile() if mode=='x86' else model.build())
                 wall.append(f'build wall seconds: {time.perf_counter()-start:.3f}')
                 if args.compile_only:
                     archive.with_suffix('.txt').write_text('Compile-only completed; no simulation or correctness gate claimed.\n'+'\n'.join(wall)+'\n')
                     print('Compile-only completed; no simulation.',flush=True)
                     continue
                 start=time.perf_counter(); print(f'Simulator flags: {flags if mode=="aie" else "x86"}',flush=True)
-                model.build(mode+'sim',variables={'AIESIM_FLAGS':flags} if mode=='aie' else None)
+                model.build(mode+'sim',variables={'AIESIM_FLAGS':flags, 'EVALUATE_FIFO_DEPTH':'true' if manifest.get('evaluate_fifo_depth') else 'false'} if mode=='aie' else None)
                 wall.append(f'simulation wall seconds: {time.perf_counter()-start:.3f}')
             finally:
                 archive_diagnostics(path,archive,mode)

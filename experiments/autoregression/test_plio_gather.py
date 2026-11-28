@@ -41,6 +41,37 @@ class PlioGatherTests(unittest.TestCase):
             for i in range(12):
                 self.assertIn(f'connect<>(plio_data[{i}].out[0], dut.ifm[{i}])',app)
 
+    def test_selective_consumers(self):
+        import copy
+        from aie4ml.feedback import write_feedback_sources
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);m=lower(root,6);m.write()
+            ports=m.context.ir.physical.plan['io_ports']
+            first=next(p for p in ports if p['direction']=='input')
+            first['endpoint']='norm1_aie.in1[0]'
+            second=copy.deepcopy(first);second.update(port=8,endpoint='dynamic_affine_add_residual_msa_aie.in3[0]')
+            ports.append(second)
+            config=m.context.aie_config['Feedback']
+            config.update(Mode='plio-gather',FrameCodes=list(range(-128,128))*30)
+            env=Environment(loader=FileSystemLoader('src/aie4ml/templates/firmware'))
+            for selection,chosen in [('norm',[0]),('residual',[8]),('both',[0,8])]:
+                for observer in (False,True):
+                    config.update(SourceInputs=selection,ObserveSource=observer)
+                    f=feedback_context(m.context)
+                    self.assertEqual([p['port'] for p in f['scatter_inputs']],chosen)
+                    self.assertEqual(set(f['external_ports']),{0,8}-set(chosen))
+                    app=env.get_template('app.cpp.jinja').render(feedback=f,layers=[],graph_plan={'graph_input_count':9,'graph_output_count':6},plio_bitwidth=128,iterations=10)
+                    self.assertEqual('observed_input;' in app,observer)
+                    for port in (0,8):
+                        self.assertEqual(f'plio_data[{port}].out[0], dut.ifm[{port}]' in app,port not in chosen)
+                    self.assertEqual(app.count('connect<>(diagnostic_source.out[0], scatter['),len(chosen))
+                    write_feedback_sources(root,f)
+                    cpp=(root/'src/kernels/rollout_diagnostic/rollout_diagnostic.cpp').read_text()
+                    self.assertIn('frames[7680]',cpp)
+                    self.assertIn(','.join(map(str,config['FrameCodes'])),cpp)
+            second['endpoint']='unexpected.in[0]'
+            with self.assertRaises(ValueError):feedback_context(m.context)
+
     def test_placement_reuse_rejects_arithmetic_changes(self):
         with tempfile.TemporaryDirectory() as tmp:
             a,b=Path(tmp)/'new',Path(tmp)/'baseline'
@@ -77,6 +108,15 @@ class PlioGatherTests(unittest.TestCase):
             self.assertTrue(any('No input observer' in line for line in lines))
             self.assertFalse(any('Dependent prediction' in line for line in lines))
             np.testing.assert_array_equal(arrays['outputs'],tr['prediction_output'])
+            manifest.update(observe_source=True,evaluate_fifo_depth=True)
+            capture=output/'feedback_input.txt'
+            capture.write_text(' '.join(map(str,x.reshape(-1))))
+            _,checks,lines=analyze(root,'aie',manifest)
+            self.assertTrue(checks['source_frames_exact'])
+            self.assertTrue(any('not a hardware performance' in line for line in lines))
+            bad=x.copy();bad[4,0,0]+=1
+            capture.write_text(' '.join(map(str,bad.reshape(-1))))
+            self.assertFalse(analyze(root,'aie',manifest)[1]['source_frames_exact'])
             (inputs/'ifm_c0.txt').write_text('changed')
             with self.assertRaises(ValueError):analyze(root,'aie',manifest)
 

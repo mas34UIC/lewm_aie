@@ -64,6 +64,11 @@ AIE_FLAGS_X86  := $(AIE_FLAGS_BASE) \
   --aie.workdir=$(X86_WORKDIR) --aie.output-archive=$(LIBADF_X86)
 
 
+# FIFO evaluation alone; SIM_FIFO retains its legacy combined behavior.
+ifeq ($(EVALUATE_FIFO_DEPTH), true)
+  AIE_FLAGS_HW := $(AIE_FLAGS_HW) --aie.evaluate-fifo-depth
+endif
+
 # FIFO depth eval / sim-only cpp defines
 ifeq ($(SIM_FIFO), true)
   AIE_FLAGS_HW  := $(AIE_FLAGS_HW)  --aie.evaluate-fifo-depth --aie.Xrouter=disablePathBalancing

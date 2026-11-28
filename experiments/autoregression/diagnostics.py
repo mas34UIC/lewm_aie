@@ -28,6 +28,14 @@ def archive_diagnostics(project, archive, mode):
     for path in files+profiles:
         if path.is_file():
             shutil.copyfile(path,destination/path.name)
+    # Retain run summaries and FIFO reports for evaluation-mode inspection.
+    for base in (project/f'{mode}simulator_output', project/'Work/reports'):
+        if base.exists():
+            for path in base.rglob('*'):
+                if path.is_file() and (path.suffix=='.run_summary' or 'fifo' in path.name.lower()):
+                    target=destination/path.relative_to(project)
+                    target.parent.mkdir(parents=True,exist_ok=True)
+                    shutil.copyfile(path,target)
     compiler_temp=project/'Work/temp'
     for path in sorted(compiler_temp.glob('*.json')):
         temp_target=destination/'Work_temp'

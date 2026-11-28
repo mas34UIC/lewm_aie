@@ -62,17 +62,41 @@ def feedback_context(ctx):
     scatter_output = config.get('ScatterOutput', 'stream')
     if mode not in ('closed-loop', 'acyclic', 'plio-gather') or scatter_output not in ('stream', 'buffer'):
         raise ValueError('Invalid feedback Mode or ScatterOutput')
+    source_inputs = config.get('SourceInputs', 'none')
+    if source_inputs not in ('none', 'norm', 'residual', 'both'):
+        raise ValueError('Invalid SourceInputs')
+    if mode != 'plio-gather' and (source_inputs != 'none' or config.get('ObserveSource', False)):
+        raise ValueError('Selective inputs require plio-gather mode')
+    if config.get('ObserveSource', False) and source_inputs == 'none':
+        raise ValueError('ObserveSource requires a source')
+    scatter_inputs = selected['input'] if mode != 'plio-gather' else []
+    if source_inputs != 'none':
+        roles = {'norm': 'norm1_aie', 'residual': 'dynamic_affine_add_residual_msa_aie'}
+        role_ports = {}
+        for role, consumer in roles.items():
+            matches = [p['port'] for p in ports if p['direction']=='input'
+                       and p['tensor']==names['input'] and p['endpoint'].split('.')[0]==consumer]
+            if not matches:
+                raise ValueError(f'Missing expected latent consumer {consumer}')
+            role_ports[role] = matches
+        if set(sum(role_ports.values(), [])) != {p['port'] for p in selected['input']}:
+            raise ValueError('Unexpected latent consumer in selective-input diagnostic')
+        chosen = sum(role_ports.values(), []) if source_inputs == 'both' else role_ports[source_inputs]
+        scatter_inputs = [p for p in selected['input'] if p['port'] in chosen]
+    has_source = mode == 'acyclic' or source_inputs != 'none'
+    observe_input = mode != 'plio-gather' or config.get('ObserveSource', False)
     frames = config.get('FrameCodes')
-    if mode == 'acyclic' and (not isinstance(frames, list) or len(frames) != 10*elements
+    if has_source and (not isinstance(frames, list) or len(frames) != 10*elements
             or any(type(v) is not int or not -128 <= v <= 127 for v in frames)):
         raise ValueError('Acyclic diagnostic requires ten complete signed int8 FrameCodes')
     direct = all(len(selected[d]) == 1 and selected[d][0]['mapping'] == list(range(elements))
                  for d in selected) and not config.get('ForceAdapters', False) and mode == 'closed-loop' and scatter_output == 'stream'
-    return dict(mode=mode, scatter_output=scatter_output, frames=frames if mode == 'acyclic' else None,
-                emitter='diagnostic_source' if mode == 'acyclic' else 'controller',
+    return dict(mode=mode, scatter_output=scatter_output, frames=frames if has_source else None,
+                has_source=has_source, observe_input=observe_input, scatter_inputs=scatter_inputs,
+                emitter='diagnostic_source' if has_source else 'controller',
                 receiver='diagnostic_sink' if mode != 'closed-loop' else 'controller', history_tokens=3, elements=elements, shape=list(shape), seeds=seeds,
                 inputs=selected['input'], outputs=selected['output'], direct=direct,
-                external_ports=[p['port'] for p in ports if p['direction']=='input' and (mode == 'plio-gather' or p['tensor']!=names['input'])],
+                external_ports=[p['port'] for p in ports if p['direction']=='input' and p['port'] not in {q['port'] for q in scatter_inputs}],
                 input_tensor=names['input'], output_tensor=names['output'])
 
 
@@ -146,7 +170,7 @@ def write_feedback_sources(directory, feedback):
         diagnostic.mkdir(exist_ok=True)
         header = '#pragma once\n#include <adf.h>\n'
         code = '#include "rollout_diagnostic.h"\n#include <aie_api/aie.hpp>\n#include <aie_api/aie_adf.hpp>\n'
-        if feedback['mode'] == 'acyclic':
+        if feedback['has_source']:
             header += """class rollout_source {
   int iteration = 0;
 public:
@@ -171,7 +195,7 @@ public:
     target.mkdir(exist_ok=True)
     header = '#pragma once\n#include <adf.h>\nusing namespace adf;\n'
     source = '#include "rollout_adapters.h"\n#include <aie_api/aie.hpp>\n#include <aie_api/aie_adf.hpp>\n'
-    for i, p in enumerate(feedback['inputs'] if feedback['mode'] != 'plio-gather' else []):
+    for i, p in enumerate(feedback['scatter_inputs']):
         name = f'rollout_scatter_{i}'
         buffered = feedback['scatter_output'] == 'buffer'
         signature = 'input_buffer<int8>& frame, ' + ('output_buffer<int8>& shard' if buffered else 'output_stream<int8>* shard')

@@ -342,3 +342,61 @@ weights and non-placement parameters before reusing parameters.h and predictor
 pipeline metadata. It does not copy the old app wrapper. Incompatible baselines
 are rejected. Without this option a fresh placement search may choose different
 coordinates, even with SearchBuilds1, weakening the isolation comparison.
+
+### Selective input isolation (2026-11-28)
+
+The successful PLIO-gather AIE diagnostic also prints the range-check exception;
+that message alone is not a fatal compiler result. Selective source tests keep
+its ordinary performance workload, output gather/sink and six output observers.
+They do not implement live feedback. Latent consumer endpoints resolve the norm
+and residual replicas; every replica gets identical `[4,192]` int8/2^-4 frames.
+
+Keep the successful baseline project on the workstation. Run norm and residual
+first (each command runs x86 then AIE, in fresh directories):
+
+```bash
+for input_case in norm residual; do
+  uv run --extra onnx python -m experiments.autoregression.test_full_block \
+    --x86 --aie --search-builds 1 --topology plio-gather \
+    --source-inputs "$input_case" \
+    --baseline-project experiments/predictor_output/build/integrated_prediction_output_performance_aie || break
+done
+```
+
+If both pass, run both replicas, initially without the input observer:
+
+```bash
+uv run --extra onnx python -m experiments.autoregression.test_full_block \
+  --x86 --aie --search-builds 1 --topology plio-gather --source-inputs both \
+  --baseline-project experiments/predictor_output/build/integrated_prediction_output_performance_aie
+```
+
+After that passes, repeat with `--observe-source`. This adds the source multicast
+observer and requires all 7680 captured source codes to match the supplied frames.
+No source observer means the numerical oracle uses supplied inputs, not measured
+hardware input values. Return summaries, six output captures, and diagnostics;
+include feedback_input.txt when observation is enabled. Compare outputs to the
+passing PLIO-gather captures as well as the one-code stateful reference gate.
+
+Separately test FIFO evaluation on the existing acyclic topology:
+
+```bash
+uv run --extra onnx python -m experiments.autoregression.test_full_block \
+  --aie --search-builds 1 --topology acyclic --evaluate-fifo-depth \
+  --replay-inputs experiments/autoregression/results/full_block_x86_1795657472121482517_feedback_input.txt
+```
+
+This independent flag sets `EVALUATE_FIFO_DEPTH=true`, adding only
+`--aie.evaluate-fifo-depth`; it does not disable path balancing. Legacy
+`SIM_FIFO=true` still enables both flags. Evaluation accepts `--aie` or `--write`,
+not x86. `--write` emits a project/manifest; manual make must also pass
+`EVALUATE_FIFO_DEPTH=true`. `--compile-only` can be added to any compiler test.
+
+UG1076 (local 2026.2 guide pp79/81; workstation 2026.1.1) describes effectively
+infinite FIFOs followed by simulation to estimate finite depths. This mode's
+latency is not a hardware performance result. If it works, inspect Estimated FIFO
+in the simulation run_summary, apply finite fifo_depth constraints, then rebuild
+without evaluation. Archive copies available run_summary and FIFO reports; retain
+the complete original simulation directory for the IDE's referenced artifacts.
+Simulator hang detection/progress flags do not monitor the compiler. No default
+cycle limit has been introduced.

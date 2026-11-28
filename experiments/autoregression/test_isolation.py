@@ -78,6 +78,14 @@ class IsolationTests(unittest.TestCase):
             self.assertEqual(calls,[((),{})])
             summary=next((Path(tmp)/'results').glob('*.txt')).read_text()
             self.assertIn('no simulation',summary)
+            calls.clear()
+            with patch.object(harness,'ROOT',Path(tmp)),patch.object(harness,'lower',small_lower),patch.object(harness,'write_external_inputs'),patch.object(sys,'argv',argv+['--evaluate-fifo-depth']):
+                main()
+            self.assertEqual(calls,[((),{'variables':{'EVALUATE_FIFO_DEPTH':'true'}})])
+            makefile=Path('src/aie4ml/templates/firmware/Makefile.jinja').read_text()
+            standalone=makefile.split('ifeq ($(EVALUATE_FIFO_DEPTH), true)')[1].split('endif')[0]
+            self.assertIn('--aie.evaluate-fifo-depth',standalone)
+            self.assertNotIn('disablePathBalancing',standalone)
 
 
 if __name__=='__main__':unittest.main()
