@@ -1,0 +1,18 @@
+PLIO-GATHER DIAGNOSTIC ONLY: inputs are supplied files, not captured inputs; no autoregression gate.
+stateful_replay_within_one_code: True
+supplied_input_files_unchanged: True
+invocation 1: replay_max=1, replay_mismatches=40/768
+invocation 2: replay_max=1, replay_mismatches=41/768
+invocation 3: replay_max=1, replay_mismatches=28/768
+invocation 4: replay_max=1, replay_mismatches=29/768
+invocation 5: replay_max=1, replay_mismatches=26/768
+invocation 6: replay_max=1, replay_mismatches=36/768
+invocation 7: replay_max=1, replay_mismatches=20/768
+invocation 8: replay_max=1, replay_mismatches=30/768
+invocation 9: replay_max=1, replay_mismatches=34/768
+invocation 10: replay_max=1, replay_mismatches=38/768
+Output saturation codes: 0/7680
+Replay owns a persistent software KV cache, not captured hardware KV; LN/cache numerical differences can accumulate.
+Synthetic prerecorded-input diagnostic; not trained-model accuracy or autoregressive validation.
+build wall seconds: 98.710
+simulation wall seconds: 0.884
