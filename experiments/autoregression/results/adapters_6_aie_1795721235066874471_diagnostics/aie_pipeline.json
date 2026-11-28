@@ -1,0 +1,1843 @@
+{
+  "device": "xcve2802-vsvh1760-2MP-e-S",
+  "logical": [
+    {
+      "name": "transform_aie",
+      "op_type": "dense",
+      "inputs": [
+        "x_q",
+        "transform_weight"
+      ],
+      "outputs": [
+        "transform_output_dq"
+      ],
+      "attributes": {},
+      "metadata": {
+        "layer_class": "Dense",
+        "source_class": "MatMul",
+        "source_layer": "transform"
+      },
+      "schedule": {
+        "parallelism": {
+          "cas_num": 6,
+          "cas_length": 1,
+          "contract": "inner"
+        },
+        "microtiling": {
+          "microtile_m": 4,
+          "microtile_k": 8,
+          "microtile_n": 8
+        }
+      },
+      "macs": 147456
+    }
+  ],
+  "execution": [
+    {
+      "node": "transform_aie",
+      "op_type": "dense",
+      "variant_id": "dense.b.r.vector.v1",
+      "inputs": [
+        {
+          "tensor": "x_q",
+          "role": "lhs",
+          "shared_memory": false
+        }
+      ],
+      "outputs": [
+        "transform_output_dq"
+      ],
+      "ports": {
+        "inputs": {
+          "x_q": {
+            "group": "in1",
+            "count": 1,
+            "kind": "buffer",
+            "endpoints": [
+              [
+                "kk[0].in[0]",
+                "kk[1].in[0]",
+                "kk[2].in[0]",
+                "kk[3].in[0]",
+                "kk[4].in[0]",
+                "kk[5].in[0]"
+              ]
+            ]
+          }
+        },
+        "outputs": {
+          "transform_output_dq": {
+            "group": "out1",
+            "count": 6,
+            "kind": "buffer",
+            "endpoints": [
+              [
+                "kk[0].out[0]"
+              ],
+              [
+                "kk[1].out[0]"
+              ],
+              [
+                "kk[2].out[0]"
+              ],
+              [
+                "kk[3].out[0]"
+              ],
+              [
+                "kk[4].out[0]"
+              ],
+              [
+                "kk[5].out[0]"
+              ]
+            ]
+          }
+        }
+      },
+      "io_route": {
+        "inputs": {
+          "x_q": "auto",
+          "transform_weight": "auto"
+        },
+        "outputs": {
+          "transform_output_dq": "auto"
+        }
+      },
+      "port_views": {
+        "x_q": {
+          "logical": [
+            4,
+            192
+          ],
+          "full": [
+            4,
+            192
+          ],
+          "tile": [
+            4,
+            192
+          ],
+          "tile_raw": [
+            4,
+            192
+          ],
+          "perm": null,
+          "microtile": {
+            "outer": 4,
+            "inner": 8
+          },
+          "origin": null
+        },
+        "transform_output_dq": {
+          "logical": [
+            4,
+            192
+          ],
+          "full": [
+            4,
+            192
+          ],
+          "tile": [
+            4,
+            32
+          ],
+          "tile_raw": [
+            4,
+            32
+          ],
+          "perm": null,
+          "microtile": {
+            "outer": 4,
+            "inner": 8
+          },
+          "origin": null
+        }
+      },
+      "graph_header": "dense_bias_relu_graph.h",
+      "graph_name": "dense_bias_relu_graph",
+      "param_template": "dense_bias_relu",
+      "config": {
+        "precision": {
+          "lhs": {
+            "format": "int8",
+            "frac": 4,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          },
+          "rhs": {
+            "format": "int8",
+            "frac": 6,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          },
+          "output": {
+            "format": "int8",
+            "frac": 4,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          },
+          "bias": {
+            "format": "int32",
+            "frac": 10,
+            "rounding": "RND",
+            "saturation": "SAT"
+          }
+        },
+        "parallelism": {
+          "cas_num": 6,
+          "cas_length": 1,
+          "contract": "inner"
+        },
+        "microtiling": {
+          "microtile_m": 4,
+          "microtile_k": 8,
+          "microtile_n": 8
+        },
+        "io_views": {
+          "x_q": {
+            "logical": [
+              4,
+              192
+            ],
+            "full": [
+              4,
+              192
+            ],
+            "tile": [
+              4,
+              192
+            ],
+            "tile_raw": [
+              4,
+              192
+            ],
+            "perm": null,
+            "microtile": {
+              "outer": 4,
+              "inner": 8
+            },
+            "origin": null
+          },
+          "transform_weight": {
+            "logical": [
+              192,
+              192
+            ],
+            "full": [
+              192,
+              192
+            ],
+            "tile": [
+              192,
+              192
+            ],
+            "tile_raw": [
+              192,
+              192
+            ],
+            "perm": null,
+            "microtile": null,
+            "origin": null
+          },
+          "transform_output_dq": {
+            "logical": [
+              4,
+              192
+            ],
+            "full": [
+              4,
+              192
+            ],
+            "tile": [
+              4,
+              32
+            ],
+            "tile_raw": [
+              4,
+              32
+            ],
+            "perm": null,
+            "microtile": {
+              "outer": 4,
+              "inner": 8
+            },
+            "origin": null
+          }
+        },
+        "shift": 6,
+        "accumulator_tag": "acc32",
+        "rounding_mode": "conv_even",
+        "bank_mem_bytes": 16384,
+        "alternating_horizontal": false,
+        "flags": {
+          "use_relu": false,
+          "transpose_lhs": false,
+          "use_bias": false
+        },
+        "lhs_inner_shards": null,
+        "row_blocks": 1
+      }
+    }
+  ],
+  "execution_values": [
+    {
+      "name": "x_q",
+      "producer": null,
+      "view": null
+    },
+    {
+      "name": "transform_output_dq",
+      "producer": "transform_aie",
+      "view": null
+    }
+  ],
+  "physical": {
+    "placements": {
+      "transform_aie": {
+        "col": 5,
+        "row": 0,
+        "width": 1,
+        "height": 6,
+        "buffers": [
+          [
+            4,
+            0,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            5,
+            0,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            4,
+            1,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            5,
+            1,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            4,
+            2,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            5,
+            2,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            4,
+            3,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            5,
+            3,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            4,
+            4,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            5,
+            4,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            4,
+            5,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            5,
+            5,
+            [
+              0,
+              3
+            ]
+          ]
+        ]
+      }
+    },
+    "plan": {
+      "buffers": [],
+      "direct_edges": [
+        {
+          "source": "ifm[0]",
+          "target": "transform_aie.in1[0]",
+          "tensor": "x_q"
+        },
+        {
+          "source": "transform_aie.out1[0]",
+          "target": "ofm[0]",
+          "tensor": "transform_output_dq"
+        },
+        {
+          "source": "transform_aie.out1[1]",
+          "target": "ofm[1]",
+          "tensor": "transform_output_dq"
+        },
+        {
+          "source": "transform_aie.out1[2]",
+          "target": "ofm[2]",
+          "tensor": "transform_output_dq"
+        },
+        {
+          "source": "transform_aie.out1[3]",
+          "target": "ofm[3]",
+          "tensor": "transform_output_dq"
+        },
+        {
+          "source": "transform_aie.out1[4]",
+          "target": "ofm[4]",
+          "tensor": "transform_output_dq"
+        },
+        {
+          "source": "transform_aie.out1[5]",
+          "target": "ofm[5]",
+          "tensor": "transform_output_dq"
+        }
+      ],
+      "merges": [],
+      "io_ports": [
+        {
+          "direction": "input",
+          "port": 0,
+          "tensor": "x_q",
+          "endpoint": "transform_aie.in1[0]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "microtiled",
+            "buffer_dimension": [
+              32,
+              24,
+              1
+            ],
+            "tiling_dimension": [
+              8,
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 24
+              },
+              {
+                "dimension": 0,
+                "stride": 8,
+                "wrap": 4
+              },
+              {
+                "dimension": 2,
+                "stride": 1,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 0,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              192,
+              4
+            ],
+            "io_tiling_dimension": [
+              192,
+              4
+            ]
+          },
+          "staging": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              192,
+              4
+            ],
+            "tiling_dimension": [
+              192,
+              4
+            ],
+            "io_tiling_dimension": [
+              192,
+              4
+            ],
+            "io_boundary_dimension": [
+              192,
+              4
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "logical_origin": [
+              0,
+              0
+            ],
+            "slice_dimension": 0,
+            "inner_dimension": 0,
+            "outer_dimension": 1
+          },
+          "dtype": {
+            "format": "int8",
+            "frac": 4,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          }
+        },
+        {
+          "direction": "output",
+          "port": 0,
+          "tensor": "transform_output_dq",
+          "endpoint": "transform_aie.out1[0]",
+          "descriptor": {
+            "access": "write",
+            "storage_layout": "microtiled",
+            "buffer_dimension": [
+              32,
+              4,
+              1
+            ],
+            "tiling_dimension": [
+              8,
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 4
+              },
+              {
+                "dimension": 0,
+                "stride": 8,
+                "wrap": 4
+              },
+              {
+                "dimension": 2,
+                "stride": 1,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 0,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              32,
+              4
+            ],
+            "io_tiling_dimension": [
+              32,
+              4
+            ]
+          },
+          "staging": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              192,
+              4
+            ],
+            "tiling_dimension": [
+              32,
+              4
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 0,
+                "stride": 8,
+                "wrap": 4
+              },
+              {
+                "dimension": 1,
+                "stride": 4,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 0,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              192,
+              4
+            ],
+            "io_tiling_dimension": [
+              32,
+              4
+            ]
+          },
+          "dtype": {
+            "format": "int8",
+            "frac": 4,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          }
+        },
+        {
+          "direction": "output",
+          "port": 1,
+          "tensor": "transform_output_dq",
+          "endpoint": "transform_aie.out1[1]",
+          "descriptor": {
+            "access": "write",
+            "storage_layout": "microtiled",
+            "buffer_dimension": [
+              32,
+              4,
+              1
+            ],
+            "tiling_dimension": [
+              8,
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 4
+              },
+              {
+                "dimension": 0,
+                "stride": 8,
+                "wrap": 4
+              },
+              {
+                "dimension": 2,
+                "stride": 1,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 0,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              32,
+              4
+            ],
+            "io_tiling_dimension": [
+              32,
+              4
+            ]
+          },
+          "staging": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              192,
+              4
+            ],
+            "tiling_dimension": [
+              32,
+              4
+            ],
+            "offset": [
+              32,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 0,
+                "stride": 8,
+                "wrap": 4
+              },
+              {
+                "dimension": 1,
+                "stride": 4,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 0,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              32,
+              0
+            ],
+            "io_boundary_dimension": [
+              192,
+              4
+            ],
+            "io_tiling_dimension": [
+              32,
+              4
+            ]
+          },
+          "dtype": {
+            "format": "int8",
+            "frac": 4,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          }
+        },
+        {
+          "direction": "output",
+          "port": 2,
+          "tensor": "transform_output_dq",
+          "endpoint": "transform_aie.out1[2]",
+          "descriptor": {
+            "access": "write",
+            "storage_layout": "microtiled",
+            "buffer_dimension": [
+              32,
+              4,
+              1
+            ],
+            "tiling_dimension": [
+              8,
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 4
+              },
+              {
+                "dimension": 0,
+                "stride": 8,
+                "wrap": 4
+              },
+              {
+                "dimension": 2,
+                "stride": 1,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 0,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              32,
+              4
+            ],
+            "io_tiling_dimension": [
+              32,
+              4
+            ]
+          },
+          "staging": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              192,
+              4
+            ],
+            "tiling_dimension": [
+              32,
+              4
+            ],
+            "offset": [
+              64,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 0,
+                "stride": 8,
+                "wrap": 4
+              },
+              {
+                "dimension": 1,
+                "stride": 4,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 0,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              64,
+              0
+            ],
+            "io_boundary_dimension": [
+              192,
+              4
+            ],
+            "io_tiling_dimension": [
+              32,
+              4
+            ]
+          },
+          "dtype": {
+            "format": "int8",
+            "frac": 4,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          }
+        },
+        {
+          "direction": "output",
+          "port": 3,
+          "tensor": "transform_output_dq",
+          "endpoint": "transform_aie.out1[3]",
+          "descriptor": {
+            "access": "write",
+            "storage_layout": "microtiled",
+            "buffer_dimension": [
+              32,
+              4,
+              1
+            ],
+            "tiling_dimension": [
+              8,
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 4
+              },
+              {
+                "dimension": 0,
+                "stride": 8,
+                "wrap": 4
+              },
+              {
+                "dimension": 2,
+                "stride": 1,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 0,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              32,
+              4
+            ],
+            "io_tiling_dimension": [
+              32,
+              4
+            ]
+          },
+          "staging": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              192,
+              4
+            ],
+            "tiling_dimension": [
+              32,
+              4
+            ],
+            "offset": [
+              96,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 0,
+                "stride": 8,
+                "wrap": 4
+              },
+              {
+                "dimension": 1,
+                "stride": 4,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 0,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              96,
+              0
+            ],
+            "io_boundary_dimension": [
+              192,
+              4
+            ],
+            "io_tiling_dimension": [
+              32,
+              4
+            ]
+          },
+          "dtype": {
+            "format": "int8",
+            "frac": 4,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          }
+        },
+        {
+          "direction": "output",
+          "port": 4,
+          "tensor": "transform_output_dq",
+          "endpoint": "transform_aie.out1[4]",
+          "descriptor": {
+            "access": "write",
+            "storage_layout": "microtiled",
+            "buffer_dimension": [
+              32,
+              4,
+              1
+            ],
+            "tiling_dimension": [
+              8,
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 4
+              },
+              {
+                "dimension": 0,
+                "stride": 8,
+                "wrap": 4
+              },
+              {
+                "dimension": 2,
+                "stride": 1,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 0,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              32,
+              4
+            ],
+            "io_tiling_dimension": [
+              32,
+              4
+            ]
+          },
+          "staging": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              192,
+              4
+            ],
+            "tiling_dimension": [
+              32,
+              4
+            ],
+            "offset": [
+              128,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 0,
+                "stride": 8,
+                "wrap": 4
+              },
+              {
+                "dimension": 1,
+                "stride": 4,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 0,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              128,
+              0
+            ],
+            "io_boundary_dimension": [
+              192,
+              4
+            ],
+            "io_tiling_dimension": [
+              32,
+              4
+            ]
+          },
+          "dtype": {
+            "format": "int8",
+            "frac": 4,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          }
+        },
+        {
+          "direction": "output",
+          "port": 5,
+          "tensor": "transform_output_dq",
+          "endpoint": "transform_aie.out1[5]",
+          "descriptor": {
+            "access": "write",
+            "storage_layout": "microtiled",
+            "buffer_dimension": [
+              32,
+              4,
+              1
+            ],
+            "tiling_dimension": [
+              8,
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 4
+              },
+              {
+                "dimension": 0,
+                "stride": 8,
+                "wrap": 4
+              },
+              {
+                "dimension": 2,
+                "stride": 1,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 0,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              32,
+              4
+            ],
+            "io_tiling_dimension": [
+              32,
+              4
+            ]
+          },
+          "staging": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              192,
+              4
+            ],
+            "tiling_dimension": [
+              32,
+              4
+            ],
+            "offset": [
+              160,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 0,
+                "stride": 8,
+                "wrap": 4
+              },
+              {
+                "dimension": 1,
+                "stride": 4,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 0,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              160,
+              0
+            ],
+            "io_boundary_dimension": [
+              192,
+              4
+            ],
+            "io_tiling_dimension": [
+              32,
+              4
+            ]
+          },
+          "dtype": {
+            "format": "int8",
+            "frac": 4,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          }
+        }
+      ],
+      "kernel_read_accesses": [
+        {
+          "endpoint": "transform_aie.kk[0].out[0]",
+          "descriptor": {
+            "access": "write",
+            "storage_layout": "microtiled",
+            "buffer_dimension": [
+              32,
+              4,
+              1
+            ],
+            "tiling_dimension": [
+              8,
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 4
+              },
+              {
+                "dimension": 0,
+                "stride": 8,
+                "wrap": 4
+              },
+              {
+                "dimension": 2,
+                "stride": 1,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 0,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              32,
+              4
+            ],
+            "io_tiling_dimension": [
+              32,
+              4
+            ]
+          }
+        },
+        {
+          "endpoint": "transform_aie.kk[1].out[0]",
+          "descriptor": {
+            "access": "write",
+            "storage_layout": "microtiled",
+            "buffer_dimension": [
+              32,
+              4,
+              1
+            ],
+            "tiling_dimension": [
+              8,
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 4
+              },
+              {
+                "dimension": 0,
+                "stride": 8,
+                "wrap": 4
+              },
+              {
+                "dimension": 2,
+                "stride": 1,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 0,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              32,
+              4
+            ],
+            "io_tiling_dimension": [
+              32,
+              4
+            ]
+          }
+        },
+        {
+          "endpoint": "transform_aie.kk[2].out[0]",
+          "descriptor": {
+            "access": "write",
+            "storage_layout": "microtiled",
+            "buffer_dimension": [
+              32,
+              4,
+              1
+            ],
+            "tiling_dimension": [
+              8,
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 4
+              },
+              {
+                "dimension": 0,
+                "stride": 8,
+                "wrap": 4
+              },
+              {
+                "dimension": 2,
+                "stride": 1,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 0,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              32,
+              4
+            ],
+            "io_tiling_dimension": [
+              32,
+              4
+            ]
+          }
+        },
+        {
+          "endpoint": "transform_aie.kk[3].out[0]",
+          "descriptor": {
+            "access": "write",
+            "storage_layout": "microtiled",
+            "buffer_dimension": [
+              32,
+              4,
+              1
+            ],
+            "tiling_dimension": [
+              8,
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 4
+              },
+              {
+                "dimension": 0,
+                "stride": 8,
+                "wrap": 4
+              },
+              {
+                "dimension": 2,
+                "stride": 1,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 0,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              32,
+              4
+            ],
+            "io_tiling_dimension": [
+              32,
+              4
+            ]
+          }
+        },
+        {
+          "endpoint": "transform_aie.kk[4].out[0]",
+          "descriptor": {
+            "access": "write",
+            "storage_layout": "microtiled",
+            "buffer_dimension": [
+              32,
+              4,
+              1
+            ],
+            "tiling_dimension": [
+              8,
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 4
+              },
+              {
+                "dimension": 0,
+                "stride": 8,
+                "wrap": 4
+              },
+              {
+                "dimension": 2,
+                "stride": 1,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 0,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              32,
+              4
+            ],
+            "io_tiling_dimension": [
+              32,
+              4
+            ]
+          }
+        },
+        {
+          "endpoint": "transform_aie.kk[5].out[0]",
+          "descriptor": {
+            "access": "write",
+            "storage_layout": "microtiled",
+            "buffer_dimension": [
+              32,
+              4,
+              1
+            ],
+            "tiling_dimension": [
+              8,
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 4
+              },
+              {
+                "dimension": 0,
+                "stride": 8,
+                "wrap": 4
+              },
+              {
+                "dimension": 2,
+                "stride": 1,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 0,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              32,
+              4
+            ],
+            "io_tiling_dimension": [
+              32,
+              4
+            ]
+          }
+        }
+      ],
+      "kernel_write_accesses": [
+        {
+          "endpoint": "transform_aie.kk[0].in[0]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "microtiled",
+            "buffer_dimension": [
+              32,
+              24,
+              1
+            ],
+            "tiling_dimension": [
+              8,
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 24
+              },
+              {
+                "dimension": 0,
+                "stride": 8,
+                "wrap": 4
+              },
+              {
+                "dimension": 2,
+                "stride": 1,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 0,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              192,
+              4
+            ],
+            "io_tiling_dimension": [
+              192,
+              4
+            ]
+          }
+        },
+        {
+          "endpoint": "transform_aie.kk[1].in[0]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "microtiled",
+            "buffer_dimension": [
+              32,
+              24,
+              1
+            ],
+            "tiling_dimension": [
+              8,
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 24
+              },
+              {
+                "dimension": 0,
+                "stride": 8,
+                "wrap": 4
+              },
+              {
+                "dimension": 2,
+                "stride": 1,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 0,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              192,
+              4
+            ],
+            "io_tiling_dimension": [
+              192,
+              4
+            ]
+          }
+        },
+        {
+          "endpoint": "transform_aie.kk[2].in[0]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "microtiled",
+            "buffer_dimension": [
+              32,
+              24,
+              1
+            ],
+            "tiling_dimension": [
+              8,
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 24
+              },
+              {
+                "dimension": 0,
+                "stride": 8,
+                "wrap": 4
+              },
+              {
+                "dimension": 2,
+                "stride": 1,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 0,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              192,
+              4
+            ],
+            "io_tiling_dimension": [
+              192,
+              4
+            ]
+          }
+        },
+        {
+          "endpoint": "transform_aie.kk[3].in[0]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "microtiled",
+            "buffer_dimension": [
+              32,
+              24,
+              1
+            ],
+            "tiling_dimension": [
+              8,
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 24
+              },
+              {
+                "dimension": 0,
+                "stride": 8,
+                "wrap": 4
+              },
+              {
+                "dimension": 2,
+                "stride": 1,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 0,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              192,
+              4
+            ],
+            "io_tiling_dimension": [
+              192,
+              4
+            ]
+          }
+        },
+        {
+          "endpoint": "transform_aie.kk[4].in[0]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "microtiled",
+            "buffer_dimension": [
+              32,
+              24,
+              1
+            ],
+            "tiling_dimension": [
+              8,
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 24
+              },
+              {
+                "dimension": 0,
+                "stride": 8,
+                "wrap": 4
+              },
+              {
+                "dimension": 2,
+                "stride": 1,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 0,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              192,
+              4
+            ],
+            "io_tiling_dimension": [
+              192,
+              4
+            ]
+          }
+        },
+        {
+          "endpoint": "transform_aie.kk[5].in[0]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "microtiled",
+            "buffer_dimension": [
+              32,
+              24,
+              1
+            ],
+            "tiling_dimension": [
+              8,
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 24
+              },
+              {
+                "dimension": 0,
+                "stride": 8,
+                "wrap": 4
+              },
+              {
+                "dimension": 2,
+                "stride": 1,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 0,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              192,
+              4
+            ],
+            "io_tiling_dimension": [
+              192,
+              4
+            ]
+          }
+        }
+      ],
+      "graph_input_count": 1,
+      "graph_output_count": 6
+    },
+    "estimate": {
+      "latency": 470,
+      "interval": 246,
+      "copies": 0,
+      "proven": true
+    }
+  },
+  "optimizer": {
+    "mode": "throughput",
+    "max_tiles": 6,
+    "tiles": 6,
+    "memtile_legs": 0,
+    "designs_tried": 1,
+    "proven": true,
+    "doubts": []
+  }
+}

@@ -89,6 +89,7 @@ uv run --extra onnx python -m experiments.cached_block.test_cached_block --entry
 uv run --extra onnx python -m experiments.cached_block.test_cached_block --entry projection --boundary attention_projection --workload regression --x86
 uv run --extra onnx python -m experiments.cached_block.test_cached_block --entry projection --boundary attention_projection --workload performance --aie
 uv run --extra onnx python -m experiments.cached_block.test_cached_block --entry projection --boundary attention_projection --workload regression --aie
+uv run --extra onnx python -m experiments.cached_block.test_cached_block --entry block --boundary layer_output --workload performance --aie
 ```
 Then repeat those four combinations with `--entry block --boundary post_attention`,
 then `--entry block --boundary layer_output`. Stop at the first failing gate;

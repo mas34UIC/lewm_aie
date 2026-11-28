@@ -1,0 +1,96 @@
+
+
+BUFFER,FROM_INSTANCE.PORT,TO_INSTANCE.PORT,SIZE,MEMORY_GROUP,BANK,OFFSET,DMA_NEEDED
+sysmem51,-,-,4229,"(6, 3)",2,0,-
+rtpsel22,dut.dut.transform_aie.kk[0].pi2,-,32,"(4, 0)",1,0,-
+buf2,dut.scatter[0].po0,dut.dut.transform_aie.kk[2].pi0,768,"(4, 2)",0,15616,-
+buf54,dut.scatter[0].po0,dut.dut.transform_aie.kk[2].pi0,768,"(4, 2)",3,0,-
+sysmem48,-,-,2191,"(5, 5)",1,14176,-
+sysmem43,-,-,2191,"(5, 0)",1,14176,-
+buf52,dut.scatter[0].po0,dut.dut.transform_aie.kk[0].pi0,768,"(4, 0)",3,0,-
+sysmem47,-,-,2191,"(5, 4)",1,14176,-
+buf53,dut.scatter[0].po0,dut.dut.transform_aie.kk[1].pi0,768,"(4, 1)",3,0,-
+buf1,dut.scatter[0].po0,dut.dut.transform_aie.kk[1].pi0,768,"(4, 1)",0,15616,-
+sysmem46,-,-,2191,"(5, 3)",1,256,-
+rtpsel30,dut.dut.transform_aie.kk[2].pi2,-,32,"(4, 2)",1,0,-
+rtp39,dut.dut.transform_aie.kk[5].pi1,-,6144,"(5, 5)",2,0,-
+buf11,dut.dut.transform_aie.kk[2].po0,dut.dut.transform_aie._dma[2].pi0,128,"(5, 2)",0,16256,-
+buf56,dut.scatter[0].po0,dut.dut.transform_aie.kk[4].pi0,768,"(4, 4)",3,0,-
+buf58,dut.controller.po0,dut.scatter[0].pi0,768,"(6, 3)",0,12320,-
+rtp19,dut.dut.transform_aie.kk[0].pi1,-,6144,"(5, 0)",2,0,-
+buf18,dut._dma[5].po0,dut.gather.pi5,128,"(6, 4)",3,0,-
+buf13,dut.dut.transform_aie.kk[3].po0,dut.dut.transform_aie._dma[3].pi0,128,"(5, 3)",0,128,-
+rtpsel20,dut.dut.transform_aie.kk[0].pi1,-,32,"(4, 0)",2,0,-
+buf16,dut._dma[4].po0,dut.gather.pi4,128,"(6, 4)",2,0,-
+buf14,dut._dma[3].po0,dut.gather.pi3,128,"(5, 3)",0,0,-
+rtp23,dut.dut.transform_aie.kk[1].pi1,-,6144,"(5, 1)",2,0,-
+buf65,dut.dut.transform_aie.kk[3].po0,dut.dut.transform_aie._dma[3].pi0,128,"(5, 3)",3,0,-
+buf70,dut._dma[5].po0,dut.gather.pi5,128,"(6, 4)",1,8320,-
+buf61,dut.dut.transform_aie.kk[1].po0,dut.dut.transform_aie._dma[1].pi0,128,"(5, 1)",3,0,-
+buf69,dut.dut.transform_aie.kk[5].po0,dut.dut.transform_aie._dma[5].pi0,128,"(5, 5)",3,0,-
+buf12,dut._dma[2].po0,dut.gather.pi2,128,"(6, 3)",0,12192,-
+sysmem49,-,-,4261,"(8, 2)",0,0,-
+buf68,dut._dma[4].po0,dut.gather.pi4,128,"(6, 4)",0,16256,-
+buf0,dut.scatter[0].po0,dut.dut.transform_aie.kk[0].pi0,768,"(4, 0)",0,15616,-
+rtpsel28,dut.dut.transform_aie.kk[2].pi1,-,32,"(4, 2)",2,0,-
+buf17,dut.dut.transform_aie.kk[5].po0,dut.dut.transform_aie._dma[5].pi0,128,"(5, 5)",0,16256,-
+buf67,dut.dut.transform_aie.kk[4].po0,dut.dut.transform_aie._dma[4].pi0,128,"(5, 4)",3,0,-
+buf57,dut.scatter[0].po0,dut.dut.transform_aie.kk[5].pi0,768,"(4, 5)",3,0,-
+buf63,dut.dut.transform_aie.kk[2].po0,dut.dut.transform_aie._dma[2].pi0,128,"(5, 2)",3,0,-
+buf66,dut._dma[3].po0,dut.gather.pi3,128,"(5, 3)",1,0,-
+rtpsel24,dut.dut.transform_aie.kk[1].pi1,-,32,"(4, 1)",2,0,-
+rtpsel26,dut.dut.transform_aie.kk[1].pi2,-,32,"(4, 1)",1,0,-
+rtp29,dut.dut.transform_aie.kk[2].pi2,-,128,"(5, 2)",1,14048,-
+buf60,dut._dma[0].po0,dut.gather.pi0,128,"(6, 2)",2,0,-
+buf15,dut.dut.transform_aie.kk[4].po0,dut.dut.transform_aie._dma[4].pi0,128,"(5, 4)",0,16256,-
+buf3,dut.scatter[0].po0,dut.dut.transform_aie.kk[3].pi0,768,"(4, 3)",0,15616,-
+buf5,dut.scatter[0].po0,dut.dut.transform_aie.kk[5].pi0,768,"(4, 5)",0,15616,-
+buf7,dut.dut.transform_aie.kk[0].po0,dut.dut.transform_aie._dma[0].pi0,128,"(5, 0)",0,16256,-
+buf64,dut._dma[2].po0,dut.gather.pi2,128,"(6, 3)",1,0,-
+rtp35,dut.dut.transform_aie.kk[4].pi1,-,6144,"(5, 4)",2,0,-
+buf59,dut.dut.transform_aie.kk[0].po0,dut.dut.transform_aie._dma[0].pi0,128,"(5, 0)",3,0,-
+rtp27,dut.dut.transform_aie.kk[2].pi1,-,6144,"(5, 2)",2,0,-
+buf6,dut.controller.po0,dut.scatter[0].pi0,768,"(6, 3)",3,0,-
+sysmem45,-,-,2191,"(5, 2)",1,14176,-
+buf4,dut.scatter[0].po0,dut.dut.transform_aie.kk[4].pi0,768,"(4, 4)",0,15616,-
+buf8,dut._dma[0].po0,dut.gather.pi0,128,"(6, 2)",3,0,-
+rtp25,dut.dut.transform_aie.kk[1].pi2,-,128,"(5, 1)",1,0,-
+rtp21,dut.dut.transform_aie.kk[0].pi2,-,128,"(5, 0)",1,14048,-
+rtpsel42,dut.dut.transform_aie.kk[5].pi2,-,32,"(5, 6)",1,0,-
+buf55,dut.scatter[0].po0,dut.dut.transform_aie.kk[3].pi0,768,"(4, 3)",3,0,-
+buf9,dut.dut.transform_aie.kk[1].po0,dut.dut.transform_aie._dma[1].pi0,128,"(5, 1)",0,16256,-
+sysmem50,-,-,1157,"(6, 2)",3,128,-
+rtp41,dut.dut.transform_aie.kk[5].pi2,-,128,"(5, 5)",1,0,-
+buf62,dut._dma[1].po0,dut.gather.pi1,128,"(6, 2)",1,16256,-
+buf10,dut._dma[1].po0,dut.gather.pi1,128,"(6, 2)",0,16256,-
+rtpsel32,dut.dut.transform_aie.kk[3].pi1,-,32,"(4, 3)",2,0,-
+sysmem44,-,-,2191,"(5, 1)",1,14176,-
+rtpsel34,dut.dut.transform_aie.kk[3].pi2,-,32,"(4, 3)",1,0,-
+rtpsel36,dut.dut.transform_aie.kk[4].pi1,-,32,"(4, 4)",2,0,-
+rtp37,dut.dut.transform_aie.kk[4].pi2,-,128,"(5, 4)",1,0,-
+rtpsel38,dut.dut.transform_aie.kk[4].pi2,-,32,"(4, 4)",1,0,-
+rtp33,dut.dut.transform_aie.kk[3].pi2,-,128,"(5, 3)",1,128,-
+rtp31,dut.dut.transform_aie.kk[3].pi1,-,6144,"(5, 3)",2,0,-
+rtpsel40,dut.dut.transform_aie.kk[5].pi1,-,32,"(5, 6)",0,0,-
+
+
+PLIO,IN/OUT,TILE_COLUMN,CHANNEL
+PLIO_ofm_5,out,5,4
+PLIO_ofm_4,out,5,2
+PLIO_ofm_3,out,6,4
+PLIO_ofm_2,out,6,2
+PLIO_ofm_1,out,7,4
+PLIO_ofm_0,out,7,2
+feedback_input,out,8,0
+
+
+CLUSTER,KERNELS,TILE
+PT0,"dut.dut.transform_aie.kk[0],","(5, 0)"
+PT5,"dut.dut.transform_aie.kk[5],","(5, 5)"
+PT1,"dut.dut.transform_aie.kk[1],","(5, 1)"
+PT2,"dut.dut.transform_aie.kk[2],","(5, 2)"
+PT3,"dut.dut.transform_aie.kk[3],","(5, 3)"
+PT8,"dut.gather,","(6, 3)"
+PT4,"dut.dut.transform_aie.kk[4],","(5, 4)"
+PT6,"dut.controller,","(8, 2)"
+PT7,"dut.scatter[0],","(6, 2)"

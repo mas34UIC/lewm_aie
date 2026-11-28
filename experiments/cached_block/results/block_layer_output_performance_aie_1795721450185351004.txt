@@ -1,0 +1,51 @@
+build wall 556.29s; predict wall 362.41s (includes host overhead)
+aie: max code diff=1, mismatches=52/7680, tolerance=1
+invocation 1: max=1, mismatches=7
+invocation 2: max=1, mismatches=4
+invocation 3: max=1, mismatches=2
+invocation 4: max=1, mismatches=8
+invocation 5: max=1, mismatches=4
+invocation 6: max=1, mismatches=1
+invocation 7: max=1, mismatches=7
+invocation 8: max=1, mismatches=2
+invocation 9: max=1, mismatches=12
+invocation 10: max=1, mismatches=5
+First latency: reset/one-key prefill. Stage profiles average all ten calls.
+==============================================================================
+  aie4ml  |  AIE project report
+  /workspace/eda/aie4ml/experiments/cached_block/build/block_layer_output_performance_aie
+==============================================================================
+  14 ops on 115 AIE tiles, 9 memtile buffers (44,800 B)
+  Device: xcve2802-vsvh1760-2MP-e-S (AIE-ML), AIE clock: 1.25 GHz
+  Design search (throughput): 115 tiles of 160, 9 legs through a memory tile
+
+Latency  (first input beat to output complete; excludes start-up and initial weight initialization)
+    latency              23,589 cc      18,871.2 ns   first invocation
+      data move             n/a   (requires matching per-invocation measurements)
+
+Throughput  (steady state)
+    output interval        4,018 cc      3,214.2 ns   avg (3,084.8 min)
+    sample rate           0.311 MS/s   sustained, one sample per interval
+    compute rate       3,914.76 GOP/s    12,582,912 ops/inference
+
+Memory high-water (worst core)
+    program     2,736 /  16,384 B   16.7%  across 115 cores
+    stack         192 /   2,048 B    9.4%  across 115 cores
+    heap          516 /     613 B   84.2%  across 115 cores
+
+Not collected
+    - per-kernel cycles: simulate with predict(simulator='aie', aie_profile=True) or 'make profile'
+    - PLIO throughput: simulate with predict(simulator='aie') or 'make aiesim'
+Invocation group reset keys completion_ns interval_ns
+1 0 1 1 26438.4 None
+2 0 0 2 30281.6 3843.199999999997
+3 0 0 3 33753.6 3472.0
+4 0 0 3 36838.4 3084.800000000003
+5 0 0 3 39926.4 3088.0
+6 0 0 3 43014.4 3088.0
+7 0 0 3 46102.4 3088.0
+8 0 0 3 49187.2 3084.7999999999956
+9 0 0 3 52275.2 3088.0
+10 0 0 3 55366.4 3091.2000000000044
+Full-history output spacing: n=7, mean=3087.543 ns, min=3084.800 ns, max=3091.200 ns
+Prerecorded-input throughput; not autoregressive feedback latency.

@@ -1,0 +1,4285 @@
+{
+    "schema": "MEGraphSchema-0.4",
+    "id": "root",
+    "blockTypes": {
+        "b2": {
+            "type": "plio",
+            "ports": {
+                "pi0": {
+                    "type": "stream",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "portName": "observed_input.in[0]"
+                }
+            }
+        },
+        "b5": {
+            "type": "plio",
+            "ports": {
+                "pi0": {
+                    "type": "stream",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "portName": "plio_ofm[0].in[0]"
+                }
+            }
+        },
+        "b6": {
+            "type": "plio",
+            "ports": {
+                "pi0": {
+                    "type": "stream",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "portName": "plio_ofm[1].in[0]"
+                }
+            }
+        },
+        "b7": {
+            "type": "plio",
+            "ports": {
+                "pi0": {
+                    "type": "stream",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "portName": "plio_ofm[2].in[0]"
+                }
+            }
+        },
+        "b8": {
+            "type": "plio",
+            "ports": {
+                "pi0": {
+                    "type": "stream",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "portName": "plio_ofm[3].in[0]"
+                }
+            }
+        },
+        "b9": {
+            "type": "plio",
+            "ports": {
+                "pi0": {
+                    "type": "stream",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "portName": "plio_ofm[4].in[0]"
+                }
+            }
+        },
+        "b10": {
+            "type": "plio",
+            "ports": {
+                "pi0": {
+                    "type": "stream",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "portName": "plio_ofm[5].in[0]"
+                }
+            }
+        },
+        "b0": {
+            "type": "function",
+            "function": "run",
+            "mangledName": "_ZN19dense_vector_singleI5L1CfgE3runERN3adf9io_bufferIaNS2_9direction2inENS2_16io_buffer_configINS2_7extentsIJLj4294967295EEEENS2_7locking4syncENS2_10addressing6linearENS2_6marginILj0EEEEEEERA6144_KaRA32_KiRNS3_IaNS4_3outESF_EE",
+            "srcFile": "dense_vector.cpp",
+            "srcFileLoc": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/kernels/dense_bias_relu/dense_bias_relu_graph.h:168:9",
+            "headers": [
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/kernels/dense_bias_relu/dense_vector.h"
+            ],
+            "class": "dense_vector_single<L1Cfg>",
+            "ports": {
+                "pi0": {
+                    "type": "mem",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "parameterIndex": 0,
+                    "bufferPort": true,
+                    "portName": "in[0]",
+                    "varName": "ifm",
+                    "cppDataType": "adf::io_buffer<signed char, adf::direction::in, adf::io_buffer_config<>> &",
+                    "dimensions": [
+                        4294967295
+                    ]
+                },
+                "pi1": {
+                    "type": "rtp",
+                    "arrayType": {
+                        "elementType": "int8",
+                        "indices": [
+                            6144
+                        ]
+                    },
+                    "direction": "in",
+                    "parameterIndex": 1,
+                    "portName": "in[1]",
+                    "varName": "wts",
+                    "cppDataType": "const signed char (&)[6144]"
+                },
+                "pi2": {
+                    "type": "rtp",
+                    "arrayType": {
+                        "elementType": "int32",
+                        "indices": [
+                            32
+                        ]
+                    },
+                    "direction": "in",
+                    "parameterIndex": 2,
+                    "portName": "in[2]",
+                    "varName": "bias",
+                    "cppDataType": "const int (&)[32]"
+                },
+                "po0": {
+                    "type": "mem",
+                    "elementType": "int8",
+                    "direction": "out",
+                    "parameterIndex": 3,
+                    "bufferPort": true,
+                    "portName": "out[0]",
+                    "varName": "ofm",
+                    "cppDataType": "adf::io_buffer<signed char, adf::direction::out, adf::io_buffer_config<>> &",
+                    "dimensions": [
+                        4294967295
+                    ]
+                }
+            }
+        },
+        "b1": {
+            "type": "function",
+            "function": "run",
+            "mangledName": "_ZN18rollout_controller3runEP12input_streamIaEP13output_streamIaE",
+            "srcFile": "src/kernels/rollout_controller/rollout_controller.cpp",
+            "srcFileLoc": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:35:5",
+            "headers": [
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/kernels/rollout_controller/rollout_controller.h"
+            ],
+            "class": "rollout_controller",
+            "ports": {
+                "pi0": {
+                    "type": "stream",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "parameterIndex": 0,
+                    "portName": "in[0]",
+                    "varName": "feedback",
+                    "cppDataType": "input_stream<signed char> *"
+                },
+                "po0": {
+                    "type": "stream",
+                    "elementType": "int8",
+                    "direction": "out",
+                    "parameterIndex": 1,
+                    "portName": "out[0]",
+                    "varName": "forward",
+                    "cppDataType": "output_stream<signed char> *"
+                }
+            }
+        },
+        "b3": {
+            "type": "function",
+            "function": "run",
+            "mangledName": "_ZN17rollout_scatter_03runERN3adf9io_bufferIaNS0_9direction2inENS0_16io_buffer_configINS0_7extentsIJLj4294967295EEEENS0_7locking4syncENS0_10addressing6linearENS0_6marginILj0EEEEEEEP13output_streamIaE",
+            "srcFile": "src/kernels/rollout_adapters/rollout_adapters.cpp",
+            "srcFileLoc": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:40:5",
+            "headers": [
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/kernels/rollout_adapters/rollout_adapters.h"
+            ],
+            "class": "rollout_scatter_0",
+            "ports": {
+                "pi0": {
+                    "type": "mem",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "parameterIndex": 0,
+                    "bufferPort": true,
+                    "portName": "in[0]",
+                    "varName": "frame",
+                    "cppDataType": "adf::io_buffer<signed char, adf::direction::in, adf::io_buffer_config<>> &",
+                    "dimensions": [
+                        4294967295
+                    ]
+                },
+                "po0": {
+                    "type": "stream",
+                    "elementType": "int8",
+                    "direction": "out",
+                    "parameterIndex": 1,
+                    "portName": "out[0]",
+                    "varName": "shard",
+                    "cppDataType": "output_stream<signed char> *"
+                }
+            }
+        },
+        "b4": {
+            "type": "function",
+            "function": "run",
+            "mangledName": "_ZN14rollout_gather3runERN3adf9io_bufferIaNS0_9direction2inENS0_16io_buffer_configINS0_7extentsIJLj4294967295EEEENS0_7locking4syncENS0_10addressing6linearENS0_6marginILj0EEEEEEESF_SF_SF_SF_SF_P13output_streamIaE",
+            "srcFile": "src/kernels/rollout_adapters/rollout_adapters.cpp",
+            "srcFileLoc": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:46:5",
+            "headers": [
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/kernels/rollout_adapters/rollout_adapters.h"
+            ],
+            "class": "rollout_gather",
+            "ports": {
+                "pi0": {
+                    "type": "mem",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "parameterIndex": 0,
+                    "bufferPort": true,
+                    "portName": "in[0]",
+                    "varName": "shard0",
+                    "cppDataType": "adf::io_buffer<signed char, adf::direction::in, adf::io_buffer_config<>> &",
+                    "dimensions": [
+                        4294967295
+                    ]
+                },
+                "pi1": {
+                    "type": "mem",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "parameterIndex": 1,
+                    "bufferPort": true,
+                    "portName": "in[1]",
+                    "varName": "shard1",
+                    "cppDataType": "adf::io_buffer<signed char, adf::direction::in, adf::io_buffer_config<>> &",
+                    "dimensions": [
+                        4294967295
+                    ]
+                },
+                "pi2": {
+                    "type": "mem",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "parameterIndex": 2,
+                    "bufferPort": true,
+                    "portName": "in[2]",
+                    "varName": "shard2",
+                    "cppDataType": "adf::io_buffer<signed char, adf::direction::in, adf::io_buffer_config<>> &",
+                    "dimensions": [
+                        4294967295
+                    ]
+                },
+                "pi3": {
+                    "type": "mem",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "parameterIndex": 3,
+                    "bufferPort": true,
+                    "portName": "in[3]",
+                    "varName": "shard3",
+                    "cppDataType": "adf::io_buffer<signed char, adf::direction::in, adf::io_buffer_config<>> &",
+                    "dimensions": [
+                        4294967295
+                    ]
+                },
+                "pi4": {
+                    "type": "mem",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "parameterIndex": 4,
+                    "bufferPort": true,
+                    "portName": "in[4]",
+                    "varName": "shard4",
+                    "cppDataType": "adf::io_buffer<signed char, adf::direction::in, adf::io_buffer_config<>> &",
+                    "dimensions": [
+                        4294967295
+                    ]
+                },
+                "pi5": {
+                    "type": "mem",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "parameterIndex": 5,
+                    "bufferPort": true,
+                    "portName": "in[5]",
+                    "varName": "shard5",
+                    "cppDataType": "adf::io_buffer<signed char, adf::direction::in, adf::io_buffer_config<>> &",
+                    "dimensions": [
+                        4294967295
+                    ]
+                },
+                "po0": {
+                    "type": "stream",
+                    "elementType": "int8",
+                    "direction": "out",
+                    "parameterIndex": 6,
+                    "portName": "out[0]",
+                    "varName": "frame",
+                    "cppDataType": "output_stream<signed char> *"
+                }
+            }
+        },
+        "ps_b11": {
+            "type": "function",
+            "function": "ps_main",
+            "srcFile": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp",
+            "implType": "unknown"
+        },
+        "dma_b12": {
+            "type": "dma",
+            "ports": {
+                "pi0": {
+                    "type": "mem",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "circularBuffer": 1,
+                    "varName": "in[0]"
+                },
+                "po0": {
+                    "type": "stream",
+                    "elementType": "int8",
+                    "direction": "out",
+                    "varName": "out[0]"
+                }
+            }
+        },
+        "dma_b13": {
+            "type": "dma",
+            "ports": {
+                "pi0": {
+                    "type": "stream",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "varName": "in[0]"
+                },
+                "po0": {
+                    "type": "mem",
+                    "elementType": "int8",
+                    "direction": "out",
+                    "circularBuffer": 1,
+                    "varName": "out[0]"
+                }
+            }
+        }
+    },
+    "blockInstances": {
+        "i0": {
+            "blockType": "b0",
+            "graphIds": [
+                2,
+                1,
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut.dut.transform_aie",
+            "qualifiedName": "dut.dut.transform_aie.kk[0]",
+            "runTime": 1.0,
+            "fabric": "me",
+            "instanceId": 0,
+            "stackSize": 2048,
+            "loc": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/kernels/dense_bias_relu/dense_bias_relu_graph.h:134:28"
+        },
+        "i1": {
+            "blockType": "b0",
+            "graphIds": [
+                2,
+                1,
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut.dut.transform_aie",
+            "qualifiedName": "dut.dut.transform_aie.kk[1]",
+            "runTime": 1.0,
+            "fabric": "me",
+            "instanceId": 1,
+            "stackSize": 2048,
+            "loc": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/kernels/dense_bias_relu/dense_bias_relu_graph.h:134:28"
+        },
+        "i2": {
+            "blockType": "b0",
+            "graphIds": [
+                2,
+                1,
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut.dut.transform_aie",
+            "qualifiedName": "dut.dut.transform_aie.kk[2]",
+            "runTime": 1.0,
+            "fabric": "me",
+            "instanceId": 2,
+            "stackSize": 2048,
+            "loc": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/kernels/dense_bias_relu/dense_bias_relu_graph.h:134:28"
+        },
+        "i3": {
+            "blockType": "b0",
+            "graphIds": [
+                2,
+                1,
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut.dut.transform_aie",
+            "qualifiedName": "dut.dut.transform_aie.kk[3]",
+            "runTime": 1.0,
+            "fabric": "me",
+            "instanceId": 3,
+            "stackSize": 2048,
+            "loc": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/kernels/dense_bias_relu/dense_bias_relu_graph.h:134:28"
+        },
+        "i4": {
+            "blockType": "b0",
+            "graphIds": [
+                2,
+                1,
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut.dut.transform_aie",
+            "qualifiedName": "dut.dut.transform_aie.kk[4]",
+            "runTime": 1.0,
+            "fabric": "me",
+            "instanceId": 4,
+            "stackSize": 2048,
+            "loc": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/kernels/dense_bias_relu/dense_bias_relu_graph.h:134:28"
+        },
+        "i5": {
+            "blockType": "b0",
+            "graphIds": [
+                2,
+                1,
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut.dut.transform_aie",
+            "qualifiedName": "dut.dut.transform_aie.kk[5]",
+            "runTime": 1.0,
+            "fabric": "me",
+            "instanceId": 5,
+            "stackSize": 2048,
+            "loc": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/kernels/dense_bias_relu/dense_bias_relu_graph.h:134:28"
+        },
+        "i6": {
+            "blockType": "b1",
+            "graphIds": [
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut",
+            "qualifiedName": "dut.controller",
+            "runTime": 0.8999,
+            "fabric": "me",
+            "instanceId": 6,
+            "loc": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:34:18"
+        },
+        "i7": {
+            "blockType": "b2",
+            "graphIds": [
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut",
+            "qualifiedName": "dut.observed_input",
+            "dataWidth": 128,
+            "dataFile": "data/feedback_input.txt",
+            "logicalName": "feedback_input",
+            "plFreq": 312.5,
+            "instanceId": 0,
+            "loc": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:23:3"
+        },
+        "i8": {
+            "blockType": "b3",
+            "graphIds": [
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut",
+            "qualifiedName": "dut.scatter[0]",
+            "runTime": 0.8999,
+            "fabric": "me",
+            "instanceId": 7,
+            "loc": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:39:18"
+        },
+        "i9": {
+            "blockType": "b4",
+            "graphIds": [
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut",
+            "qualifiedName": "dut.gather",
+            "runTime": 0.8999,
+            "fabric": "me",
+            "instanceId": 8,
+            "stackSize": 4096,
+            "loc": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:45:14"
+        },
+        "i10": {
+            "blockType": "b5",
+            "graphIds": [
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut",
+            "qualifiedName": "dut.plio_ofm[0]",
+            "dataWidth": 128,
+            "dataFile": "data/y_p0.txt",
+            "logicalName": "PLIO_ofm_0",
+            "plFreq": 312.5,
+            "instanceId": 1,
+            "loc": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:29:3"
+        },
+        "i11": {
+            "blockType": "b6",
+            "graphIds": [
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut",
+            "qualifiedName": "dut.plio_ofm[1]",
+            "dataWidth": 128,
+            "dataFile": "data/y_p1.txt",
+            "logicalName": "PLIO_ofm_1",
+            "plFreq": 312.5,
+            "instanceId": 2,
+            "loc": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:29:3"
+        },
+        "i12": {
+            "blockType": "b7",
+            "graphIds": [
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut",
+            "qualifiedName": "dut.plio_ofm[2]",
+            "dataWidth": 128,
+            "dataFile": "data/y_p2.txt",
+            "logicalName": "PLIO_ofm_2",
+            "plFreq": 312.5,
+            "instanceId": 3,
+            "loc": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:29:3"
+        },
+        "i13": {
+            "blockType": "b8",
+            "graphIds": [
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut",
+            "qualifiedName": "dut.plio_ofm[3]",
+            "dataWidth": 128,
+            "dataFile": "data/y_p3.txt",
+            "logicalName": "PLIO_ofm_3",
+            "plFreq": 312.5,
+            "instanceId": 4,
+            "loc": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:29:3"
+        },
+        "i14": {
+            "blockType": "b9",
+            "graphIds": [
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut",
+            "qualifiedName": "dut.plio_ofm[4]",
+            "dataWidth": 128,
+            "dataFile": "data/y_p4.txt",
+            "logicalName": "PLIO_ofm_4",
+            "plFreq": 312.5,
+            "instanceId": 5,
+            "loc": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:29:3"
+        },
+        "i15": {
+            "blockType": "b10",
+            "graphIds": [
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut",
+            "qualifiedName": "dut.plio_ofm[5]",
+            "dataWidth": 128,
+            "dataFile": "data/y_p5.txt",
+            "logicalName": "PLIO_ofm_5",
+            "plFreq": 312.5,
+            "instanceId": 6,
+            "loc": "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:29:3"
+        },
+        "ps_i16": {
+            "blockType": "ps_b11",
+            "graphIds": [
+                -1
+            ],
+            "fabric": "fpga",
+            "plAxiLite": "useDefault",
+            "plFreq": 312.5
+        },
+        "dma_i17": {
+            "blockType": "dma_b12",
+            "graphIds": [
+                2,
+                1,
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut.dut.transform_aie"
+        },
+        "dma_i18": {
+            "blockType": "dma_b13",
+            "graphIds": [
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut"
+        },
+        "dma_i19": {
+            "blockType": "dma_b12",
+            "graphIds": [
+                2,
+                1,
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut.dut.transform_aie"
+        },
+        "dma_i20": {
+            "blockType": "dma_b13",
+            "graphIds": [
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut"
+        },
+        "dma_i21": {
+            "blockType": "dma_b12",
+            "graphIds": [
+                2,
+                1,
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut.dut.transform_aie"
+        },
+        "dma_i22": {
+            "blockType": "dma_b13",
+            "graphIds": [
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut"
+        },
+        "dma_i23": {
+            "blockType": "dma_b12",
+            "graphIds": [
+                2,
+                1,
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut.dut.transform_aie"
+        },
+        "dma_i24": {
+            "blockType": "dma_b13",
+            "graphIds": [
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut"
+        },
+        "dma_i25": {
+            "blockType": "dma_b12",
+            "graphIds": [
+                2,
+                1,
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut.dut.transform_aie"
+        },
+        "dma_i26": {
+            "blockType": "dma_b13",
+            "graphIds": [
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut"
+        },
+        "dma_i27": {
+            "blockType": "dma_b12",
+            "graphIds": [
+                2,
+                1,
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut.dut.transform_aie"
+        },
+        "dma_i28": {
+            "blockType": "dma_b13",
+            "graphIds": [
+                0
+            ],
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "qualifiedGraphName": "dut"
+        }
+    },
+    "portInstances": {
+        "i0_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "kk[0].in[0]",
+            "qualifiedName": "dut.dut.transform_aie.kk[0].in[0]",
+            "instanceId": 50,
+            "blockInstance": "i0",
+            "blockSize": 768,
+            "dimensions": [
+                768
+            ],
+            "accessPatterns": [
+                {
+                    "accessPatternType": "tiling",
+                    "tilingBufferDimension": [
+                        32,
+                        24,
+                        1
+                    ],
+                    "tilingDimension": [
+                        8,
+                        1,
+                        1
+                    ],
+                    "tilingOffset": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "tileTraversal": [
+                        {
+                            "dimension": 1,
+                            "stride": 1,
+                            "wrap": 24
+                        },
+                        {
+                            "dimension": 0,
+                            "stride": 8,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 2,
+                            "stride": 1,
+                            "wrap": 1
+                        }
+                    ],
+                    "tilingRepetition": 1
+                }
+            ],
+            "disableOutOfOrderMode": true
+        },
+        "i0_pi1": {
+            "margin": 0,
+            "port": "pi1",
+            "isRuntimeParameter": 1,
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "kk[0].in[1]",
+            "qualifiedName": "dut.dut.transform_aie.kk[0].in[1]",
+            "instanceId": 51,
+            "RTPAliasInstanceId": 0,
+            "qualifiedRTPAliasName": "dut.wts1[0]",
+            "isAsynchronous": 1,
+            "numbuffers": 1,
+            "blockInstance": "i0",
+            "blockSize": 6144,
+            "disableOutOfOrderMode": true
+        },
+        "i0_pi2": {
+            "margin": 0,
+            "port": "pi2",
+            "isRuntimeParameter": 1,
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "kk[0].in[2]",
+            "qualifiedName": "dut.dut.transform_aie.kk[0].in[2]",
+            "instanceId": 52,
+            "RTPAliasInstanceId": 6,
+            "qualifiedRTPAliasName": "dut.bias1[0]",
+            "isAsynchronous": 1,
+            "numbuffers": 1,
+            "blockInstance": "i0",
+            "blockSize": 128,
+            "disableOutOfOrderMode": true
+        },
+        "i0_po0": {
+            "margin": 0,
+            "port": "po0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "kk[0].out[0]",
+            "qualifiedName": "dut.dut.transform_aie.kk[0].out[0]",
+            "instanceId": 53,
+            "blockInstance": "i0",
+            "blockSize": 128,
+            "dimensions": [
+                128
+            ],
+            "accessPatterns": [
+                {
+                    "accessPatternType": "tiling",
+                    "tilingBufferDimension": [
+                        32,
+                        4,
+                        1
+                    ],
+                    "tilingDimension": [
+                        8,
+                        1,
+                        1
+                    ],
+                    "tilingOffset": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "tileTraversal": [
+                        {
+                            "dimension": 1,
+                            "stride": 1,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 0,
+                            "stride": 8,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 2,
+                            "stride": 1,
+                            "wrap": 1
+                        }
+                    ],
+                    "tilingRepetition": 1
+                }
+            ],
+            "disableOutOfOrderMode": true
+        },
+        "i1_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "kk[1].in[0]",
+            "qualifiedName": "dut.dut.transform_aie.kk[1].in[0]",
+            "instanceId": 54,
+            "blockInstance": "i1",
+            "blockSize": 768,
+            "dimensions": [
+                768
+            ],
+            "accessPatterns": [
+                {
+                    "accessPatternType": "tiling",
+                    "tilingBufferDimension": [
+                        32,
+                        24,
+                        1
+                    ],
+                    "tilingDimension": [
+                        8,
+                        1,
+                        1
+                    ],
+                    "tilingOffset": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "tileTraversal": [
+                        {
+                            "dimension": 1,
+                            "stride": 1,
+                            "wrap": 24
+                        },
+                        {
+                            "dimension": 0,
+                            "stride": 8,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 2,
+                            "stride": 1,
+                            "wrap": 1
+                        }
+                    ],
+                    "tilingRepetition": 1
+                }
+            ],
+            "disableOutOfOrderMode": true
+        },
+        "i1_pi1": {
+            "margin": 0,
+            "port": "pi1",
+            "isRuntimeParameter": 1,
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "kk[1].in[1]",
+            "qualifiedName": "dut.dut.transform_aie.kk[1].in[1]",
+            "instanceId": 55,
+            "RTPAliasInstanceId": 1,
+            "qualifiedRTPAliasName": "dut.wts1[1]",
+            "isAsynchronous": 1,
+            "numbuffers": 1,
+            "blockInstance": "i1",
+            "blockSize": 6144,
+            "disableOutOfOrderMode": true
+        },
+        "i1_pi2": {
+            "margin": 0,
+            "port": "pi2",
+            "isRuntimeParameter": 1,
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "kk[1].in[2]",
+            "qualifiedName": "dut.dut.transform_aie.kk[1].in[2]",
+            "instanceId": 56,
+            "RTPAliasInstanceId": 7,
+            "qualifiedRTPAliasName": "dut.bias1[1]",
+            "isAsynchronous": 1,
+            "numbuffers": 1,
+            "blockInstance": "i1",
+            "blockSize": 128,
+            "disableOutOfOrderMode": true
+        },
+        "i1_po0": {
+            "margin": 0,
+            "port": "po0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "kk[1].out[0]",
+            "qualifiedName": "dut.dut.transform_aie.kk[1].out[0]",
+            "instanceId": 57,
+            "blockInstance": "i1",
+            "blockSize": 128,
+            "dimensions": [
+                128
+            ],
+            "accessPatterns": [
+                {
+                    "accessPatternType": "tiling",
+                    "tilingBufferDimension": [
+                        32,
+                        4,
+                        1
+                    ],
+                    "tilingDimension": [
+                        8,
+                        1,
+                        1
+                    ],
+                    "tilingOffset": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "tileTraversal": [
+                        {
+                            "dimension": 1,
+                            "stride": 1,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 0,
+                            "stride": 8,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 2,
+                            "stride": 1,
+                            "wrap": 1
+                        }
+                    ],
+                    "tilingRepetition": 1
+                }
+            ],
+            "disableOutOfOrderMode": true
+        },
+        "i2_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "kk[2].in[0]",
+            "qualifiedName": "dut.dut.transform_aie.kk[2].in[0]",
+            "instanceId": 58,
+            "blockInstance": "i2",
+            "blockSize": 768,
+            "dimensions": [
+                768
+            ],
+            "accessPatterns": [
+                {
+                    "accessPatternType": "tiling",
+                    "tilingBufferDimension": [
+                        32,
+                        24,
+                        1
+                    ],
+                    "tilingDimension": [
+                        8,
+                        1,
+                        1
+                    ],
+                    "tilingOffset": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "tileTraversal": [
+                        {
+                            "dimension": 1,
+                            "stride": 1,
+                            "wrap": 24
+                        },
+                        {
+                            "dimension": 0,
+                            "stride": 8,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 2,
+                            "stride": 1,
+                            "wrap": 1
+                        }
+                    ],
+                    "tilingRepetition": 1
+                }
+            ],
+            "disableOutOfOrderMode": true
+        },
+        "i2_pi1": {
+            "margin": 0,
+            "port": "pi1",
+            "isRuntimeParameter": 1,
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "kk[2].in[1]",
+            "qualifiedName": "dut.dut.transform_aie.kk[2].in[1]",
+            "instanceId": 59,
+            "RTPAliasInstanceId": 2,
+            "qualifiedRTPAliasName": "dut.wts1[2]",
+            "isAsynchronous": 1,
+            "numbuffers": 1,
+            "blockInstance": "i2",
+            "blockSize": 6144,
+            "disableOutOfOrderMode": true
+        },
+        "i2_pi2": {
+            "margin": 0,
+            "port": "pi2",
+            "isRuntimeParameter": 1,
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "kk[2].in[2]",
+            "qualifiedName": "dut.dut.transform_aie.kk[2].in[2]",
+            "instanceId": 60,
+            "RTPAliasInstanceId": 8,
+            "qualifiedRTPAliasName": "dut.bias1[2]",
+            "isAsynchronous": 1,
+            "numbuffers": 1,
+            "blockInstance": "i2",
+            "blockSize": 128,
+            "disableOutOfOrderMode": true
+        },
+        "i2_po0": {
+            "margin": 0,
+            "port": "po0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "kk[2].out[0]",
+            "qualifiedName": "dut.dut.transform_aie.kk[2].out[0]",
+            "instanceId": 61,
+            "blockInstance": "i2",
+            "blockSize": 128,
+            "dimensions": [
+                128
+            ],
+            "accessPatterns": [
+                {
+                    "accessPatternType": "tiling",
+                    "tilingBufferDimension": [
+                        32,
+                        4,
+                        1
+                    ],
+                    "tilingDimension": [
+                        8,
+                        1,
+                        1
+                    ],
+                    "tilingOffset": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "tileTraversal": [
+                        {
+                            "dimension": 1,
+                            "stride": 1,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 0,
+                            "stride": 8,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 2,
+                            "stride": 1,
+                            "wrap": 1
+                        }
+                    ],
+                    "tilingRepetition": 1
+                }
+            ],
+            "disableOutOfOrderMode": true
+        },
+        "i3_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "kk[3].in[0]",
+            "qualifiedName": "dut.dut.transform_aie.kk[3].in[0]",
+            "instanceId": 62,
+            "blockInstance": "i3",
+            "blockSize": 768,
+            "dimensions": [
+                768
+            ],
+            "accessPatterns": [
+                {
+                    "accessPatternType": "tiling",
+                    "tilingBufferDimension": [
+                        32,
+                        24,
+                        1
+                    ],
+                    "tilingDimension": [
+                        8,
+                        1,
+                        1
+                    ],
+                    "tilingOffset": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "tileTraversal": [
+                        {
+                            "dimension": 1,
+                            "stride": 1,
+                            "wrap": 24
+                        },
+                        {
+                            "dimension": 0,
+                            "stride": 8,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 2,
+                            "stride": 1,
+                            "wrap": 1
+                        }
+                    ],
+                    "tilingRepetition": 1
+                }
+            ],
+            "disableOutOfOrderMode": true
+        },
+        "i3_pi1": {
+            "margin": 0,
+            "port": "pi1",
+            "isRuntimeParameter": 1,
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "kk[3].in[1]",
+            "qualifiedName": "dut.dut.transform_aie.kk[3].in[1]",
+            "instanceId": 63,
+            "RTPAliasInstanceId": 3,
+            "qualifiedRTPAliasName": "dut.wts1[3]",
+            "isAsynchronous": 1,
+            "numbuffers": 1,
+            "blockInstance": "i3",
+            "blockSize": 6144,
+            "disableOutOfOrderMode": true
+        },
+        "i3_pi2": {
+            "margin": 0,
+            "port": "pi2",
+            "isRuntimeParameter": 1,
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "kk[3].in[2]",
+            "qualifiedName": "dut.dut.transform_aie.kk[3].in[2]",
+            "instanceId": 64,
+            "RTPAliasInstanceId": 9,
+            "qualifiedRTPAliasName": "dut.bias1[3]",
+            "isAsynchronous": 1,
+            "numbuffers": 1,
+            "blockInstance": "i3",
+            "blockSize": 128,
+            "disableOutOfOrderMode": true
+        },
+        "i3_po0": {
+            "margin": 0,
+            "port": "po0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "kk[3].out[0]",
+            "qualifiedName": "dut.dut.transform_aie.kk[3].out[0]",
+            "instanceId": 65,
+            "blockInstance": "i3",
+            "blockSize": 128,
+            "dimensions": [
+                128
+            ],
+            "accessPatterns": [
+                {
+                    "accessPatternType": "tiling",
+                    "tilingBufferDimension": [
+                        32,
+                        4,
+                        1
+                    ],
+                    "tilingDimension": [
+                        8,
+                        1,
+                        1
+                    ],
+                    "tilingOffset": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "tileTraversal": [
+                        {
+                            "dimension": 1,
+                            "stride": 1,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 0,
+                            "stride": 8,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 2,
+                            "stride": 1,
+                            "wrap": 1
+                        }
+                    ],
+                    "tilingRepetition": 1
+                }
+            ],
+            "disableOutOfOrderMode": true
+        },
+        "i4_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "kk[4].in[0]",
+            "qualifiedName": "dut.dut.transform_aie.kk[4].in[0]",
+            "instanceId": 66,
+            "blockInstance": "i4",
+            "blockSize": 768,
+            "dimensions": [
+                768
+            ],
+            "accessPatterns": [
+                {
+                    "accessPatternType": "tiling",
+                    "tilingBufferDimension": [
+                        32,
+                        24,
+                        1
+                    ],
+                    "tilingDimension": [
+                        8,
+                        1,
+                        1
+                    ],
+                    "tilingOffset": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "tileTraversal": [
+                        {
+                            "dimension": 1,
+                            "stride": 1,
+                            "wrap": 24
+                        },
+                        {
+                            "dimension": 0,
+                            "stride": 8,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 2,
+                            "stride": 1,
+                            "wrap": 1
+                        }
+                    ],
+                    "tilingRepetition": 1
+                }
+            ],
+            "disableOutOfOrderMode": true
+        },
+        "i4_pi1": {
+            "margin": 0,
+            "port": "pi1",
+            "isRuntimeParameter": 1,
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "kk[4].in[1]",
+            "qualifiedName": "dut.dut.transform_aie.kk[4].in[1]",
+            "instanceId": 67,
+            "RTPAliasInstanceId": 4,
+            "qualifiedRTPAliasName": "dut.wts1[4]",
+            "isAsynchronous": 1,
+            "numbuffers": 1,
+            "blockInstance": "i4",
+            "blockSize": 6144,
+            "disableOutOfOrderMode": true
+        },
+        "i4_pi2": {
+            "margin": 0,
+            "port": "pi2",
+            "isRuntimeParameter": 1,
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "kk[4].in[2]",
+            "qualifiedName": "dut.dut.transform_aie.kk[4].in[2]",
+            "instanceId": 68,
+            "RTPAliasInstanceId": 10,
+            "qualifiedRTPAliasName": "dut.bias1[4]",
+            "isAsynchronous": 1,
+            "numbuffers": 1,
+            "blockInstance": "i4",
+            "blockSize": 128,
+            "disableOutOfOrderMode": true
+        },
+        "i4_po0": {
+            "margin": 0,
+            "port": "po0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "kk[4].out[0]",
+            "qualifiedName": "dut.dut.transform_aie.kk[4].out[0]",
+            "instanceId": 69,
+            "blockInstance": "i4",
+            "blockSize": 128,
+            "dimensions": [
+                128
+            ],
+            "accessPatterns": [
+                {
+                    "accessPatternType": "tiling",
+                    "tilingBufferDimension": [
+                        32,
+                        4,
+                        1
+                    ],
+                    "tilingDimension": [
+                        8,
+                        1,
+                        1
+                    ],
+                    "tilingOffset": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "tileTraversal": [
+                        {
+                            "dimension": 1,
+                            "stride": 1,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 0,
+                            "stride": 8,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 2,
+                            "stride": 1,
+                            "wrap": 1
+                        }
+                    ],
+                    "tilingRepetition": 1
+                }
+            ],
+            "disableOutOfOrderMode": true
+        },
+        "i5_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "kk[5].in[0]",
+            "qualifiedName": "dut.dut.transform_aie.kk[5].in[0]",
+            "instanceId": 70,
+            "blockInstance": "i5",
+            "blockSize": 768,
+            "dimensions": [
+                768
+            ],
+            "accessPatterns": [
+                {
+                    "accessPatternType": "tiling",
+                    "tilingBufferDimension": [
+                        32,
+                        24,
+                        1
+                    ],
+                    "tilingDimension": [
+                        8,
+                        1,
+                        1
+                    ],
+                    "tilingOffset": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "tileTraversal": [
+                        {
+                            "dimension": 1,
+                            "stride": 1,
+                            "wrap": 24
+                        },
+                        {
+                            "dimension": 0,
+                            "stride": 8,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 2,
+                            "stride": 1,
+                            "wrap": 1
+                        }
+                    ],
+                    "tilingRepetition": 1
+                }
+            ],
+            "disableOutOfOrderMode": true
+        },
+        "i5_pi1": {
+            "margin": 0,
+            "port": "pi1",
+            "isRuntimeParameter": 1,
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "kk[5].in[1]",
+            "qualifiedName": "dut.dut.transform_aie.kk[5].in[1]",
+            "instanceId": 71,
+            "RTPAliasInstanceId": 5,
+            "qualifiedRTPAliasName": "dut.wts1[5]",
+            "isAsynchronous": 1,
+            "numbuffers": 1,
+            "blockInstance": "i5",
+            "blockSize": 6144,
+            "disableOutOfOrderMode": true
+        },
+        "i5_pi2": {
+            "margin": 0,
+            "port": "pi2",
+            "isRuntimeParameter": 1,
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "kk[5].in[2]",
+            "qualifiedName": "dut.dut.transform_aie.kk[5].in[2]",
+            "instanceId": 72,
+            "RTPAliasInstanceId": 11,
+            "qualifiedRTPAliasName": "dut.bias1[5]",
+            "isAsynchronous": 1,
+            "numbuffers": 1,
+            "blockInstance": "i5",
+            "blockSize": 128,
+            "disableOutOfOrderMode": true
+        },
+        "i5_po0": {
+            "margin": 0,
+            "port": "po0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "kk[5].out[0]",
+            "qualifiedName": "dut.dut.transform_aie.kk[5].out[0]",
+            "instanceId": 73,
+            "blockInstance": "i5",
+            "blockSize": 128,
+            "dimensions": [
+                128
+            ],
+            "accessPatterns": [
+                {
+                    "accessPatternType": "tiling",
+                    "tilingBufferDimension": [
+                        32,
+                        4,
+                        1
+                    ],
+                    "tilingDimension": [
+                        8,
+                        1,
+                        1
+                    ],
+                    "tilingOffset": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "tileTraversal": [
+                        {
+                            "dimension": 1,
+                            "stride": 1,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 0,
+                            "stride": 8,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 2,
+                            "stride": 1,
+                            "wrap": 1
+                        }
+                    ],
+                    "tilingRepetition": 1
+                }
+            ],
+            "disableOutOfOrderMode": true
+        },
+        "i6_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "controller.in[0]",
+            "qualifiedName": "dut.controller.in[0]",
+            "instanceId": 74,
+            "blockInstance": "i6",
+            "disableOutOfOrderMode": true
+        },
+        "i6_po0": {
+            "margin": 0,
+            "port": "po0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "controller.out[0]",
+            "qualifiedName": "dut.controller.out[0]",
+            "instanceId": 75,
+            "blockInstance": "i6",
+            "disableOutOfOrderMode": true
+        },
+        "i7_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "observed_input.in[0]",
+            "qualifiedName": "dut.observed_input.in[0]",
+            "blockInstance": "i7"
+        },
+        "i8_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "scatter[0].in[0]",
+            "qualifiedName": "dut.scatter[0].in[0]",
+            "instanceId": 77,
+            "blockInstance": "i8",
+            "blockSize": 768,
+            "dimensions": [
+                768
+            ],
+            "disableOutOfOrderMode": true
+        },
+        "i8_po0": {
+            "margin": 0,
+            "port": "po0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "scatter[0].out[0]",
+            "qualifiedName": "dut.scatter[0].out[0]",
+            "instanceId": 78,
+            "blockInstance": "i8",
+            "disableOutOfOrderMode": true
+        },
+        "i9_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "gather.in[0]",
+            "qualifiedName": "dut.gather.in[0]",
+            "instanceId": 79,
+            "blockInstance": "i9",
+            "blockSize": 128,
+            "dimensions": [
+                128
+            ],
+            "disableOutOfOrderMode": true
+        },
+        "i9_pi1": {
+            "margin": 0,
+            "port": "pi1",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "gather.in[1]",
+            "qualifiedName": "dut.gather.in[1]",
+            "instanceId": 80,
+            "blockInstance": "i9",
+            "blockSize": 128,
+            "dimensions": [
+                128
+            ],
+            "disableOutOfOrderMode": true
+        },
+        "i9_pi2": {
+            "margin": 0,
+            "port": "pi2",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "gather.in[2]",
+            "qualifiedName": "dut.gather.in[2]",
+            "instanceId": 81,
+            "blockInstance": "i9",
+            "blockSize": 128,
+            "dimensions": [
+                128
+            ],
+            "disableOutOfOrderMode": true
+        },
+        "i9_pi3": {
+            "margin": 0,
+            "port": "pi3",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "gather.in[3]",
+            "qualifiedName": "dut.gather.in[3]",
+            "instanceId": 82,
+            "blockInstance": "i9",
+            "blockSize": 128,
+            "dimensions": [
+                128
+            ],
+            "disableOutOfOrderMode": true
+        },
+        "i9_pi4": {
+            "margin": 0,
+            "port": "pi4",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "gather.in[4]",
+            "qualifiedName": "dut.gather.in[4]",
+            "instanceId": 83,
+            "blockInstance": "i9",
+            "blockSize": 128,
+            "dimensions": [
+                128
+            ],
+            "disableOutOfOrderMode": true
+        },
+        "i9_pi5": {
+            "margin": 0,
+            "port": "pi5",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "gather.in[5]",
+            "qualifiedName": "dut.gather.in[5]",
+            "instanceId": 84,
+            "blockInstance": "i9",
+            "blockSize": 128,
+            "dimensions": [
+                128
+            ],
+            "disableOutOfOrderMode": true
+        },
+        "i9_po0": {
+            "margin": 0,
+            "port": "po0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "gather.out[0]",
+            "qualifiedName": "dut.gather.out[0]",
+            "instanceId": 85,
+            "blockInstance": "i9",
+            "disableOutOfOrderMode": true
+        },
+        "i10_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "plio_ofm[0].in[0]",
+            "qualifiedName": "dut.plio_ofm[0].in[0]",
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ofm[0]"
+            ],
+            "blockInstance": "i10"
+        },
+        "i11_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "plio_ofm[1].in[0]",
+            "qualifiedName": "dut.plio_ofm[1].in[0]",
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ofm[1]"
+            ],
+            "blockInstance": "i11"
+        },
+        "i12_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "plio_ofm[2].in[0]",
+            "qualifiedName": "dut.plio_ofm[2].in[0]",
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ofm[2]"
+            ],
+            "blockInstance": "i12"
+        },
+        "i13_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "plio_ofm[3].in[0]",
+            "qualifiedName": "dut.plio_ofm[3].in[0]",
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ofm[3]"
+            ],
+            "blockInstance": "i13"
+        },
+        "i14_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "plio_ofm[4].in[0]",
+            "qualifiedName": "dut.plio_ofm[4].in[0]",
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ofm[4]"
+            ],
+            "blockInstance": "i14"
+        },
+        "i15_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "portName": "plio_ofm[5].in[0]",
+            "qualifiedName": "dut.plio_ofm[5].in[0]",
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ofm[5]"
+            ],
+            "blockInstance": "i15"
+        },
+        "dma_i17_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "blockInstance": "dma_i17",
+            "blockSize": 128,
+            "accessPatterns": [
+                {
+                    "accessPatternType": "tiling",
+                    "tilingBufferDimension": [
+                        32,
+                        4,
+                        1
+                    ],
+                    "tilingDimension": [
+                        8,
+                        1,
+                        1
+                    ],
+                    "tilingOffset": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "tileTraversal": [
+                        {
+                            "dimension": 1,
+                            "stride": 1,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 0,
+                            "stride": 8,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 2,
+                            "stride": 1,
+                            "wrap": 1
+                        }
+                    ],
+                    "tilingRepetition": 1
+                }
+            ]
+        },
+        "dma_i17_po0": {
+            "margin": 0,
+            "port": "po0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "blockInstance": "dma_i17"
+        },
+        "dma_i18_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "blockInstance": "dma_i18"
+        },
+        "dma_i18_po0": {
+            "margin": 0,
+            "port": "po0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "blockInstance": "dma_i18",
+            "blockSize": 128
+        },
+        "dma_i19_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "blockInstance": "dma_i19",
+            "blockSize": 128,
+            "accessPatterns": [
+                {
+                    "accessPatternType": "tiling",
+                    "tilingBufferDimension": [
+                        32,
+                        4,
+                        1
+                    ],
+                    "tilingDimension": [
+                        8,
+                        1,
+                        1
+                    ],
+                    "tilingOffset": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "tileTraversal": [
+                        {
+                            "dimension": 1,
+                            "stride": 1,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 0,
+                            "stride": 8,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 2,
+                            "stride": 1,
+                            "wrap": 1
+                        }
+                    ],
+                    "tilingRepetition": 1
+                }
+            ]
+        },
+        "dma_i19_po0": {
+            "margin": 0,
+            "port": "po0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "blockInstance": "dma_i19"
+        },
+        "dma_i20_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "blockInstance": "dma_i20"
+        },
+        "dma_i20_po0": {
+            "margin": 0,
+            "port": "po0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "blockInstance": "dma_i20",
+            "blockSize": 128
+        },
+        "dma_i21_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "blockInstance": "dma_i21",
+            "blockSize": 128,
+            "accessPatterns": [
+                {
+                    "accessPatternType": "tiling",
+                    "tilingBufferDimension": [
+                        32,
+                        4,
+                        1
+                    ],
+                    "tilingDimension": [
+                        8,
+                        1,
+                        1
+                    ],
+                    "tilingOffset": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "tileTraversal": [
+                        {
+                            "dimension": 1,
+                            "stride": 1,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 0,
+                            "stride": 8,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 2,
+                            "stride": 1,
+                            "wrap": 1
+                        }
+                    ],
+                    "tilingRepetition": 1
+                }
+            ]
+        },
+        "dma_i21_po0": {
+            "margin": 0,
+            "port": "po0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "blockInstance": "dma_i21"
+        },
+        "dma_i22_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "blockInstance": "dma_i22"
+        },
+        "dma_i22_po0": {
+            "margin": 0,
+            "port": "po0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "blockInstance": "dma_i22",
+            "blockSize": 128
+        },
+        "dma_i23_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "blockInstance": "dma_i23",
+            "blockSize": 128,
+            "accessPatterns": [
+                {
+                    "accessPatternType": "tiling",
+                    "tilingBufferDimension": [
+                        32,
+                        4,
+                        1
+                    ],
+                    "tilingDimension": [
+                        8,
+                        1,
+                        1
+                    ],
+                    "tilingOffset": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "tileTraversal": [
+                        {
+                            "dimension": 1,
+                            "stride": 1,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 0,
+                            "stride": 8,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 2,
+                            "stride": 1,
+                            "wrap": 1
+                        }
+                    ],
+                    "tilingRepetition": 1
+                }
+            ]
+        },
+        "dma_i23_po0": {
+            "margin": 0,
+            "port": "po0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "blockInstance": "dma_i23"
+        },
+        "dma_i24_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "blockInstance": "dma_i24"
+        },
+        "dma_i24_po0": {
+            "margin": 0,
+            "port": "po0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "blockInstance": "dma_i24",
+            "blockSize": 128
+        },
+        "dma_i25_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "blockInstance": "dma_i25",
+            "blockSize": 128,
+            "accessPatterns": [
+                {
+                    "accessPatternType": "tiling",
+                    "tilingBufferDimension": [
+                        32,
+                        4,
+                        1
+                    ],
+                    "tilingDimension": [
+                        8,
+                        1,
+                        1
+                    ],
+                    "tilingOffset": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "tileTraversal": [
+                        {
+                            "dimension": 1,
+                            "stride": 1,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 0,
+                            "stride": 8,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 2,
+                            "stride": 1,
+                            "wrap": 1
+                        }
+                    ],
+                    "tilingRepetition": 1
+                }
+            ]
+        },
+        "dma_i25_po0": {
+            "margin": 0,
+            "port": "po0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "blockInstance": "dma_i25"
+        },
+        "dma_i26_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "blockInstance": "dma_i26"
+        },
+        "dma_i26_po0": {
+            "margin": 0,
+            "port": "po0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "blockInstance": "dma_i26",
+            "blockSize": 128
+        },
+        "dma_i27_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "blockInstance": "dma_i27",
+            "blockSize": 128,
+            "accessPatterns": [
+                {
+                    "accessPatternType": "tiling",
+                    "tilingBufferDimension": [
+                        32,
+                        4,
+                        1
+                    ],
+                    "tilingDimension": [
+                        8,
+                        1,
+                        1
+                    ],
+                    "tilingOffset": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "tileTraversal": [
+                        {
+                            "dimension": 1,
+                            "stride": 1,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 0,
+                            "stride": 8,
+                            "wrap": 4
+                        },
+                        {
+                            "dimension": 2,
+                            "stride": 1,
+                            "wrap": 1
+                        }
+                    ],
+                    "tilingRepetition": 1
+                }
+            ]
+        },
+        "dma_i27_po0": {
+            "margin": 0,
+            "port": "po0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "blockInstance": "dma_i27"
+        },
+        "dma_i28_pi0": {
+            "margin": 0,
+            "port": "pi0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "blockInstance": "dma_i28"
+        },
+        "dma_i28_po0": {
+            "margin": 0,
+            "port": "po0",
+            "graphName": "dut",
+            "graphType": "dut_graph",
+            "blockInstance": "dma_i28",
+            "blockSize": 128
+        }
+    },
+    "nets": {
+        "net0": {
+            "srcInstance": "i8",
+            "srcPort": "i8_po0",
+            "dstInstance": "i0",
+            "dstPort": "i0_pi0",
+            "varNames": [
+                "",
+                "",
+                ""
+            ],
+            "locs": [
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:44:5",
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/graph_plan.h:136:5",
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/kernels/dense_bias_relu/dense_bias_relu_graph.h:182:9"
+            ]
+        },
+        "net0_bcast1": {
+            "srcInstance": "i8",
+            "srcPort": "i8_po0",
+            "dstInstance": "i1",
+            "dstPort": "i1_pi0",
+            "varNames": [
+                "",
+                "",
+                ""
+            ],
+            "locs": [
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:44:5",
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/graph_plan.h:136:5",
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/kernels/dense_bias_relu/dense_bias_relu_graph.h:182:9"
+            ]
+        },
+        "net0_bcast2": {
+            "srcInstance": "i8",
+            "srcPort": "i8_po0",
+            "dstInstance": "i2",
+            "dstPort": "i2_pi0",
+            "varNames": [
+                "",
+                "",
+                ""
+            ],
+            "locs": [
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:44:5",
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/graph_plan.h:136:5",
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/kernels/dense_bias_relu/dense_bias_relu_graph.h:182:9"
+            ]
+        },
+        "net0_bcast3": {
+            "srcInstance": "i8",
+            "srcPort": "i8_po0",
+            "dstInstance": "i3",
+            "dstPort": "i3_pi0",
+            "varNames": [
+                "",
+                "",
+                ""
+            ],
+            "locs": [
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:44:5",
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/graph_plan.h:136:5",
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/kernels/dense_bias_relu/dense_bias_relu_graph.h:182:9"
+            ]
+        },
+        "net0_bcast4": {
+            "srcInstance": "i8",
+            "srcPort": "i8_po0",
+            "dstInstance": "i4",
+            "dstPort": "i4_pi0",
+            "varNames": [
+                "",
+                "",
+                ""
+            ],
+            "locs": [
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:44:5",
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/graph_plan.h:136:5",
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/kernels/dense_bias_relu/dense_bias_relu_graph.h:182:9"
+            ]
+        },
+        "net0_bcast5": {
+            "srcInstance": "i8",
+            "srcPort": "i8_po0",
+            "dstInstance": "i5",
+            "dstPort": "i5_pi0",
+            "varNames": [
+                "",
+                "",
+                ""
+            ],
+            "locs": [
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:44:5",
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/graph_plan.h:136:5",
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/kernels/dense_bias_relu/dense_bias_relu_graph.h:182:9"
+            ]
+        },
+        "net6": {
+            "srcInstance": "dma_i17",
+            "srcPort": "dma_i17_po0",
+            "dstInstance": "i10",
+            "dstPort": "i10_pi0",
+            "varNames": [
+                "",
+                "",
+                ""
+            ],
+            "locs": [
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/kernels/dense_bias_relu/dense_bias_relu_graph.h:191:9",
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/graph_plan.h:137:5",
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:79:7"
+            ]
+        },
+        "net6_bcast1": {
+            "srcInstance": "dma_i17",
+            "srcPort": "dma_i17_po0",
+            "dstInstance": "dma_i18",
+            "dstPort": "dma_i18_pi0",
+            "varNames": [],
+            "locs": []
+        },
+        "net8": {
+            "srcInstance": "dma_i19",
+            "srcPort": "dma_i19_po0",
+            "dstInstance": "i11",
+            "dstPort": "i11_pi0",
+            "varNames": [
+                "",
+                "",
+                ""
+            ],
+            "locs": [
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/kernels/dense_bias_relu/dense_bias_relu_graph.h:191:9",
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/graph_plan.h:138:5",
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:79:7"
+            ]
+        },
+        "net8_bcast1": {
+            "srcInstance": "dma_i19",
+            "srcPort": "dma_i19_po0",
+            "dstInstance": "dma_i20",
+            "dstPort": "dma_i20_pi0",
+            "varNames": [],
+            "locs": []
+        },
+        "net10": {
+            "srcInstance": "dma_i21",
+            "srcPort": "dma_i21_po0",
+            "dstInstance": "i12",
+            "dstPort": "i12_pi0",
+            "varNames": [
+                "",
+                "",
+                ""
+            ],
+            "locs": [
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/kernels/dense_bias_relu/dense_bias_relu_graph.h:191:9",
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/graph_plan.h:139:5",
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:79:7"
+            ]
+        },
+        "net10_bcast1": {
+            "srcInstance": "dma_i21",
+            "srcPort": "dma_i21_po0",
+            "dstInstance": "dma_i22",
+            "dstPort": "dma_i22_pi0",
+            "varNames": [],
+            "locs": []
+        },
+        "net12": {
+            "srcInstance": "dma_i23",
+            "srcPort": "dma_i23_po0",
+            "dstInstance": "i13",
+            "dstPort": "i13_pi0",
+            "varNames": [
+                "",
+                "",
+                ""
+            ],
+            "locs": [
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/kernels/dense_bias_relu/dense_bias_relu_graph.h:191:9",
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/graph_plan.h:140:5",
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:79:7"
+            ]
+        },
+        "net12_bcast1": {
+            "srcInstance": "dma_i23",
+            "srcPort": "dma_i23_po0",
+            "dstInstance": "dma_i24",
+            "dstPort": "dma_i24_pi0",
+            "varNames": [],
+            "locs": []
+        },
+        "net14": {
+            "srcInstance": "dma_i25",
+            "srcPort": "dma_i25_po0",
+            "dstInstance": "i14",
+            "dstPort": "i14_pi0",
+            "varNames": [
+                "",
+                "",
+                ""
+            ],
+            "locs": [
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/kernels/dense_bias_relu/dense_bias_relu_graph.h:191:9",
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/graph_plan.h:141:5",
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:79:7"
+            ]
+        },
+        "net14_bcast1": {
+            "srcInstance": "dma_i25",
+            "srcPort": "dma_i25_po0",
+            "dstInstance": "dma_i26",
+            "dstPort": "dma_i26_pi0",
+            "varNames": [],
+            "locs": []
+        },
+        "net16": {
+            "srcInstance": "dma_i27",
+            "srcPort": "dma_i27_po0",
+            "dstInstance": "i15",
+            "dstPort": "i15_pi0",
+            "varNames": [
+                "",
+                "",
+                ""
+            ],
+            "locs": [
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/kernels/dense_bias_relu/dense_bias_relu_graph.h:191:9",
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/graph_plan.h:142:5",
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:79:7"
+            ]
+        },
+        "net16_bcast1": {
+            "srcInstance": "dma_i27",
+            "srcPort": "dma_i27_po0",
+            "dstInstance": "dma_i28",
+            "dstPort": "dma_i28_pi0",
+            "varNames": [],
+            "locs": []
+        },
+        "net18": {
+            "srcInstance": "i6",
+            "srcPort": "i6_po0",
+            "dstInstance": "i8",
+            "dstPort": "i8_pi0",
+            "varNames": [
+                ""
+            ],
+            "locs": [
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:42:5"
+            ]
+        },
+        "net18_bcast1": {
+            "srcInstance": "i6",
+            "srcPort": "i6_po0",
+            "dstInstance": "i7",
+            "dstPort": "i7_pi0",
+            "varNames": [
+                ""
+            ],
+            "locs": [
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:62:5"
+            ]
+        },
+        "net20": {
+            "srcInstance": "i9",
+            "srcPort": "i9_po0",
+            "dstInstance": "i6",
+            "dstPort": "i6_pi0",
+            "varNames": [
+                ""
+            ],
+            "locs": [
+                "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp:61:5"
+            ]
+        },
+        "db_net21": {
+            "srcInstance": "i0",
+            "srcPort": "i0_po0",
+            "dstInstance": "dma_i17",
+            "dstPort": "dma_i17_pi0",
+            "varNames": [],
+            "locs": []
+        },
+        "db_net22": {
+            "srcInstance": "dma_i18",
+            "srcPort": "dma_i18_po0",
+            "dstInstance": "i9",
+            "dstPort": "i9_pi0",
+            "varNames": [],
+            "locs": []
+        },
+        "db_net23": {
+            "srcInstance": "i1",
+            "srcPort": "i1_po0",
+            "dstInstance": "dma_i19",
+            "dstPort": "dma_i19_pi0",
+            "varNames": [],
+            "locs": []
+        },
+        "db_net24": {
+            "srcInstance": "dma_i20",
+            "srcPort": "dma_i20_po0",
+            "dstInstance": "i9",
+            "dstPort": "i9_pi1",
+            "varNames": [],
+            "locs": []
+        },
+        "db_net25": {
+            "srcInstance": "i2",
+            "srcPort": "i2_po0",
+            "dstInstance": "dma_i21",
+            "dstPort": "dma_i21_pi0",
+            "varNames": [],
+            "locs": []
+        },
+        "db_net26": {
+            "srcInstance": "dma_i22",
+            "srcPort": "dma_i22_po0",
+            "dstInstance": "i9",
+            "dstPort": "i9_pi2",
+            "varNames": [],
+            "locs": []
+        },
+        "db_net27": {
+            "srcInstance": "i3",
+            "srcPort": "i3_po0",
+            "dstInstance": "dma_i23",
+            "dstPort": "dma_i23_pi0",
+            "varNames": [],
+            "locs": []
+        },
+        "db_net28": {
+            "srcInstance": "dma_i24",
+            "srcPort": "dma_i24_po0",
+            "dstInstance": "i9",
+            "dstPort": "i9_pi3",
+            "varNames": [],
+            "locs": []
+        },
+        "db_net29": {
+            "srcInstance": "i4",
+            "srcPort": "i4_po0",
+            "dstInstance": "dma_i25",
+            "dstPort": "dma_i25_pi0",
+            "varNames": [],
+            "locs": []
+        },
+        "db_net30": {
+            "srcInstance": "dma_i26",
+            "srcPort": "dma_i26_po0",
+            "dstInstance": "i9",
+            "dstPort": "i9_pi4",
+            "varNames": [],
+            "locs": []
+        },
+        "db_net31": {
+            "srcInstance": "i5",
+            "srcPort": "i5_po0",
+            "dstInstance": "dma_i27",
+            "dstPort": "dma_i27_pi0",
+            "varNames": [],
+            "locs": []
+        },
+        "db_net32": {
+            "srcInstance": "dma_i28",
+            "srcPort": "dma_i28_po0",
+            "dstInstance": "i9",
+            "dstPort": "i9_pi5",
+            "varNames": [],
+            "locs": []
+        }
+    },
+    "debugInfo": {
+        "i0": {
+            "varName": "kk[0]"
+        },
+        "i1": {
+            "varName": "kk[1]"
+        },
+        "i2": {
+            "varName": "kk[2]"
+        },
+        "i3": {
+            "varName": "kk[3]"
+        },
+        "i4": {
+            "varName": "kk[4]"
+        },
+        "i5": {
+            "varName": "kk[5]"
+        },
+        "i6": {
+            "varName": "controller"
+        },
+        "i7": {
+            "varName": "observed_input"
+        },
+        "i8": {
+            "varName": "scatter[0]"
+        },
+        "i9": {
+            "varName": "gather"
+        },
+        "i10": {
+            "varName": "plio_ofm[0]"
+        },
+        "i11": {
+            "varName": "plio_ofm[1]"
+        },
+        "i12": {
+            "varName": "plio_ofm[2]"
+        },
+        "i13": {
+            "varName": "plio_ofm[3]"
+        },
+        "i14": {
+            "varName": "plio_ofm[4]"
+        },
+        "i15": {
+            "varName": "plio_ofm[5]"
+        },
+        "ps_i16": {
+            "varName": ""
+        },
+        "dma_i17": {
+            "varName": "_dma[0]"
+        },
+        "dma_i18": {
+            "varName": "_dma[0]"
+        },
+        "dma_i19": {
+            "varName": "_dma[1]"
+        },
+        "dma_i20": {
+            "varName": "_dma[1]"
+        },
+        "dma_i21": {
+            "varName": "_dma[2]"
+        },
+        "dma_i22": {
+            "varName": "_dma[2]"
+        },
+        "dma_i23": {
+            "varName": "_dma[3]"
+        },
+        "dma_i24": {
+            "varName": "_dma[3]"
+        },
+        "dma_i25": {
+            "varName": "_dma[4]"
+        },
+        "dma_i26": {
+            "varName": "_dma[4]"
+        },
+        "dma_i27": {
+            "varName": "_dma[5]"
+        },
+        "dma_i28": {
+            "varName": "_dma[5]"
+        },
+        "i0_pi0": {
+            "varName": "kk[0].in[0]"
+        },
+        "i0_pi1": {
+            "varName": "kk[0].in[1]"
+        },
+        "i0_pi2": {
+            "varName": "kk[0].in[2]"
+        },
+        "i0_po0": {
+            "varName": "kk[0].out[0]"
+        },
+        "i1_pi0": {
+            "varName": "kk[1].in[0]"
+        },
+        "i1_pi1": {
+            "varName": "kk[1].in[1]"
+        },
+        "i1_pi2": {
+            "varName": "kk[1].in[2]"
+        },
+        "i1_po0": {
+            "varName": "kk[1].out[0]"
+        },
+        "i2_pi0": {
+            "varName": "kk[2].in[0]"
+        },
+        "i2_pi1": {
+            "varName": "kk[2].in[1]"
+        },
+        "i2_pi2": {
+            "varName": "kk[2].in[2]"
+        },
+        "i2_po0": {
+            "varName": "kk[2].out[0]"
+        },
+        "i3_pi0": {
+            "varName": "kk[3].in[0]"
+        },
+        "i3_pi1": {
+            "varName": "kk[3].in[1]"
+        },
+        "i3_pi2": {
+            "varName": "kk[3].in[2]"
+        },
+        "i3_po0": {
+            "varName": "kk[3].out[0]"
+        },
+        "i4_pi0": {
+            "varName": "kk[4].in[0]"
+        },
+        "i4_pi1": {
+            "varName": "kk[4].in[1]"
+        },
+        "i4_pi2": {
+            "varName": "kk[4].in[2]"
+        },
+        "i4_po0": {
+            "varName": "kk[4].out[0]"
+        },
+        "i5_pi0": {
+            "varName": "kk[5].in[0]"
+        },
+        "i5_pi1": {
+            "varName": "kk[5].in[1]"
+        },
+        "i5_pi2": {
+            "varName": "kk[5].in[2]"
+        },
+        "i5_po0": {
+            "varName": "kk[5].out[0]"
+        },
+        "i6_pi0": {
+            "varName": "controller.in[0]"
+        },
+        "i6_po0": {
+            "varName": "controller.out[0]"
+        },
+        "i7_pi0": {
+            "varName": "observed_input.in[0]"
+        },
+        "i8_pi0": {
+            "varName": "scatter[0].in[0]"
+        },
+        "i8_po0": {
+            "varName": "scatter[0].out[0]"
+        },
+        "i9_pi0": {
+            "varName": "gather.in[0]"
+        },
+        "i9_pi1": {
+            "varName": "gather.in[1]"
+        },
+        "i9_pi2": {
+            "varName": "gather.in[2]"
+        },
+        "i9_pi3": {
+            "varName": "gather.in[3]"
+        },
+        "i9_pi4": {
+            "varName": "gather.in[4]"
+        },
+        "i9_pi5": {
+            "varName": "gather.in[5]"
+        },
+        "i9_po0": {
+            "varName": "gather.out[0]"
+        },
+        "i10_pi0": {
+            "varName": "plio_ofm[0].in[0]"
+        },
+        "i11_pi0": {
+            "varName": "plio_ofm[1].in[0]"
+        },
+        "i12_pi0": {
+            "varName": "plio_ofm[2].in[0]"
+        },
+        "i13_pi0": {
+            "varName": "plio_ofm[3].in[0]"
+        },
+        "i14_pi0": {
+            "varName": "plio_ofm[4].in[0]"
+        },
+        "i15_pi0": {
+            "varName": "plio_ofm[5].in[0]"
+        },
+        "dma_i17_pi0": {
+            "varName": "_dma[0].in[0]"
+        },
+        "dma_i17_po0": {
+            "varName": "_dma[0].out[0]"
+        },
+        "dma_i18_pi0": {
+            "varName": "_dma[0].in[0]"
+        },
+        "dma_i18_po0": {
+            "varName": "_dma[0].out[0]"
+        },
+        "dma_i19_pi0": {
+            "varName": "_dma[1].in[0]"
+        },
+        "dma_i19_po0": {
+            "varName": "_dma[1].out[0]"
+        },
+        "dma_i20_pi0": {
+            "varName": "_dma[1].in[0]"
+        },
+        "dma_i20_po0": {
+            "varName": "_dma[1].out[0]"
+        },
+        "dma_i21_pi0": {
+            "varName": "_dma[2].in[0]"
+        },
+        "dma_i21_po0": {
+            "varName": "_dma[2].out[0]"
+        },
+        "dma_i22_pi0": {
+            "varName": "_dma[2].in[0]"
+        },
+        "dma_i22_po0": {
+            "varName": "_dma[2].out[0]"
+        },
+        "dma_i23_pi0": {
+            "varName": "_dma[3].in[0]"
+        },
+        "dma_i23_po0": {
+            "varName": "_dma[3].out[0]"
+        },
+        "dma_i24_pi0": {
+            "varName": "_dma[3].in[0]"
+        },
+        "dma_i24_po0": {
+            "varName": "_dma[3].out[0]"
+        },
+        "dma_i25_pi0": {
+            "varName": "_dma[4].in[0]"
+        },
+        "dma_i25_po0": {
+            "varName": "_dma[4].out[0]"
+        },
+        "dma_i26_pi0": {
+            "varName": "_dma[4].in[0]"
+        },
+        "dma_i26_po0": {
+            "varName": "_dma[4].out[0]"
+        },
+        "dma_i27_pi0": {
+            "varName": "_dma[5].in[0]"
+        },
+        "dma_i27_po0": {
+            "varName": "_dma[5].out[0]"
+        },
+        "dma_i28_pi0": {
+            "varName": "_dma[5].in[0]"
+        },
+        "dma_i28_po0": {
+            "varName": "_dma[5].out[0]"
+        }
+    },
+    "graphFilesInfo": {
+        "headerFiles": [
+            "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/kernels/dense_bias_relu/dense_bias_relu_graph.h",
+            "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/src/top_graph.h",
+            "/workspace/eda/aie4ml/experiments/autoregression/build/adapters_6_aie_1795721235066874471/app.cpp"
+        ]
+    },
+    "mapping": {
+        "blockInstanceMap": {
+            "i0": {
+                "fabric": "me",
+                "schedule": 0,
+                "column": 5,
+                "row": 0,
+                "coreId": 5
+            },
+            "i1": {
+                "fabric": "me",
+                "schedule": 0,
+                "column": 5,
+                "row": 1,
+                "coreId": 43
+            },
+            "i10": {
+                "fabric": "me",
+                "ioshimId": 7,
+                "ioshimType": "plioshim"
+            },
+            "i11": {
+                "fabric": "me",
+                "ioshimId": 7,
+                "ioshimType": "plioshim"
+            },
+            "i12": {
+                "fabric": "me",
+                "ioshimId": 6,
+                "ioshimType": "plioshim"
+            },
+            "i13": {
+                "fabric": "me",
+                "ioshimId": 6,
+                "ioshimType": "plioshim"
+            },
+            "i14": {
+                "fabric": "me",
+                "ioshimId": 5,
+                "ioshimType": "plioshim"
+            },
+            "i15": {
+                "fabric": "me",
+                "ioshimId": 5,
+                "ioshimType": "plioshim"
+            },
+            "i2": {
+                "fabric": "me",
+                "schedule": 0,
+                "column": 5,
+                "row": 2,
+                "coreId": 81
+            },
+            "i3": {
+                "fabric": "me",
+                "schedule": 0,
+                "column": 5,
+                "row": 3,
+                "coreId": 119
+            },
+            "i4": {
+                "fabric": "me",
+                "schedule": 0,
+                "column": 5,
+                "row": 4,
+                "coreId": 157
+            },
+            "i5": {
+                "fabric": "me",
+                "schedule": 0,
+                "column": 5,
+                "row": 5,
+                "coreId": 195
+            },
+            "i6": {
+                "fabric": "me",
+                "schedule": 0,
+                "column": 8,
+                "row": 2,
+                "coreId": 84
+            },
+            "i7": {
+                "fabric": "me",
+                "ioshimId": 8,
+                "ioshimType": "plioshim"
+            },
+            "i8": {
+                "fabric": "me",
+                "schedule": 0,
+                "column": 6,
+                "row": 2,
+                "coreId": 82
+            },
+            "i9": {
+                "fabric": "me",
+                "schedule": 0,
+                "column": 6,
+                "row": 3,
+                "coreId": 120
+            }
+        },
+        "portInstanceMap": {
+            "dma_i17_pi0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf7",
+                        "fabric": "me",
+                        "row": 0,
+                        "column": 5,
+                        "bankId": 0,
+                        "offset": 16256,
+                        "size": 128
+                    },
+                    {
+                        "name": "buf7d",
+                        "fabric": "me",
+                        "row": 0,
+                        "column": 5,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 128
+                    }
+                ]
+            },
+            "dma_i18_po0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf8",
+                        "fabric": "me",
+                        "row": 2,
+                        "column": 6,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 128
+                    },
+                    {
+                        "name": "buf8d",
+                        "fabric": "me",
+                        "row": 2,
+                        "column": 6,
+                        "bankId": 2,
+                        "offset": 0,
+                        "size": 128
+                    }
+                ]
+            },
+            "dma_i19_pi0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf9",
+                        "fabric": "me",
+                        "row": 1,
+                        "column": 5,
+                        "bankId": 0,
+                        "offset": 16256,
+                        "size": 128
+                    },
+                    {
+                        "name": "buf9d",
+                        "fabric": "me",
+                        "row": 1,
+                        "column": 5,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 128
+                    }
+                ]
+            },
+            "dma_i20_po0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf10",
+                        "fabric": "me",
+                        "row": 2,
+                        "column": 6,
+                        "bankId": 0,
+                        "offset": 16256,
+                        "size": 128
+                    },
+                    {
+                        "name": "buf10d",
+                        "fabric": "me",
+                        "row": 2,
+                        "column": 6,
+                        "bankId": 1,
+                        "offset": 16256,
+                        "size": 128
+                    }
+                ]
+            },
+            "dma_i21_pi0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf11",
+                        "fabric": "me",
+                        "row": 2,
+                        "column": 5,
+                        "bankId": 0,
+                        "offset": 16256,
+                        "size": 128
+                    },
+                    {
+                        "name": "buf11d",
+                        "fabric": "me",
+                        "row": 2,
+                        "column": 5,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 128
+                    }
+                ]
+            },
+            "dma_i22_po0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf12",
+                        "fabric": "me",
+                        "row": 3,
+                        "column": 6,
+                        "bankId": 0,
+                        "offset": 12192,
+                        "size": 128
+                    },
+                    {
+                        "name": "buf12d",
+                        "fabric": "me",
+                        "row": 3,
+                        "column": 6,
+                        "bankId": 1,
+                        "offset": 0,
+                        "size": 128
+                    }
+                ]
+            },
+            "dma_i23_pi0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf13",
+                        "fabric": "me",
+                        "row": 3,
+                        "column": 5,
+                        "bankId": 0,
+                        "offset": 128,
+                        "size": 128
+                    },
+                    {
+                        "name": "buf13d",
+                        "fabric": "me",
+                        "row": 3,
+                        "column": 5,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 128
+                    }
+                ]
+            },
+            "dma_i24_po0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf14",
+                        "fabric": "me",
+                        "row": 3,
+                        "column": 5,
+                        "bankId": 0,
+                        "offset": 0,
+                        "size": 128
+                    },
+                    {
+                        "name": "buf14d",
+                        "fabric": "me",
+                        "row": 3,
+                        "column": 5,
+                        "bankId": 1,
+                        "offset": 0,
+                        "size": 128
+                    }
+                ]
+            },
+            "dma_i25_pi0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf15",
+                        "fabric": "me",
+                        "row": 4,
+                        "column": 5,
+                        "bankId": 0,
+                        "offset": 16256,
+                        "size": 128
+                    },
+                    {
+                        "name": "buf15d",
+                        "fabric": "me",
+                        "row": 4,
+                        "column": 5,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 128
+                    }
+                ]
+            },
+            "dma_i26_po0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf16",
+                        "fabric": "me",
+                        "row": 4,
+                        "column": 6,
+                        "bankId": 2,
+                        "offset": 0,
+                        "size": 128
+                    },
+                    {
+                        "name": "buf16d",
+                        "fabric": "me",
+                        "row": 4,
+                        "column": 6,
+                        "bankId": 0,
+                        "offset": 16256,
+                        "size": 128
+                    }
+                ]
+            },
+            "dma_i27_pi0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf17",
+                        "fabric": "me",
+                        "row": 5,
+                        "column": 5,
+                        "bankId": 0,
+                        "offset": 16256,
+                        "size": 128
+                    },
+                    {
+                        "name": "buf17d",
+                        "fabric": "me",
+                        "row": 5,
+                        "column": 5,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 128
+                    }
+                ]
+            },
+            "dma_i28_po0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf18",
+                        "fabric": "me",
+                        "row": 4,
+                        "column": 6,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 128
+                    },
+                    {
+                        "name": "buf18d",
+                        "fabric": "me",
+                        "row": 4,
+                        "column": 6,
+                        "bankId": 1,
+                        "offset": 8320,
+                        "size": 128
+                    }
+                ]
+            },
+            "i0_pi0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf0",
+                        "fabric": "me",
+                        "row": 0,
+                        "column": 4,
+                        "bankId": 0,
+                        "offset": 15616,
+                        "size": 768
+                    },
+                    {
+                        "name": "buf0d",
+                        "fabric": "me",
+                        "row": 0,
+                        "column": 4,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 768
+                    }
+                ]
+            },
+            "i0_pi1": {
+                "bufferType": "rtp",
+                "bufferInfo": [
+                    {
+                        "name": "rtp19",
+                        "fabric": "me",
+                        "row": 0,
+                        "column": 5,
+                        "bankId": 2,
+                        "offset": 0,
+                        "size": 6144
+                    }
+                ],
+                "selectorInfo": [
+                    {
+                        "name": "rtpsel20",
+                        "fabric": "me",
+                        "row": 0,
+                        "column": 4,
+                        "bankId": 2,
+                        "offset": 0,
+                        "size": 4
+                    }
+                ]
+            },
+            "i0_pi2": {
+                "bufferType": "rtp",
+                "bufferInfo": [
+                    {
+                        "name": "rtp21",
+                        "fabric": "me",
+                        "row": 0,
+                        "column": 5,
+                        "bankId": 1,
+                        "offset": 14048,
+                        "size": 128
+                    }
+                ],
+                "selectorInfo": [
+                    {
+                        "name": "rtpsel22",
+                        "fabric": "me",
+                        "row": 0,
+                        "column": 4,
+                        "bankId": 1,
+                        "offset": 0,
+                        "size": 4
+                    }
+                ]
+            },
+            "i0_po0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf7",
+                        "fabric": "me",
+                        "row": 0,
+                        "column": 5,
+                        "bankId": 0,
+                        "offset": 16256,
+                        "size": 128
+                    },
+                    {
+                        "name": "buf7d",
+                        "fabric": "me",
+                        "row": 0,
+                        "column": 5,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 128
+                    }
+                ]
+            },
+            "i1_pi0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf1",
+                        "fabric": "me",
+                        "row": 1,
+                        "column": 4,
+                        "bankId": 0,
+                        "offset": 15616,
+                        "size": 768
+                    },
+                    {
+                        "name": "buf1d",
+                        "fabric": "me",
+                        "row": 1,
+                        "column": 4,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 768
+                    }
+                ]
+            },
+            "i1_pi1": {
+                "bufferType": "rtp",
+                "bufferInfo": [
+                    {
+                        "name": "rtp23",
+                        "fabric": "me",
+                        "row": 1,
+                        "column": 5,
+                        "bankId": 2,
+                        "offset": 0,
+                        "size": 6144
+                    }
+                ],
+                "selectorInfo": [
+                    {
+                        "name": "rtpsel24",
+                        "fabric": "me",
+                        "row": 1,
+                        "column": 4,
+                        "bankId": 2,
+                        "offset": 0,
+                        "size": 4
+                    }
+                ]
+            },
+            "i1_pi2": {
+                "bufferType": "rtp",
+                "bufferInfo": [
+                    {
+                        "name": "rtp25",
+                        "fabric": "me",
+                        "row": 1,
+                        "column": 5,
+                        "bankId": 1,
+                        "offset": 0,
+                        "size": 128
+                    }
+                ],
+                "selectorInfo": [
+                    {
+                        "name": "rtpsel26",
+                        "fabric": "me",
+                        "row": 1,
+                        "column": 4,
+                        "bankId": 1,
+                        "offset": 0,
+                        "size": 4
+                    }
+                ]
+            },
+            "i1_po0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf9",
+                        "fabric": "me",
+                        "row": 1,
+                        "column": 5,
+                        "bankId": 0,
+                        "offset": 16256,
+                        "size": 128
+                    },
+                    {
+                        "name": "buf9d",
+                        "fabric": "me",
+                        "row": 1,
+                        "column": 5,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 128
+                    }
+                ]
+            },
+            "i2_pi0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf2",
+                        "fabric": "me",
+                        "row": 2,
+                        "column": 4,
+                        "bankId": 0,
+                        "offset": 15616,
+                        "size": 768
+                    },
+                    {
+                        "name": "buf2d",
+                        "fabric": "me",
+                        "row": 2,
+                        "column": 4,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 768
+                    }
+                ]
+            },
+            "i2_pi1": {
+                "bufferType": "rtp",
+                "bufferInfo": [
+                    {
+                        "name": "rtp27",
+                        "fabric": "me",
+                        "row": 2,
+                        "column": 5,
+                        "bankId": 2,
+                        "offset": 0,
+                        "size": 6144
+                    }
+                ],
+                "selectorInfo": [
+                    {
+                        "name": "rtpsel28",
+                        "fabric": "me",
+                        "row": 2,
+                        "column": 4,
+                        "bankId": 2,
+                        "offset": 0,
+                        "size": 4
+                    }
+                ]
+            },
+            "i2_pi2": {
+                "bufferType": "rtp",
+                "bufferInfo": [
+                    {
+                        "name": "rtp29",
+                        "fabric": "me",
+                        "row": 2,
+                        "column": 5,
+                        "bankId": 1,
+                        "offset": 14048,
+                        "size": 128
+                    }
+                ],
+                "selectorInfo": [
+                    {
+                        "name": "rtpsel30",
+                        "fabric": "me",
+                        "row": 2,
+                        "column": 4,
+                        "bankId": 1,
+                        "offset": 0,
+                        "size": 4
+                    }
+                ]
+            },
+            "i2_po0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf11",
+                        "fabric": "me",
+                        "row": 2,
+                        "column": 5,
+                        "bankId": 0,
+                        "offset": 16256,
+                        "size": 128
+                    },
+                    {
+                        "name": "buf11d",
+                        "fabric": "me",
+                        "row": 2,
+                        "column": 5,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 128
+                    }
+                ]
+            },
+            "i3_pi0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf3",
+                        "fabric": "me",
+                        "row": 3,
+                        "column": 4,
+                        "bankId": 0,
+                        "offset": 15616,
+                        "size": 768
+                    },
+                    {
+                        "name": "buf3d",
+                        "fabric": "me",
+                        "row": 3,
+                        "column": 4,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 768
+                    }
+                ]
+            },
+            "i3_pi1": {
+                "bufferType": "rtp",
+                "bufferInfo": [
+                    {
+                        "name": "rtp31",
+                        "fabric": "me",
+                        "row": 3,
+                        "column": 5,
+                        "bankId": 2,
+                        "offset": 0,
+                        "size": 6144
+                    }
+                ],
+                "selectorInfo": [
+                    {
+                        "name": "rtpsel32",
+                        "fabric": "me",
+                        "row": 3,
+                        "column": 4,
+                        "bankId": 2,
+                        "offset": 0,
+                        "size": 4
+                    }
+                ]
+            },
+            "i3_pi2": {
+                "bufferType": "rtp",
+                "bufferInfo": [
+                    {
+                        "name": "rtp33",
+                        "fabric": "me",
+                        "row": 3,
+                        "column": 5,
+                        "bankId": 1,
+                        "offset": 128,
+                        "size": 128
+                    }
+                ],
+                "selectorInfo": [
+                    {
+                        "name": "rtpsel34",
+                        "fabric": "me",
+                        "row": 3,
+                        "column": 4,
+                        "bankId": 1,
+                        "offset": 0,
+                        "size": 4
+                    }
+                ]
+            },
+            "i3_po0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf13",
+                        "fabric": "me",
+                        "row": 3,
+                        "column": 5,
+                        "bankId": 0,
+                        "offset": 128,
+                        "size": 128
+                    },
+                    {
+                        "name": "buf13d",
+                        "fabric": "me",
+                        "row": 3,
+                        "column": 5,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 128
+                    }
+                ]
+            },
+            "i4_pi0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf4",
+                        "fabric": "me",
+                        "row": 4,
+                        "column": 4,
+                        "bankId": 0,
+                        "offset": 15616,
+                        "size": 768
+                    },
+                    {
+                        "name": "buf4d",
+                        "fabric": "me",
+                        "row": 4,
+                        "column": 4,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 768
+                    }
+                ]
+            },
+            "i4_pi1": {
+                "bufferType": "rtp",
+                "bufferInfo": [
+                    {
+                        "name": "rtp35",
+                        "fabric": "me",
+                        "row": 4,
+                        "column": 5,
+                        "bankId": 2,
+                        "offset": 0,
+                        "size": 6144
+                    }
+                ],
+                "selectorInfo": [
+                    {
+                        "name": "rtpsel36",
+                        "fabric": "me",
+                        "row": 4,
+                        "column": 4,
+                        "bankId": 2,
+                        "offset": 0,
+                        "size": 4
+                    }
+                ]
+            },
+            "i4_pi2": {
+                "bufferType": "rtp",
+                "bufferInfo": [
+                    {
+                        "name": "rtp37",
+                        "fabric": "me",
+                        "row": 4,
+                        "column": 5,
+                        "bankId": 1,
+                        "offset": 0,
+                        "size": 128
+                    }
+                ],
+                "selectorInfo": [
+                    {
+                        "name": "rtpsel38",
+                        "fabric": "me",
+                        "row": 4,
+                        "column": 4,
+                        "bankId": 1,
+                        "offset": 0,
+                        "size": 4
+                    }
+                ]
+            },
+            "i4_po0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf15",
+                        "fabric": "me",
+                        "row": 4,
+                        "column": 5,
+                        "bankId": 0,
+                        "offset": 16256,
+                        "size": 128
+                    },
+                    {
+                        "name": "buf15d",
+                        "fabric": "me",
+                        "row": 4,
+                        "column": 5,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 128
+                    }
+                ]
+            },
+            "i5_pi0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf5",
+                        "fabric": "me",
+                        "row": 5,
+                        "column": 4,
+                        "bankId": 0,
+                        "offset": 15616,
+                        "size": 768
+                    },
+                    {
+                        "name": "buf5d",
+                        "fabric": "me",
+                        "row": 5,
+                        "column": 4,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 768
+                    }
+                ]
+            },
+            "i5_pi1": {
+                "bufferType": "rtp",
+                "bufferInfo": [
+                    {
+                        "name": "rtp39",
+                        "fabric": "me",
+                        "row": 5,
+                        "column": 5,
+                        "bankId": 2,
+                        "offset": 0,
+                        "size": 6144
+                    }
+                ],
+                "selectorInfo": [
+                    {
+                        "name": "rtpsel40",
+                        "fabric": "me",
+                        "row": 6,
+                        "column": 5,
+                        "bankId": 0,
+                        "offset": 0,
+                        "size": 4
+                    }
+                ]
+            },
+            "i5_pi2": {
+                "bufferType": "rtp",
+                "bufferInfo": [
+                    {
+                        "name": "rtp41",
+                        "fabric": "me",
+                        "row": 5,
+                        "column": 5,
+                        "bankId": 1,
+                        "offset": 0,
+                        "size": 128
+                    }
+                ],
+                "selectorInfo": [
+                    {
+                        "name": "rtpsel42",
+                        "fabric": "me",
+                        "row": 6,
+                        "column": 5,
+                        "bankId": 1,
+                        "offset": 0,
+                        "size": 4
+                    }
+                ]
+            },
+            "i5_po0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf17",
+                        "fabric": "me",
+                        "row": 5,
+                        "column": 5,
+                        "bankId": 0,
+                        "offset": 16256,
+                        "size": 128
+                    },
+                    {
+                        "name": "buf17d",
+                        "fabric": "me",
+                        "row": 5,
+                        "column": 5,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 128
+                    }
+                ]
+            },
+            "i6_po0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf6",
+                        "fabric": "me",
+                        "row": 3,
+                        "column": 6,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 768
+                    },
+                    {
+                        "name": "buf6d",
+                        "fabric": "me",
+                        "row": 3,
+                        "column": 6,
+                        "bankId": 0,
+                        "offset": 12320,
+                        "size": 768
+                    }
+                ]
+            },
+            "i8_pi0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf6",
+                        "fabric": "me",
+                        "row": 3,
+                        "column": 6,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 768
+                    },
+                    {
+                        "name": "buf6d",
+                        "fabric": "me",
+                        "row": 3,
+                        "column": 6,
+                        "bankId": 0,
+                        "offset": 12320,
+                        "size": 768
+                    }
+                ]
+            },
+            "i8_po0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf0",
+                        "fabric": "me",
+                        "row": 0,
+                        "column": 4,
+                        "bankId": 0,
+                        "offset": 15616,
+                        "size": 768
+                    },
+                    {
+                        "name": "buf1",
+                        "fabric": "me",
+                        "row": 1,
+                        "column": 4,
+                        "bankId": 0,
+                        "offset": 15616,
+                        "size": 768
+                    },
+                    {
+                        "name": "buf2",
+                        "fabric": "me",
+                        "row": 2,
+                        "column": 4,
+                        "bankId": 0,
+                        "offset": 15616,
+                        "size": 768
+                    },
+                    {
+                        "name": "buf3",
+                        "fabric": "me",
+                        "row": 3,
+                        "column": 4,
+                        "bankId": 0,
+                        "offset": 15616,
+                        "size": 768
+                    },
+                    {
+                        "name": "buf4",
+                        "fabric": "me",
+                        "row": 4,
+                        "column": 4,
+                        "bankId": 0,
+                        "offset": 15616,
+                        "size": 768
+                    },
+                    {
+                        "name": "buf5",
+                        "fabric": "me",
+                        "row": 5,
+                        "column": 4,
+                        "bankId": 0,
+                        "offset": 15616,
+                        "size": 768
+                    },
+                    {
+                        "name": "buf0d",
+                        "fabric": "me",
+                        "row": 0,
+                        "column": 4,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 768
+                    },
+                    {
+                        "name": "buf1d",
+                        "fabric": "me",
+                        "row": 1,
+                        "column": 4,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 768
+                    },
+                    {
+                        "name": "buf2d",
+                        "fabric": "me",
+                        "row": 2,
+                        "column": 4,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 768
+                    },
+                    {
+                        "name": "buf3d",
+                        "fabric": "me",
+                        "row": 3,
+                        "column": 4,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 768
+                    },
+                    {
+                        "name": "buf4d",
+                        "fabric": "me",
+                        "row": 4,
+                        "column": 4,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 768
+                    },
+                    {
+                        "name": "buf5d",
+                        "fabric": "me",
+                        "row": 5,
+                        "column": 4,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 768
+                    }
+                ]
+            },
+            "i9_pi0": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf8",
+                        "fabric": "me",
+                        "row": 2,
+                        "column": 6,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 128
+                    },
+                    {
+                        "name": "buf8d",
+                        "fabric": "me",
+                        "row": 2,
+                        "column": 6,
+                        "bankId": 2,
+                        "offset": 0,
+                        "size": 128
+                    }
+                ]
+            },
+            "i9_pi1": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf10",
+                        "fabric": "me",
+                        "row": 2,
+                        "column": 6,
+                        "bankId": 0,
+                        "offset": 16256,
+                        "size": 128
+                    },
+                    {
+                        "name": "buf10d",
+                        "fabric": "me",
+                        "row": 2,
+                        "column": 6,
+                        "bankId": 1,
+                        "offset": 16256,
+                        "size": 128
+                    }
+                ]
+            },
+            "i9_pi2": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf12",
+                        "fabric": "me",
+                        "row": 3,
+                        "column": 6,
+                        "bankId": 0,
+                        "offset": 12192,
+                        "size": 128
+                    },
+                    {
+                        "name": "buf12d",
+                        "fabric": "me",
+                        "row": 3,
+                        "column": 6,
+                        "bankId": 1,
+                        "offset": 0,
+                        "size": 128
+                    }
+                ]
+            },
+            "i9_pi3": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf14",
+                        "fabric": "me",
+                        "row": 3,
+                        "column": 5,
+                        "bankId": 0,
+                        "offset": 0,
+                        "size": 128
+                    },
+                    {
+                        "name": "buf14d",
+                        "fabric": "me",
+                        "row": 3,
+                        "column": 5,
+                        "bankId": 1,
+                        "offset": 0,
+                        "size": 128
+                    }
+                ]
+            },
+            "i9_pi4": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf16",
+                        "fabric": "me",
+                        "row": 4,
+                        "column": 6,
+                        "bankId": 2,
+                        "offset": 0,
+                        "size": 128
+                    },
+                    {
+                        "name": "buf16d",
+                        "fabric": "me",
+                        "row": 4,
+                        "column": 6,
+                        "bankId": 0,
+                        "offset": 16256,
+                        "size": 128
+                    }
+                ]
+            },
+            "i9_pi5": {
+                "bufferType": "mem",
+                "bufferInfo": [
+                    {
+                        "name": "buf18",
+                        "fabric": "me",
+                        "row": 4,
+                        "column": 6,
+                        "bankId": 3,
+                        "offset": 0,
+                        "size": 128
+                    },
+                    {
+                        "name": "buf18d",
+                        "fabric": "me",
+                        "row": 4,
+                        "column": 6,
+                        "bankId": 1,
+                        "offset": 8320,
+                        "size": 128
+                    }
+                ]
+            }
+        },
+        "reservedMem": [
+            {
+                "name": "sysmem43",
+                "fabric": "me",
+                "row": 0,
+                "column": 5,
+                "bankId": 1,
+                "offset": 14176,
+                "size": 2191,
+                "accessRow": 0,
+                "accessCol": 5,
+                "stackOffset": 14208,
+                "stackSize": 2048,
+                "heapOffset": 16256,
+                "heapSize": 111
+            },
+            {
+                "name": "sysmem44",
+                "fabric": "me",
+                "row": 1,
+                "column": 5,
+                "bankId": 1,
+                "offset": 14176,
+                "size": 2191,
+                "accessRow": 1,
+                "accessCol": 5,
+                "stackOffset": 14208,
+                "stackSize": 2048,
+                "heapOffset": 16256,
+                "heapSize": 111
+            },
+            {
+                "name": "sysmem45",
+                "fabric": "me",
+                "row": 2,
+                "column": 5,
+                "bankId": 1,
+                "offset": 14176,
+                "size": 2191,
+                "accessRow": 2,
+                "accessCol": 5,
+                "stackOffset": 14208,
+                "stackSize": 2048,
+                "heapOffset": 16256,
+                "heapSize": 111
+            },
+            {
+                "name": "sysmem46",
+                "fabric": "me",
+                "row": 3,
+                "column": 5,
+                "bankId": 1,
+                "offset": 256,
+                "size": 2191,
+                "accessRow": 3,
+                "accessCol": 5,
+                "stackOffset": 288,
+                "stackSize": 2048,
+                "heapOffset": 2336,
+                "heapSize": 111
+            },
+            {
+                "name": "sysmem47",
+                "fabric": "me",
+                "row": 4,
+                "column": 5,
+                "bankId": 1,
+                "offset": 14176,
+                "size": 2191,
+                "accessRow": 4,
+                "accessCol": 5,
+                "stackOffset": 14208,
+                "stackSize": 2048,
+                "heapOffset": 16256,
+                "heapSize": 111
+            },
+            {
+                "name": "sysmem48",
+                "fabric": "me",
+                "row": 5,
+                "column": 5,
+                "bankId": 1,
+                "offset": 14176,
+                "size": 2191,
+                "accessRow": 5,
+                "accessCol": 5,
+                "stackOffset": 14208,
+                "stackSize": 2048,
+                "heapOffset": 16256,
+                "heapSize": 111
+            },
+            {
+                "name": "sysmem50",
+                "fabric": "me",
+                "row": 2,
+                "column": 6,
+                "bankId": 3,
+                "offset": 128,
+                "size": 1157,
+                "accessRow": 2,
+                "accessCol": 6,
+                "stackOffset": 160,
+                "stackSize": 1024,
+                "heapOffset": 1184,
+                "heapSize": 101
+            },
+            {
+                "name": "sysmem51",
+                "fabric": "me",
+                "row": 3,
+                "column": 6,
+                "bankId": 2,
+                "offset": 0,
+                "size": 4229,
+                "accessRow": 3,
+                "accessCol": 6,
+                "stackOffset": 32,
+                "stackSize": 4096,
+                "heapOffset": 4128,
+                "heapSize": 101
+            },
+            {
+                "name": "sysmem49",
+                "fabric": "me",
+                "row": 2,
+                "column": 8,
+                "bankId": 0,
+                "offset": 0,
+                "size": 4261,
+                "accessRow": 2,
+                "accessCol": 8,
+                "stackOffset": 32,
+                "stackSize": 1024,
+                "heapOffset": 1056,
+                "heapSize": 3205
+            }
+        ],
+        "topologyId": "VC2802.json"
+    }
+}

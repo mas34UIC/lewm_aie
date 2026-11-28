@@ -1,0 +1,485 @@
+{
+    "inputs": [
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 0,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.transform_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 6144,
+                    "isSync": false,
+                    "dimensions": [
+                        6144
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts1[0]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 1,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.transform_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 128,
+                    "isSync": false,
+                    "dimensions": [
+                        32
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias1[0]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 2,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.transform_aie.kk[1]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 6144,
+                    "isSync": false,
+                    "dimensions": [
+                        6144
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts1[1]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 3,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.transform_aie.kk[1]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 128,
+                    "isSync": false,
+                    "dimensions": [
+                        32
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias1[1]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 4,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.transform_aie.kk[2]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 6144,
+                    "isSync": false,
+                    "dimensions": [
+                        6144
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts1[2]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 5,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.transform_aie.kk[2]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 128,
+                    "isSync": false,
+                    "dimensions": [
+                        32
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias1[2]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 6,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.transform_aie.kk[3]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 6144,
+                    "isSync": false,
+                    "dimensions": [
+                        6144
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts1[3]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 7,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.transform_aie.kk[3]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 128,
+                    "isSync": false,
+                    "dimensions": [
+                        32
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias1[3]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 8,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.transform_aie.kk[4]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 6144,
+                    "isSync": false,
+                    "dimensions": [
+                        6144
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts1[4]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 9,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.transform_aie.kk[4]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 128,
+                    "isSync": false,
+                    "dimensions": [
+                        32
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias1[4]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 10,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.transform_aie.kk[5]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 6144,
+                    "isSync": false,
+                    "dimensions": [
+                        6144
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts1[5]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 11,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.transform_aie.kk[5]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 128,
+                    "isSync": false,
+                    "dimensions": [
+                        32
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias1[5]"
+            ]
+        }
+    ],
+    "outputs": [
+        {
+            "type": "plio",
+            "dataFile": "data/feedback_input.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "feedback_input",
+            "direction": "output",
+            "index": 0,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "dut.controller",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "stream",
+                    "elementType": "int8",
+                    "direction": "out",
+                    "blockSize": 0
+                }
+            ],
+            "qualifiedGraphPortAliasNames": []
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/y_p0.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ofm_0",
+            "direction": "output",
+            "index": 1,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "dut.dut.transform_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "out",
+                    "blockSize": 128,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ofm[0]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/y_p1.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ofm_1",
+            "direction": "output",
+            "index": 2,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "dut.dut.transform_aie.kk[1]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "out",
+                    "blockSize": 128,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ofm[1]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/y_p2.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ofm_2",
+            "direction": "output",
+            "index": 3,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "dut.dut.transform_aie.kk[2]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "out",
+                    "blockSize": 128,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ofm[2]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/y_p3.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ofm_3",
+            "direction": "output",
+            "index": 4,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "dut.dut.transform_aie.kk[3]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "out",
+                    "blockSize": 128,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ofm[3]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/y_p4.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ofm_4",
+            "direction": "output",
+            "index": 5,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "dut.dut.transform_aie.kk[4]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "out",
+                    "blockSize": 128,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ofm[4]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/y_p5.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ofm_5",
+            "direction": "output",
+            "index": 6,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "dut.dut.transform_aie.kk[5]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "out",
+                    "blockSize": 128,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ofm[5]"
+            ]
+        }
+    ]
+}
