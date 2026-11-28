@@ -1,0 +1,2 @@
+Compile-only completed; no simulation or correctness gate claimed.
+build wall seconds: 863.615

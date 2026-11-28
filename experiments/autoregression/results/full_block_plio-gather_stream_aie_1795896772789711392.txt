@@ -1,0 +1,24 @@
+PLIO-GATHER DIAGNOSTIC ONLY: inputs are supplied files, not captured inputs; no autoregression gate.
+stateful_replay_within_one_code: True
+supplied_input_files_unchanged: True
+invocation 1: replay_max=1, replay_mismatches=40/768
+invocation 2: replay_max=1, replay_mismatches=41/768
+invocation 3: replay_max=1, replay_mismatches=28/768
+invocation 4: replay_max=1, replay_mismatches=29/768
+invocation 5: replay_max=1, replay_mismatches=26/768
+invocation 6: replay_max=1, replay_mismatches=36/768
+invocation 7: replay_max=1, replay_mismatches=20/768
+invocation 8: replay_max=1, replay_mismatches=30/768
+invocation 9: replay_max=1, replay_mismatches=34/768
+invocation 10: replay_max=1, replay_mismatches=38/768
+Output saturation codes: 0/7680
+Replay owns a persistent software KV cache, not captured hardware KV; LN/cache numerical differences can accumulate.
+Synthetic prerecorded-input diagnostic; not trained-model accuracy or autoregressive validation.
+Prediction completion timestamps ns: [33731.2, 37571.2, 41040.0, 44131.2, 47228.8, 50304.0, 53388.8, 56480.0, 59574.4, 62656.0]
+Prerecorded full-history output spacing ns: [3091.199999999997, 3097.600000000006, 3075.199999999997, 3084.800000000003, 3091.199999999997, 3094.4000000000015, 3081.5999999999985]
+No input observer: input-to-output latency and feedback response are not measured.
+log: [INFO] : Simulation Finished, Sim result: 0 Total Simulation time 69543201 ps, Wall clock time 502.85 s
+Profile profile_funct_37_6.txt: _ZN14rollout_gather3runERN3adf9io_bufferIaNS0_9direction2inENS0_16io_buffer_configINS0_7extentsIJLj4294967295EEEENS0_7locking4syncENS0_10addressing6linearENS0_6marginILj0EEEEEEESF_SF_SF_SF_SF_P13output_streamIaE: calls=10, average cycles=272, min=267, max=278
+Function cycles include blocking waits; controller time overlaps adapter/dense execution. Do not sum these costs. Detailed stalls require execution tracing.
+build wall seconds: 864.886
+simulation wall seconds: 505.277
