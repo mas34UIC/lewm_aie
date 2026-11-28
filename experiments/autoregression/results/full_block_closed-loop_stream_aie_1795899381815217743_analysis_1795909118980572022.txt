@@ -1,0 +1,38 @@
+Analysis only: experiments/autoregression/build/full_block_closed-loop_stream_aie_1795899381815217743; no new simulation
+seed_inputs: True
+live_feedback: True
+stateful_replay_within_one_code: True
+invocation 1: action=past_action_0, valid_keys=1, replay_max=1, replay_mismatches=40/768, autonomous_drift_max=1, autonomous_drift_mismatches=40/768
+invocation 2: action=past_action_1, valid_keys=2, replay_max=1, replay_mismatches=24/768, autonomous_drift_max=1, autonomous_drift_mismatches=24/768
+invocation 3: action=candidate_action_0, valid_keys=3, replay_max=1, replay_mismatches=26/768, autonomous_drift_max=1, autonomous_drift_mismatches=26/768
+invocation 4: action=candidate_action_1, valid_keys=3, replay_max=1, replay_mismatches=95/768, autonomous_drift_max=1, autonomous_drift_mismatches=139/768
+invocation 5: action=candidate_action_2, valid_keys=3, replay_max=1, replay_mismatches=65/768, autonomous_drift_max=1, autonomous_drift_mismatches=256/768
+invocation 6: action=candidate_action_3, valid_keys=3, replay_max=1, replay_mismatches=94/768, autonomous_drift_max=2, autonomous_drift_mismatches=314/768
+invocation 7: action=candidate_action_4, valid_keys=3, replay_max=1, replay_mismatches=96/768, autonomous_drift_max=2, autonomous_drift_mismatches=330/768
+invocation 8: action=candidate_action_5, valid_keys=3, replay_max=1, replay_mismatches=68/768, autonomous_drift_max=2, autonomous_drift_mismatches=366/768
+invocation 9: action=candidate_action_6, valid_keys=3, replay_max=1, replay_mismatches=17/768, autonomous_drift_max=2, autonomous_drift_mismatches=386/768
+invocation 10: action=candidate_action_7, valid_keys=3, replay_max=1, replay_mismatches=75/768, autonomous_drift_max=2, autonomous_drift_mismatches=361/768
+Output saturation codes: 0/7680
+Replay owns a persistent software KV cache, not captured hardware KV; LN/cache numerical differences can accumulate.
+Synthetic quantization agreement is not trained-model accuracy. Autonomous drift is reported separately, not accepted by a widened tolerance.
+Observed history initialization to first future prediction ns: 71142.4
+invocation 1: input_complete_ns=11091.2, prediction_complete_ns=33219.2, observation_gap_ns=22127.999999999996
+invocation 2: input_complete_ns=33654.4, prediction_complete_ns=57152.0, observation_gap_ns=23497.6
+invocation 3: input_complete_ns=57587.2, prediction_complete_ns=82083.2, observation_gap_ns=24496.0
+invocation 4: input_complete_ns=82518.4, prediction_complete_ns=107014.4, observation_gap_ns=24496.0
+invocation 5: input_complete_ns=107449.6, prediction_complete_ns=131942.4, observation_gap_ns=24492.79999999999
+invocation 6: input_complete_ns=132377.6, prediction_complete_ns=156867.2, observation_gap_ns=24489.600000000006
+invocation 7: input_complete_ns=157302.4, prediction_complete_ns=181798.4, observation_gap_ns=24496.0
+invocation 8: input_complete_ns=182233.6, prediction_complete_ns=206729.6, observation_gap_ns=24496.0
+invocation 9: input_complete_ns=207164.8, prediction_complete_ns=231657.6, observation_gap_ns=24492.800000000017
+invocation 10: input_complete_ns=232092.8, prediction_complete_ns=256588.8, observation_gap_ns=24496.0
+Dependent prediction intervals ns: [24931.199999999997, 24928.0, 24924.800000000017, 24931.199999999983, 24931.20000000001, 24928.0, 24931.199999999983]
+Mean dependent prediction interval ns: 24929.37142857143
+Output-to-next-input observation gaps ns: [435.1999999999971, 435.20000000001164, 435.20000000001164, 435.19999999998254, 435.20000000001164, 435.19999999998254, 435.19999999998254]
+Instrumented single-group closed loop; includes adapter/observer effects, not independent-group throughput.
+log: [INFO] : Simulation Finished, Sim result: 0 Total Simulation time 263608001 ps, Wall clock time 1212.08 s
+Profile profile_funct_19_3.txt: _ZN17rollout_scatter_13runERN3adf9io_bufferIaNS0_9direction2inENS0_16io_buffer_configINS0_7extentsIJLj4294967295EEEENS0_7locking4syncENS0_10addressing6linearENS0_6marginILj0EEEEEEEP13output_streamIaE: calls=10, average cycles=208, min=208, max=208
+Profile profile_funct_24_0.txt: _ZN18rollout_controller3runEP12input_streamIaEP13output_streamIaE: calls=10, average cycles=30727, min=28188, max=31153
+Profile profile_funct_25_0.txt: _ZN17rollout_scatter_03runERN3adf9io_bufferIaNS0_9direction2inENS0_16io_buffer_configINS0_7extentsIJLj4294967295EEEENS0_7locking4syncENS0_10addressing6linearENS0_6marginILj0EEEEEEEP13output_streamIaE: calls=10, average cycles=208, min=208, max=208
+Profile profile_funct_26_1.txt: _ZN14rollout_gather3runERN3adf9io_bufferIaNS0_9direction2inENS0_16io_buffer_configINS0_7extentsIJLj4294967295EEEENS0_7locking4syncENS0_10addressing6linearENS0_6marginILj0EEEEEEESF_SF_SF_SF_SF_P13output_streamIaE: calls=10, average cycles=267, min=267, max=267
+Function cycles include blocking waits; controller time overlaps adapter/dense execution. Do not sum these costs. Detailed stalls require execution tracing.
