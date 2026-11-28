@@ -293,3 +293,52 @@ Compiler Work/temp/*.json are archived under results/<run>_diagnostics/Work_temp
 when the build returns or raises; if the compiler hangs, preserve them manually.
 PCH files are excluded. Logs, generated layouts and node IDs must be compared
 within their own build, since added source/sink kernels change compiler numbering.
+
+### Current next gate: ordinary PLIO inputs plus gather/sink
+
+The ordinary198-tile integrated predictor now compiles and simulates successfully
+on the workstation. Full-wrapper acyclic/stream, acyclic/buffer and
+closed-loop/buffer all still fail with the same MeIr→UDM exception. Do not repeat
+those unchanged tests or wait longer after the exception.
+
+New `--topology plio-gather` retains all twelve ordinary input PLIOs and the six
+prediction output observers. Only a gather and independent draining sink are
+added. There is no controller, source, scatter or input observer. It uses the
+same synthetic parameters and performance stimulus as the successful ordinary
+predictor experiment, including all ten prerecorded latent frames. Input/output
+shape is [4,192] int8 scale2^-4; no arithmetic or cache-format changes.
+
+Workstation first gate, compile only:
+
+```bash
+uv run --extra onnx python -m experiments.autoregression.test_full_block --aie --compile-only --search-builds 1 --topology plio-gather --baseline-project experiments/predictor_output/build/integrated_prediction_output_performance_aie
+```
+
+No replay capture argument is needed. Do not pass `--scatter-output buffer`:
+this topology has no scatter. The default closed-loop mode remains unchanged.
+Fresh build trees and compiler JSON/log archiving apply as before.
+
+If this compiles, preserve diagnostics for comparison before reintroducing the
+input-side wrapper. If it fails at the same stage, the next separate experiment
+will remove the six predictor-output observation branches while retaining gather
+and sink, to distinguish output broadcasting from gather integration. That
+follow-up is not enabled in this change; keep observers for this first gate.
+
+After compile success, numerical checks are available using --x86/--aie without
+--compile-only, or by simulating the compiled tree and using --analyze. Analysis
+checks the hashes of supplied input files and stateful reference replay. Inputs
+are not observed on-chip in this diagnostic, so it does not claim exact captured
+inputs, seed injection, feedback, or input-to-output response timing. It reports
+prediction completion times and prerecorded output spacing only, and cannot pass
+the autoregression gate. Preserve the input data directory for reanalysis.
+
+For the successful ordinary baseline, --write creates a directory ending _write:
+`experiments/predictor_output/build/integrated_prediction_output_performance_write`.
+Its --aie build ends _aie. The earlier suffix-free make command was incorrect.
+
+For this comparison, --baseline-project preserves the successful predictor's
+pinned placement: it validates identical graph/top-level predictor structure,
+weights and non-placement parameters before reusing parameters.h and predictor
+pipeline metadata. It does not copy the old app wrapper. Incompatible baselines
+are rejected. Without this option a fresh placement search may choose different
+coordinates, even with SearchBuilds1, weakening the isolation comparison.

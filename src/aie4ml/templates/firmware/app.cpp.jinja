@@ -1,7 +1,7 @@
 #include "parameters.h"
 #include "top_graph.h"
 {% if feedback %}
-{% if feedback.mode == 'acyclic' %}
+{% if feedback.mode != 'closed-loop' %}
 #include "kernels/rollout_diagnostic/rollout_diagnostic.h"
 {% else %}
 #include "kernels/rollout_controller/rollout_controller.h"
@@ -29,17 +29,23 @@ template<typename... Ts> struct type_list {};
 class dut_graph : public graph {
 public:
 {% if feedback %}
+{% if feedback.mode != 'closed-loop' %}
 {% if feedback.mode == 'acyclic' %}
   kernel diagnostic_source;
+{% endif %}
   kernel diagnostic_sink;
 {% else %}
   kernel controller;
 {% endif %}
 {% if not feedback.direct %}
+{% if feedback.mode != 'plio-gather' %}
   kernel scatter[{{ feedback.inputs|length }}];
+{% endif %}
   kernel gather;
 {% endif %}
+{% if feedback.mode != 'plio-gather' %}
   output_plio observed_input;
+{% endif %}
 {% endif %}
   input_plio plio_data[{{ graph_plan.graph_input_count }}];
 
@@ -64,25 +70,30 @@ public:
 
   dut_graph() {
 {% if feedback %}
+{% if feedback.mode != 'closed-loop' %}
 {% if feedback.mode == 'acyclic' %}
     diagnostic_source = kernel::create_object<rollout_source>();
-    diagnostic_sink = kernel::create_object<rollout_sink>();
     source(diagnostic_source) = "src/kernels/rollout_diagnostic/rollout_diagnostic.cpp";
-    source(diagnostic_sink) = "src/kernels/rollout_diagnostic/rollout_diagnostic.cpp";
     runtime<ratio>(diagnostic_source) = 0.9;
+{% endif %}
+    diagnostic_sink = kernel::create_object<rollout_sink>();
+    source(diagnostic_sink) = "src/kernels/rollout_diagnostic/rollout_diagnostic.cpp";
     runtime<ratio>(diagnostic_sink) = 0.9;
 {% else %}
     controller = kernel::create_object<rollout_controller>();
     source(controller) = "src/kernels/rollout_controller/rollout_controller.cpp";
     runtime<ratio>(controller) = 0.9;
 {% endif %}
-    // Compiler places this extra controller around the predictor's pinned tiles.
+    // Compiler places the selected wrapper kernels around the predictor's pinned tiles.
 {% endif %}
 {% if feedback %}
+{% if feedback.mode != 'plio-gather' %}
     observed_input = output_plio::create("feedback_input", plio_{{ plio_bitwidth }}_bits, "data/feedback_input.txt");
+{% endif %}
 {% if feedback.direct %}
     connect<>({{ feedback.emitter }}.out[0], dut.ifm[{{ feedback.inputs[0].port }}]);
 {% else %}
+{% if feedback.mode != 'plio-gather' %}
 {% for p in feedback.inputs %}
     scatter[{{ loop.index0 }}] = kernel::create_object<rollout_scatter_{{ loop.index0 }}>();
     source(scatter[{{ loop.index0 }}]) = "src/kernels/rollout_adapters/rollout_adapters.cpp";
@@ -94,6 +105,7 @@ public:
 {% endif %}
     connect<>(scatter[{{ loop.index0 }}].out[0], dut.ifm[{{ p.port }}]);
 {% endfor %}
+{% endif %}
     gather = kernel::create_object<rollout_gather>();
     source(gather) = "src/kernels/rollout_adapters/rollout_adapters.cpp";
     runtime<ratio>(gather) = 0.9;
@@ -108,7 +120,9 @@ public:
     plio_data[{{ port }}] = input_plio::create("PLIO_ifm_{{ port }}", plio_{{ plio_bitwidth }}_bits, "data/ifm_c{{ port }}.txt");
     connect<>(plio_data[{{ port }}].out[0], dut.ifm[{{ port }}]);
 {% endfor %}
+{% if feedback.mode != 'plio-gather' %}
     connect<>({{ feedback.emitter }}.out[0], observed_input.in[0]);
+{% endif %}
 {% else %}
     for (int col = 0; col < {{ graph_plan.graph_input_count }}; ++col) {
       plio_data[col] = input_plio::create(

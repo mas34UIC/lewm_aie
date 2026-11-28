@@ -60,7 +60,7 @@ def feedback_context(ctx):
         raise ValueError(f'Feedback requires {3*elements} signed int8 SeedCodes')
     mode = config.get('Mode', 'closed-loop')
     scatter_output = config.get('ScatterOutput', 'stream')
-    if mode not in ('closed-loop', 'acyclic') or scatter_output not in ('stream', 'buffer'):
+    if mode not in ('closed-loop', 'acyclic', 'plio-gather') or scatter_output not in ('stream', 'buffer'):
         raise ValueError('Invalid feedback Mode or ScatterOutput')
     frames = config.get('FrameCodes')
     if mode == 'acyclic' and (not isinstance(frames, list) or len(frames) != 10*elements
@@ -70,9 +70,9 @@ def feedback_context(ctx):
                  for d in selected) and not config.get('ForceAdapters', False) and mode == 'closed-loop' and scatter_output == 'stream'
     return dict(mode=mode, scatter_output=scatter_output, frames=frames if mode == 'acyclic' else None,
                 emitter='diagnostic_source' if mode == 'acyclic' else 'controller',
-                receiver='diagnostic_sink' if mode == 'acyclic' else 'controller', history_tokens=3, elements=elements, shape=list(shape), seeds=seeds,
+                receiver='diagnostic_sink' if mode != 'closed-loop' else 'controller', history_tokens=3, elements=elements, shape=list(shape), seeds=seeds,
                 inputs=selected['input'], outputs=selected['output'], direct=direct,
-                external_ports=[p['port'] for p in ports if p['direction']=='input' and p['tensor']!=names['input']],
+                external_ports=[p['port'] for p in ports if p['direction']=='input' and (mode == 'plio-gather' or p['tensor']!=names['input'])],
                 input_tensor=names['input'], output_tensor=names['output'])
 
 
@@ -141,27 +141,29 @@ def write_feedback_sources(directory, feedback):
     (controller/'rollout_config.h').write_text(f'#pragma once\n#define ROLLOUT_ELEMENTS {n}\n')
     (controller/'rollout_seeds.h').write_text('#pragma once\nalignas(32) static const int8 rollout_seeds['
         + str(3*n) + '] = {' + ','.join(map(str, feedback['seeds'])) + '};\n')
-    if feedback['mode'] == 'acyclic':
+    if feedback['mode'] != 'closed-loop':
         diagnostic = root/'rollout_diagnostic'
         diagnostic.mkdir(exist_ok=True)
-        (diagnostic/'rollout_diagnostic.h').write_text("""#pragma once
-#include <adf.h>
-class rollout_source {
+        header = '#pragma once\n#include <adf.h>\n'
+        code = '#include "rollout_diagnostic.h"\n#include <aie_api/aie.hpp>\n#include <aie_api/aie_adf.hpp>\n'
+        if feedback['mode'] == 'acyclic':
+            header += """class rollout_source {
   int iteration = 0;
 public:
   void run(output_stream<int8>* forward);
   static void registerKernelClass() { REGISTER_FUNCTION(rollout_source::run); }
 };
-class rollout_sink {
+"""
+            code += f'alignas(32) static const int8 frames[{10*n}] = {{' + ','.join(map(str,feedback['frames'])) + '};\n'
+            code += f'void rollout_source::run(output_stream<int8>* forward) {{ for(int i=0;i<{n};i+=16) writeincr(forward,aie::load_v<16>(frames+iteration*{n}+i)); ++iteration; }}\n'
+        header += """class rollout_sink {
 public:
   void run(input_stream<int8>* prediction);
   static void registerKernelClass() { REGISTER_FUNCTION(rollout_sink::run); }
 };
-""")
-        code = '#include "rollout_diagnostic.h"\n#include <aie_api/aie.hpp>\n#include <aie_api/aie_adf.hpp>\n'
-        code += f'alignas(32) static const int8 frames[{10*n}] = {{' + ','.join(map(str,feedback['frames'])) + '};\n'
-        code += f'void rollout_source::run(output_stream<int8>* forward) {{ for(int i=0;i<{n};i+=16) writeincr(forward,aie::load_v<16>(frames+iteration*{n}+i)); ++iteration; }}\n'
+"""
         code += f'void rollout_sink::run(input_stream<int8>* prediction) {{ for(int i=0;i<{n};i+=16) {{ auto value=readincr_v<16>(prediction); (void)value; }} }}\n'
+        (diagnostic/'rollout_diagnostic.h').write_text(header)
         (diagnostic/'rollout_diagnostic.cpp').write_text(code)
     if feedback['direct']:
         return
@@ -169,7 +171,7 @@ public:
     target.mkdir(exist_ok=True)
     header = '#pragma once\n#include <adf.h>\nusing namespace adf;\n'
     source = '#include "rollout_adapters.h"\n#include <aie_api/aie.hpp>\n#include <aie_api/aie_adf.hpp>\n'
-    for i, p in enumerate(feedback['inputs']):
+    for i, p in enumerate(feedback['inputs'] if feedback['mode'] != 'plio-gather' else []):
         name = f'rollout_scatter_{i}'
         buffered = feedback['scatter_output'] == 'buffer'
         signature = 'input_buffer<int8>& frame, ' + ('output_buffer<int8>& shard' if buffered else 'output_stream<int8>* shard')
