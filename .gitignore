@@ -52,3 +52,4 @@ experiments/autoregression/build/full_block_aie_1795657477049709233/Work/*
 !experiments/autoregression/build/full_block_aie_1795657477049709233/Work/temp/
 experiments/autoregression/build/full_block_aie_1795657477049709233/Work/temp/*.h.pch
 
+!experiments/shared_prefix/results/*_diagnostics/

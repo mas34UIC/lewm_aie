@@ -1,0 +1,125 @@
+
+
+BUFFER,FROM_INSTANCE.PORT,TO_INSTANCE.PORT,SIZE,MEMORY_GROUP,BANK,OFFSET,DMA_NEEDED
+sysmem54,-,-,1195,"(5, 4)",1,15168,-
+buf2,dut.dut.cached_qk_aie.kk[0].po0,dut.dut.masked_softmax_aie.kk[0].pi0,48,"(5, 0)",0,0,-
+sysmem52,-,-,1669,"(6, 2)",1,14688,-
+sysmem50,-,-,1669,"(6, 0)",1,14688,-
+sysmem51,-,-,1669,"(6, 1)",1,14688,-
+buf67r,dut.dut.masked_softmax_aie.kk[3].po0,-,48,"(4, 7)",3,13248,-
+sysmem49,-,-,1390,"(5, 3)",1,14976,-
+buf1,PLIO_ifm_8.po0,dut.dut.cached_qk_aie.kk[0].pi1,32,"(5, 0)",1,0,-
+sysmem46,-,-,1195,"(5, 6)",1,15168,-
+buf43,dut.dut.cached_value_product_aie.kk[3].state,-,6144,"(5, 7)",2,0,-
+sysmem53,-,-,1669,"(6, 3)",1,14688,-
+buf20,PLIO_ifm_6.po0,dut.dut.cached_value_product_aie.kk[2].pi0,3072,"(4, 6)",0,13312,-
+buf42,dut.dut.cached_value_product_aie.kk[2].state,-,6144,"(5, 6)",2,0,-
+buf0,PLIO_ifm_0.po0,dut.dut.cached_qk_aie.kk[0].pi0,3072,"(4, 0)",0,13312,-
+buf37,dut.dut.cached_qk_aie.kk[1].state,-,6144,"(5, 1)",2,0,-
+sysmem48,-,-,1390,"(5, 2)",1,14976,-
+buf35,dut.dut.cached_value_product_aie._dma[3].po0,dut.dut.cached_value_product_aie.kk[3].pi2,32,"(5, 7)",1,15136,-
+buf39,dut.dut.cached_qk_aie.kk[3].state,-,6144,"(5, 3)",2,0,-
+buf34,dut.dut.masked_softmax_aie._dma[3].po0,dut.dut.masked_softmax_aie.kk[3].pi1,32,"(6, 3)",1,14656,-
+buf30,dut.dut.cached_qk_aie.kk[2].po1,dut.dut.cached_qk_aie._dma[2].pi0,32,"(5, 2)",0,16352,-
+buf65,dut.dut.masked_softmax_aie.kk[1].po0,-,48,"(6, 1)",3,0,-
+buf29,dut.dut.cached_value_product_aie._dma[1].po0,dut.dut.cached_value_product_aie.kk[1].pi2,32,"(5, 5)",1,15136,-
+buf28,dut.dut.masked_softmax_aie._dma[1].po0,dut.dut.masked_softmax_aie.kk[1].pi1,32,"(6, 1)",1,0,-
+buf25,dut.dut.masked_softmax_aie._dma[0].po0,dut.dut.masked_softmax_aie.kk[0].pi1,32,"(6, 0)",1,14656,-
+buf22,PLIO_ifm_7.po0,dut.dut.cached_value_product_aie.kk[3].pi0,3072,"(4, 7)",0,13312,-
+buf57,dut.dut.cached_qk_aie.kk[0].po0,dut.dut.masked_softmax_aie.kk[0].pi0,48,"(5, 0)",3,16288,-
+buf8,dut.dut.cached_qk_aie.kk[2].po0,dut.dut.masked_softmax_aie.kk[2].pi0,48,"(5, 2)",0,16288,-
+buf73,dut.dut.cached_value_product_aie.kk[2].po0,PLIO_ofm_2.pi0,1024,"(5, 6)",3,0,-
+buf4,PLIO_ifm_9.po0,dut.dut.cached_qk_aie.kk[1].pi1,32,"(5, 1)",1,0,-
+buf15r,dut.dut.masked_softmax_aie.kk[3].po0,-,48,"(4, 7)",0,13248,-
+buf10,PLIO_ifm_11.po0,dut.dut.cached_qk_aie.kk[3].pi1,32,"(5, 3)",1,14944,-
+sysmem55,-,-,1195,"(5, 5)",1,15168,-
+buf62,PLIO_ifm_3.po0,dut.dut.cached_qk_aie.kk[3].pi0,3072,"(4, 3)",3,0,-
+buf33,dut.dut.cached_qk_aie.kk[3].po1,dut.dut.cached_qk_aie._dma[3].pi0,32,"(5, 3)",0,16352,-
+buf26,dut.dut.cached_value_product_aie._dma[0].po0,dut.dut.cached_value_product_aie.kk[0].pi2,32,"(5, 4)",1,0,-
+buf18,PLIO_ifm_5.po0,dut.dut.cached_value_product_aie.kk[1].pi0,3072,"(4, 5)",0,13312,-
+buf70,PLIO_ifm_5.po0,dut.dut.cached_value_product_aie.kk[1].pi0,3072,"(4, 5)",3,13312,-
+buf27,dut.dut.cached_qk_aie.kk[1].po1,dut.dut.cached_qk_aie._dma[1].pi0,32,"(5, 1)",0,16352,-
+buf19,dut.dut.cached_value_product_aie.kk[1].po0,PLIO_ofm_1.pi0,1024,"(5, 5)",0,15360,-
+buf71,dut.dut.cached_value_product_aie.kk[1].po0,PLIO_ofm_1.pi0,1024,"(5, 5)",3,0,-
+buf58,PLIO_ifm_1.po0,dut.dut.cached_qk_aie.kk[1].pi0,3072,"(4, 1)",3,0,-
+buf59,dut.dut.cached_qk_aie.kk[1].po0,dut.dut.masked_softmax_aie.kk[1].pi0,48,"(5, 1)",3,16288,-
+buf60,PLIO_ifm_2.po0,dut.dut.cached_qk_aie.kk[2].pi0,3072,"(4, 2)",3,0,-
+sysmem47,-,-,1195,"(5, 7)",1,15168,-
+buf67,dut.dut.masked_softmax_aie.kk[3].po0,-,48,"(6, 3)",3,0,-
+buf23,dut.dut.cached_value_product_aie.kk[3].po0,PLIO_ofm_3.pi0,1024,"(5, 7)",0,15360,-
+buf79,dut.dut.cached_qk_aie.kk[3].po1,dut.dut.cached_qk_aie._dma[3].pi0,32,"(5, 3)",3,16352,-
+buf78,dut.dut.cached_qk_aie.kk[2].po1,dut.dut.cached_qk_aie._dma[2].pi0,32,"(5, 2)",3,16352,-
+buf69,dut.dut.cached_value_product_aie.kk[0].po0,PLIO_ofm_0.pi0,1024,"(5, 4)",3,0,-
+buf12,dut.dut.masked_softmax_aie.kk[0].po0,-,48,"(6, 0)",0,16320,-
+buf38,dut.dut.cached_qk_aie.kk[2].state,-,6144,"(5, 2)",2,0,-
+sysmem44,-,-,1390,"(5, 0)",1,14976,-
+buf66r,dut.dut.masked_softmax_aie.kk[2].po0,-,48,"(4, 6)",3,0,-
+buf65r,dut.dut.masked_softmax_aie.kk[1].po0,-,48,"(4, 5)",3,13248,-
+buf36,dut.dut.cached_qk_aie.kk[0].state,-,6144,"(5, 0)",2,0,-
+buf21,dut.dut.cached_value_product_aie.kk[2].po0,PLIO_ofm_2.pi0,1024,"(5, 6)",0,15360,-
+buf74,PLIO_ifm_7.po0,dut.dut.cached_value_product_aie.kk[3].pi0,3072,"(4, 7)",3,13312,-
+buf76,dut.dut.cached_qk_aie.kk[0].po1,dut.dut.cached_qk_aie._dma[0].pi0,32,"(5, 0)",3,16352,-
+buf66,dut.dut.masked_softmax_aie.kk[2].po0,-,48,"(6, 2)",3,0,-
+buf64r,dut.dut.masked_softmax_aie.kk[0].po0,-,48,"(4, 4)",3,0,-
+buf15,dut.dut.masked_softmax_aie.kk[3].po0,-,48,"(6, 3)",0,16320,-
+buf9,PLIO_ifm_3.po0,dut.dut.cached_qk_aie.kk[3].pi0,3072,"(4, 3)",0,13312,-
+buf32,dut.dut.cached_value_product_aie._dma[2].po0,dut.dut.cached_value_product_aie.kk[2].pi2,32,"(5, 6)",1,15136,-
+buf63,dut.dut.cached_qk_aie.kk[3].po0,dut.dut.masked_softmax_aie.kk[3].pi0,48,"(5, 3)",3,16288,-
+buf14,dut.dut.masked_softmax_aie.kk[2].po0,-,48,"(6, 2)",0,16320,-
+buf13r,dut.dut.masked_softmax_aie.kk[1].po0,-,48,"(4, 5)",0,13248,-
+buf72,PLIO_ifm_6.po0,dut.dut.cached_value_product_aie.kk[2].pi0,3072,"(4, 6)",3,13312,-
+buf16,PLIO_ifm_4.po0,dut.dut.cached_value_product_aie.kk[0].pi0,3072,"(4, 4)",0,13312,-
+buf40,dut.dut.cached_value_product_aie.kk[0].state,-,6144,"(5, 4)",2,0,-
+buf61,dut.dut.cached_qk_aie.kk[2].po0,dut.dut.masked_softmax_aie.kk[2].pi0,48,"(5, 2)",3,16288,-
+buf12r,dut.dut.masked_softmax_aie.kk[0].po0,-,48,"(4, 4)",0,13248,-
+buf77,dut.dut.cached_qk_aie.kk[1].po1,dut.dut.cached_qk_aie._dma[1].pi0,32,"(5, 1)",3,16352,-
+buf17,dut.dut.cached_value_product_aie.kk[0].po0,PLIO_ofm_0.pi0,1024,"(5, 4)",0,15360,-
+buf3,PLIO_ifm_1.po0,dut.dut.cached_qk_aie.kk[1].pi0,3072,"(4, 1)",0,13312,-
+buf24,dut.dut.cached_qk_aie.kk[0].po1,dut.dut.cached_qk_aie._dma[0].pi0,32,"(5, 0)",0,16352,-
+buf56,PLIO_ifm_0.po0,dut.dut.cached_qk_aie.kk[0].pi0,3072,"(4, 0)",3,0,-
+buf5,dut.dut.cached_qk_aie.kk[1].po0,dut.dut.masked_softmax_aie.kk[1].pi0,48,"(5, 1)",0,0,-
+buf14r,dut.dut.masked_softmax_aie.kk[2].po0,-,48,"(4, 6)",0,13248,-
+buf41,dut.dut.cached_value_product_aie.kk[1].state,-,6144,"(5, 5)",2,0,-
+buf64,dut.dut.masked_softmax_aie.kk[0].po0,-,48,"(6, 0)",3,0,-
+buf7,PLIO_ifm_10.po0,dut.dut.cached_qk_aie.kk[2].pi1,32,"(5, 2)",1,14944,-
+buf13,dut.dut.masked_softmax_aie.kk[1].po0,-,48,"(6, 1)",0,16320,-
+buf31,dut.dut.masked_softmax_aie._dma[2].po0,dut.dut.masked_softmax_aie.kk[2].pi1,32,"(6, 2)",1,14656,-
+buf6,PLIO_ifm_2.po0,dut.dut.cached_qk_aie.kk[2].pi0,3072,"(4, 2)",0,13312,-
+buf68,PLIO_ifm_4.po0,dut.dut.cached_value_product_aie.kk[0].pi0,3072,"(4, 4)",3,13312,-
+sysmem45,-,-,1390,"(5, 1)",1,14976,-
+buf75,dut.dut.cached_value_product_aie.kk[3].po0,PLIO_ofm_3.pi0,1024,"(5, 7)",3,0,-
+buf11,dut.dut.cached_qk_aie.kk[3].po0,dut.dut.masked_softmax_aie.kk[3].pi0,48,"(5, 3)",0,16288,-
+
+
+PLIO,IN/OUT,TILE_COLUMN,CHANNEL
+PLIO_ifm_5,in,8,4
+PLIO_ifm_7,in,9,4
+PLIO_ifm_2,in,7,0
+PLIO_ifm_8,in,10,0
+PLIO_ifm_3,in,7,4
+PLIO_ifm_4,in,8,0
+PLIO_ofm_3,out,5,4
+PLIO_ofm_1,out,6,4
+PLIO_ifm_9,in,10,4
+PLIO_ifm_6,in,9,0
+PLIO_ifm_1,in,5,0
+PLIO_ifm_0,in,5,4
+PLIO_ifm_11,in,6,0
+PLIO_ifm_10,in,6,4
+PLIO_ofm_0,out,6,2
+PLIO_ofm_2,out,5,2
+
+
+CLUSTER,KERNELS,TILE
+PT0,"dut.dut.cached_qk_aie.kk[0],","(5, 0)"
+PT4,"dut.dut.cached_qk_aie.kk[2],","(5, 2)"
+PT1,"dut.dut.cached_qk_aie.kk[1],","(5, 1)"
+PT2,"dut.dut.cached_value_product_aie.kk[2],","(5, 6)"
+PT6,"dut.dut.masked_softmax_aie.kk[0],","(6, 0)"
+PT3,"dut.dut.cached_value_product_aie.kk[3],","(5, 7)"
+PT5,"dut.dut.cached_qk_aie.kk[3],","(5, 3)"
+PT7,"dut.dut.masked_softmax_aie.kk[1],","(6, 1)"
+PT8,"dut.dut.masked_softmax_aie.kk[2],","(6, 2)"
+PT9,"dut.dut.masked_softmax_aie.kk[3],","(6, 3)"
+PT11,"dut.dut.cached_value_product_aie.kk[1],","(5, 5)"
+PT10,"dut.dut.cached_value_product_aie.kk[0],","(5, 4)"

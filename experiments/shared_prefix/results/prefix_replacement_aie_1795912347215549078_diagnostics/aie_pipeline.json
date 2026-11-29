@@ -1,0 +1,4810 @@
+{
+  "device": "xcve2802-vsvh1760-2MP-e-S",
+  "logical": [
+    {
+      "name": "cached_qk_aie",
+      "op_type": "cached_qk",
+      "inputs": [
+        "qkv_q",
+        "control"
+      ],
+      "outputs": [
+        "cached_qk_raw",
+        "cached_qk_descriptor"
+      ],
+      "attributes": {},
+      "metadata": {
+        "stateful": true,
+        "layer_class": "LeWMCachedQK",
+        "source_class": "LeWMCachedQK",
+        "source_layer": "cached_qk",
+        "bias_codes": [
+          -59,
+          25,
+          604,
+          -688,
+          89,
+          -674,
+          -744,
+          -381,
+          -338,
+          -283,
+          -163,
+          638,
+          -238,
+          850,
+          762,
+          -1200,
+          -120,
+          -193,
+          -734,
+          988,
+          169,
+          234,
+          697,
+          -336,
+          -71,
+          -72,
+          -543,
+          574,
+          578,
+          703,
+          804,
+          -481,
+          -1273,
+          -916,
+          756,
+          1234,
+          42,
+          -393,
+          855,
+          879,
+          -675,
+          -235,
+          -9,
+          285,
+          -158,
+          940,
+          1094,
+          56
+        ],
+        "shared_prefix": true
+      },
+      "schedule": {},
+      "macs": 0
+    },
+    {
+      "name": "masked_softmax_aie",
+      "op_type": "masked_softmax",
+      "inputs": [
+        "cached_qk_raw",
+        "cached_qk_descriptor"
+      ],
+      "outputs": [
+        "masked_softmax_raw"
+      ],
+      "attributes": {},
+      "metadata": {
+        "stateful": false,
+        "layer_class": "LeWMMaskedSoftmax",
+        "source_class": "LeWMMaskedSoftmax",
+        "source_layer": "masked_softmax"
+      },
+      "schedule": {},
+      "macs": 0
+    },
+    {
+      "name": "cached_value_product_aie",
+      "op_type": "cached_value_product",
+      "inputs": [
+        "qkv_q",
+        "masked_softmax_raw",
+        "cached_qk_descriptor"
+      ],
+      "outputs": [
+        "cached_value_product_out"
+      ],
+      "attributes": {},
+      "metadata": {
+        "stateful": true,
+        "layer_class": "LeWMCachedValueProduct",
+        "source_class": "LeWMCachedValueProduct",
+        "source_layer": "cached_value_product",
+        "shared_prefix": true
+      },
+      "schedule": {},
+      "macs": 0
+    }
+  ],
+  "execution": [
+    {
+      "node": "cached_qk_aie",
+      "op_type": "cached_qk",
+      "variant_id": "cached_qk.i8.groups2.v1",
+      "inputs": [
+        {
+          "tensor": "qkv_q",
+          "role": "qkv",
+          "shared_memory": false
+        },
+        {
+          "tensor": "control",
+          "role": "control",
+          "shared_memory": false
+        }
+      ],
+      "outputs": [
+        "cached_qk_raw",
+        "cached_qk_descriptor"
+      ],
+      "ports": {
+        "inputs": {
+          "qkv_q": {
+            "group": "in1",
+            "count": 4,
+            "kind": "buffer",
+            "endpoints": [
+              [
+                "kk[0].in[0]"
+              ],
+              [
+                "kk[1].in[0]"
+              ],
+              [
+                "kk[2].in[0]"
+              ],
+              [
+                "kk[3].in[0]"
+              ]
+            ]
+          },
+          "control": {
+            "group": "in2",
+            "count": 4,
+            "kind": "buffer",
+            "endpoints": [
+              [
+                "kk[0].in[1]"
+              ],
+              [
+                "kk[1].in[1]"
+              ],
+              [
+                "kk[2].in[1]"
+              ],
+              [
+                "kk[3].in[1]"
+              ]
+            ]
+          }
+        },
+        "outputs": {
+          "cached_qk_raw": {
+            "group": "out1",
+            "count": 4,
+            "kind": "buffer",
+            "endpoints": [
+              [
+                "kk[0].out[0]"
+              ],
+              [
+                "kk[1].out[0]"
+              ],
+              [
+                "kk[2].out[0]"
+              ],
+              [
+                "kk[3].out[0]"
+              ]
+            ]
+          },
+          "cached_qk_descriptor": {
+            "group": "out2",
+            "count": 4,
+            "kind": "buffer",
+            "endpoints": [
+              [
+                "kk[0].out[1]"
+              ],
+              [
+                "kk[1].out[1]"
+              ],
+              [
+                "kk[2].out[1]"
+              ],
+              [
+                "kk[3].out[1]"
+              ]
+            ]
+          }
+        }
+      },
+      "io_route": {
+        "inputs": {
+          "qkv_q": "auto",
+          "control": "auto"
+        },
+        "outputs": {
+          "cached_qk_raw": "auto",
+          "cached_qk_descriptor": "auto"
+        }
+      },
+      "port_views": {
+        "qkv_q": {
+          "logical": [
+            4,
+            3072
+          ],
+          "full": [
+            4,
+            3072
+          ],
+          "tile": [
+            1,
+            3072
+          ],
+          "tile_raw": [
+            1,
+            3072
+          ],
+          "perm": null,
+          "microtile": null,
+          "origin": null
+        },
+        "control": {
+          "logical": [
+            4,
+            2
+          ],
+          "full": [
+            4,
+            2
+          ],
+          "tile": [
+            1,
+            2
+          ],
+          "tile_raw": [
+            1,
+            2
+          ],
+          "perm": null,
+          "microtile": null,
+          "origin": null
+        },
+        "cached_qk_raw": {
+          "logical": [
+            4,
+            48
+          ],
+          "full": [
+            4,
+            48
+          ],
+          "tile": [
+            1,
+            48
+          ],
+          "tile_raw": [
+            1,
+            48
+          ],
+          "perm": null,
+          "microtile": null,
+          "origin": null
+        },
+        "cached_qk_descriptor": {
+          "logical": [
+            4,
+            4
+          ],
+          "full": [
+            4,
+            4
+          ],
+          "tile": [
+            1,
+            4
+          ],
+          "tile_raw": [
+            1,
+            4
+          ],
+          "perm": null,
+          "microtile": null,
+          "origin": null
+        }
+      },
+      "graph_header": "cached_qk_graph.h",
+      "graph_name": "cached_qk_graph",
+      "param_template": "cached_qk",
+      "config": {
+        "precision": {
+          "in1": {
+            "format": "int8",
+            "frac": 4,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          },
+          "in2": {
+            "format": "int32",
+            "frac": 0,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          },
+          "out1": {
+            "format": "int8",
+            "frac": 4,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          },
+          "out2": {
+            "format": "int32",
+            "frac": 0,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          }
+        },
+        "parallelism": {
+          "cas_num": 4,
+          "cas_length": 1,
+          "contract": "outer"
+        },
+        "io_views": {
+          "qkv_q": {
+            "logical": [
+              4,
+              3072
+            ],
+            "full": [
+              4,
+              3072
+            ],
+            "tile": [
+              1,
+              3072
+            ],
+            "tile_raw": [
+              1,
+              3072
+            ],
+            "perm": null,
+            "microtile": null,
+            "origin": null
+          },
+          "control": {
+            "logical": [
+              4,
+              2
+            ],
+            "full": [
+              4,
+              2
+            ],
+            "tile": [
+              1,
+              2
+            ],
+            "tile_raw": [
+              1,
+              2
+            ],
+            "perm": null,
+            "microtile": null,
+            "origin": null
+          },
+          "cached_qk_raw": {
+            "logical": [
+              4,
+              48
+            ],
+            "full": [
+              4,
+              48
+            ],
+            "tile": [
+              1,
+              48
+            ],
+            "tile_raw": [
+              1,
+              48
+            ],
+            "perm": null,
+            "microtile": null,
+            "origin": null
+          },
+          "cached_qk_descriptor": {
+            "logical": [
+              4,
+              4
+            ],
+            "full": [
+              4,
+              4
+            ],
+            "tile": [
+              1,
+              4
+            ],
+            "tile_raw": [
+              1,
+              4
+            ],
+            "perm": null,
+            "microtile": null,
+            "origin": null
+          }
+        },
+        "bias_codes": [
+          -59,
+          25,
+          604,
+          -688,
+          89,
+          -674,
+          -744,
+          -381,
+          -338,
+          -283,
+          -163,
+          638,
+          -238,
+          850,
+          762,
+          -1200,
+          -120,
+          -193,
+          -734,
+          988,
+          169,
+          234,
+          697,
+          -336,
+          -71,
+          -72,
+          -543,
+          574,
+          578,
+          703,
+          804,
+          -481,
+          -1273,
+          -916,
+          756,
+          1234,
+          42,
+          -393,
+          855,
+          879,
+          -675,
+          -235,
+          -9,
+          285,
+          -158,
+          940,
+          1094,
+          56
+        ],
+        "exp_lut": [
+          32768,
+          30783,
+          28918,
+          27166,
+          25520,
+          23974,
+          22521,
+          21157,
+          19875,
+          18671,
+          17539,
+          16477,
+          15479,
+          14541,
+          13660,
+          12832,
+          12055,
+          11324,
+          10638,
+          9994,
+          9388,
+          8819,
+          8285,
+          7783,
+          7312,
+          6869,
+          6452,
+          6061,
+          5694,
+          5349,
+          5025,
+          4721,
+          4435,
+          4166,
+          3914,
+          3676,
+          3454,
+          3244,
+          3048,
+          2863,
+          2690,
+          2527,
+          2374,
+          2230,
+          2095,
+          1968,
+          1849,
+          1737,
+          1631,
+          1533,
+          1440,
+          1352,
+          1271,
+          1194,
+          1121,
+          1053,
+          990,
+          930,
+          873,
+          820,
+          771,
+          724,
+          680,
+          639,
+          600,
+          564,
+          530,
+          498,
+          467,
+          439,
+          412,
+          387,
+          364,
+          342,
+          321,
+          302,
+          283,
+          266,
+          250,
+          235,
+          221,
+          207,
+          195,
+          183,
+          172,
+          162,
+          152,
+          143,
+          134,
+          126,
+          118,
+          111,
+          104,
+          98,
+          92,
+          86,
+          81,
+          76,
+          72,
+          67,
+          63,
+          59,
+          56,
+          52,
+          49,
+          46,
+          43,
+          41,
+          38,
+          36,
+          34,
+          32,
+          30,
+          28,
+          26,
+          25,
+          23,
+          22,
+          21,
+          19,
+          18,
+          17,
+          16,
+          15,
+          14,
+          13,
+          12,
+          12,
+          11,
+          10,
+          10,
+          9,
+          9,
+          8,
+          8,
+          7,
+          7,
+          6,
+          6,
+          6,
+          5,
+          5,
+          5,
+          4,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "alternating_horizontal": false,
+        "shared_prefix": true
+      }
+    },
+    {
+      "node": "masked_softmax_aie",
+      "op_type": "masked_softmax",
+      "variant_id": "masked_softmax.i8.groups2.v1",
+      "inputs": [
+        {
+          "tensor": "cached_qk_raw",
+          "role": "scores",
+          "shared_memory": false
+        },
+        {
+          "tensor": "cached_qk_descriptor",
+          "role": "descriptor",
+          "shared_memory": false
+        }
+      ],
+      "outputs": [
+        "masked_softmax_raw"
+      ],
+      "ports": {
+        "inputs": {
+          "cached_qk_raw": {
+            "group": "in1",
+            "count": 4,
+            "kind": "buffer",
+            "endpoints": [
+              [
+                "kk[0].in[0]"
+              ],
+              [
+                "kk[1].in[0]"
+              ],
+              [
+                "kk[2].in[0]"
+              ],
+              [
+                "kk[3].in[0]"
+              ]
+            ]
+          },
+          "cached_qk_descriptor": {
+            "group": "in2",
+            "count": 4,
+            "kind": "buffer",
+            "endpoints": [
+              [
+                "kk[0].in[1]"
+              ],
+              [
+                "kk[1].in[1]"
+              ],
+              [
+                "kk[2].in[1]"
+              ],
+              [
+                "kk[3].in[1]"
+              ]
+            ]
+          }
+        },
+        "outputs": {
+          "masked_softmax_raw": {
+            "group": "out1",
+            "count": 4,
+            "kind": "buffer",
+            "endpoints": [
+              [
+                "kk[0].out[0]"
+              ],
+              [
+                "kk[1].out[0]"
+              ],
+              [
+                "kk[2].out[0]"
+              ],
+              [
+                "kk[3].out[0]"
+              ]
+            ]
+          }
+        }
+      },
+      "io_route": {
+        "inputs": {
+          "cached_qk_raw": "auto",
+          "cached_qk_descriptor": "auto"
+        },
+        "outputs": {
+          "masked_softmax_raw": "auto"
+        }
+      },
+      "port_views": {
+        "cached_qk_raw": {
+          "logical": [
+            4,
+            48
+          ],
+          "full": [
+            4,
+            48
+          ],
+          "tile": [
+            1,
+            48
+          ],
+          "tile_raw": [
+            1,
+            48
+          ],
+          "perm": null,
+          "microtile": null,
+          "origin": null
+        },
+        "cached_qk_descriptor": {
+          "logical": [
+            4,
+            4
+          ],
+          "full": [
+            4,
+            4
+          ],
+          "tile": [
+            1,
+            4
+          ],
+          "tile_raw": [
+            1,
+            4
+          ],
+          "perm": null,
+          "microtile": null,
+          "origin": null
+        },
+        "masked_softmax_raw": {
+          "logical": [
+            4,
+            48
+          ],
+          "full": [
+            4,
+            48
+          ],
+          "tile": [
+            1,
+            48
+          ],
+          "tile_raw": [
+            1,
+            48
+          ],
+          "perm": null,
+          "microtile": null,
+          "origin": null
+        }
+      },
+      "graph_header": "masked_softmax_graph.h",
+      "graph_name": "masked_softmax_graph",
+      "param_template": "masked_softmax",
+      "config": {
+        "precision": {
+          "in1": {
+            "format": "int8",
+            "frac": 4,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          },
+          "in2": {
+            "format": "int32",
+            "frac": 0,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          },
+          "out1": {
+            "format": "uint8",
+            "frac": 8,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          }
+        },
+        "parallelism": {
+          "cas_num": 4,
+          "cas_length": 1,
+          "contract": "outer"
+        },
+        "io_views": {
+          "cached_qk_raw": {
+            "logical": [
+              4,
+              48
+            ],
+            "full": [
+              4,
+              48
+            ],
+            "tile": [
+              1,
+              48
+            ],
+            "tile_raw": [
+              1,
+              48
+            ],
+            "perm": null,
+            "microtile": null,
+            "origin": null
+          },
+          "cached_qk_descriptor": {
+            "logical": [
+              4,
+              4
+            ],
+            "full": [
+              4,
+              4
+            ],
+            "tile": [
+              1,
+              4
+            ],
+            "tile_raw": [
+              1,
+              4
+            ],
+            "perm": null,
+            "microtile": null,
+            "origin": null
+          },
+          "masked_softmax_raw": {
+            "logical": [
+              4,
+              48
+            ],
+            "full": [
+              4,
+              48
+            ],
+            "tile": [
+              1,
+              48
+            ],
+            "tile_raw": [
+              1,
+              48
+            ],
+            "perm": null,
+            "microtile": null,
+            "origin": null
+          }
+        },
+        "bias_codes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exp_lut": [
+          32768,
+          30783,
+          28918,
+          27166,
+          25520,
+          23974,
+          22521,
+          21157,
+          19875,
+          18671,
+          17539,
+          16477,
+          15479,
+          14541,
+          13660,
+          12832,
+          12055,
+          11324,
+          10638,
+          9994,
+          9388,
+          8819,
+          8285,
+          7783,
+          7312,
+          6869,
+          6452,
+          6061,
+          5694,
+          5349,
+          5025,
+          4721,
+          4435,
+          4166,
+          3914,
+          3676,
+          3454,
+          3244,
+          3048,
+          2863,
+          2690,
+          2527,
+          2374,
+          2230,
+          2095,
+          1968,
+          1849,
+          1737,
+          1631,
+          1533,
+          1440,
+          1352,
+          1271,
+          1194,
+          1121,
+          1053,
+          990,
+          930,
+          873,
+          820,
+          771,
+          724,
+          680,
+          639,
+          600,
+          564,
+          530,
+          498,
+          467,
+          439,
+          412,
+          387,
+          364,
+          342,
+          321,
+          302,
+          283,
+          266,
+          250,
+          235,
+          221,
+          207,
+          195,
+          183,
+          172,
+          162,
+          152,
+          143,
+          134,
+          126,
+          118,
+          111,
+          104,
+          98,
+          92,
+          86,
+          81,
+          76,
+          72,
+          67,
+          63,
+          59,
+          56,
+          52,
+          49,
+          46,
+          43,
+          41,
+          38,
+          36,
+          34,
+          32,
+          30,
+          28,
+          26,
+          25,
+          23,
+          22,
+          21,
+          19,
+          18,
+          17,
+          16,
+          15,
+          14,
+          13,
+          12,
+          12,
+          11,
+          10,
+          10,
+          9,
+          9,
+          8,
+          8,
+          7,
+          7,
+          6,
+          6,
+          6,
+          5,
+          5,
+          5,
+          4,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "alternating_horizontal": false,
+        "shared_prefix": false
+      }
+    },
+    {
+      "node": "cached_value_product_aie",
+      "op_type": "cached_value_product",
+      "variant_id": "cached_value_product.i8.groups2.v1",
+      "inputs": [
+        {
+          "tensor": "qkv_q",
+          "role": "qkv",
+          "shared_memory": false
+        },
+        {
+          "tensor": "masked_softmax_raw",
+          "role": "probabilities",
+          "shared_memory": false
+        },
+        {
+          "tensor": "cached_qk_descriptor",
+          "role": "descriptor",
+          "shared_memory": false
+        }
+      ],
+      "outputs": [
+        "cached_value_product_out"
+      ],
+      "ports": {
+        "inputs": {
+          "qkv_q": {
+            "group": "in1",
+            "count": 4,
+            "kind": "buffer",
+            "endpoints": [
+              [
+                "kk[0].in[0]"
+              ],
+              [
+                "kk[1].in[0]"
+              ],
+              [
+                "kk[2].in[0]"
+              ],
+              [
+                "kk[3].in[0]"
+              ]
+            ]
+          },
+          "masked_softmax_raw": {
+            "group": "in2",
+            "count": 4,
+            "kind": "buffer",
+            "endpoints": [
+              [
+                "kk[0].in[1]"
+              ],
+              [
+                "kk[1].in[1]"
+              ],
+              [
+                "kk[2].in[1]"
+              ],
+              [
+                "kk[3].in[1]"
+              ]
+            ]
+          },
+          "cached_qk_descriptor": {
+            "group": "in3",
+            "count": 4,
+            "kind": "buffer",
+            "endpoints": [
+              [
+                "kk[0].in[2]"
+              ],
+              [
+                "kk[1].in[2]"
+              ],
+              [
+                "kk[2].in[2]"
+              ],
+              [
+                "kk[3].in[2]"
+              ]
+            ]
+          }
+        },
+        "outputs": {
+          "cached_value_product_out": {
+            "group": "out1",
+            "count": 4,
+            "kind": "buffer",
+            "endpoints": [
+              [
+                "kk[0].out[0]"
+              ],
+              [
+                "kk[1].out[0]"
+              ],
+              [
+                "kk[2].out[0]"
+              ],
+              [
+                "kk[3].out[0]"
+              ]
+            ]
+          }
+        }
+      },
+      "io_route": {
+        "inputs": {
+          "qkv_q": "auto",
+          "masked_softmax_raw": "auto",
+          "cached_qk_descriptor": "auto"
+        },
+        "outputs": {
+          "cached_value_product_out": "auto"
+        }
+      },
+      "port_views": {
+        "qkv_q": {
+          "logical": [
+            4,
+            3072
+          ],
+          "full": [
+            4,
+            3072
+          ],
+          "tile": [
+            1,
+            3072
+          ],
+          "tile_raw": [
+            1,
+            3072
+          ],
+          "perm": null,
+          "microtile": null,
+          "origin": null
+        },
+        "masked_softmax_raw": {
+          "logical": [
+            4,
+            48
+          ],
+          "full": [
+            4,
+            48
+          ],
+          "tile": [
+            1,
+            48
+          ],
+          "tile_raw": [
+            1,
+            48
+          ],
+          "perm": null,
+          "microtile": null,
+          "origin": null
+        },
+        "cached_qk_descriptor": {
+          "logical": [
+            4,
+            4
+          ],
+          "full": [
+            4,
+            4
+          ],
+          "tile": [
+            1,
+            4
+          ],
+          "tile_raw": [
+            1,
+            4
+          ],
+          "perm": null,
+          "microtile": null,
+          "origin": null
+        },
+        "cached_value_product_out": {
+          "logical": [
+            4,
+            1024
+          ],
+          "full": [
+            4,
+            1024
+          ],
+          "tile": [
+            1,
+            1024
+          ],
+          "tile_raw": [
+            1,
+            1024
+          ],
+          "perm": null,
+          "microtile": null,
+          "origin": null
+        }
+      },
+      "graph_header": "cached_value_product_graph.h",
+      "graph_name": "cached_value_product_graph",
+      "param_template": "cached_value_product",
+      "config": {
+        "precision": {
+          "in1": {
+            "format": "int8",
+            "frac": 4,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          },
+          "in2": {
+            "format": "uint8",
+            "frac": 8,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          },
+          "in3": {
+            "format": "int32",
+            "frac": 0,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          },
+          "out1": {
+            "format": "int8",
+            "frac": 4,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          }
+        },
+        "parallelism": {
+          "cas_num": 4,
+          "cas_length": 1,
+          "contract": "outer"
+        },
+        "io_views": {
+          "qkv_q": {
+            "logical": [
+              4,
+              3072
+            ],
+            "full": [
+              4,
+              3072
+            ],
+            "tile": [
+              1,
+              3072
+            ],
+            "tile_raw": [
+              1,
+              3072
+            ],
+            "perm": null,
+            "microtile": null,
+            "origin": null
+          },
+          "masked_softmax_raw": {
+            "logical": [
+              4,
+              48
+            ],
+            "full": [
+              4,
+              48
+            ],
+            "tile": [
+              1,
+              48
+            ],
+            "tile_raw": [
+              1,
+              48
+            ],
+            "perm": null,
+            "microtile": null,
+            "origin": null
+          },
+          "cached_qk_descriptor": {
+            "logical": [
+              4,
+              4
+            ],
+            "full": [
+              4,
+              4
+            ],
+            "tile": [
+              1,
+              4
+            ],
+            "tile_raw": [
+              1,
+              4
+            ],
+            "perm": null,
+            "microtile": null,
+            "origin": null
+          },
+          "cached_value_product_out": {
+            "logical": [
+              4,
+              1024
+            ],
+            "full": [
+              4,
+              1024
+            ],
+            "tile": [
+              1,
+              1024
+            ],
+            "tile_raw": [
+              1,
+              1024
+            ],
+            "perm": null,
+            "microtile": null,
+            "origin": null
+          }
+        },
+        "bias_codes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "exp_lut": [
+          32768,
+          30783,
+          28918,
+          27166,
+          25520,
+          23974,
+          22521,
+          21157,
+          19875,
+          18671,
+          17539,
+          16477,
+          15479,
+          14541,
+          13660,
+          12832,
+          12055,
+          11324,
+          10638,
+          9994,
+          9388,
+          8819,
+          8285,
+          7783,
+          7312,
+          6869,
+          6452,
+          6061,
+          5694,
+          5349,
+          5025,
+          4721,
+          4435,
+          4166,
+          3914,
+          3676,
+          3454,
+          3244,
+          3048,
+          2863,
+          2690,
+          2527,
+          2374,
+          2230,
+          2095,
+          1968,
+          1849,
+          1737,
+          1631,
+          1533,
+          1440,
+          1352,
+          1271,
+          1194,
+          1121,
+          1053,
+          990,
+          930,
+          873,
+          820,
+          771,
+          724,
+          680,
+          639,
+          600,
+          564,
+          530,
+          498,
+          467,
+          439,
+          412,
+          387,
+          364,
+          342,
+          321,
+          302,
+          283,
+          266,
+          250,
+          235,
+          221,
+          207,
+          195,
+          183,
+          172,
+          162,
+          152,
+          143,
+          134,
+          126,
+          118,
+          111,
+          104,
+          98,
+          92,
+          86,
+          81,
+          76,
+          72,
+          67,
+          63,
+          59,
+          56,
+          52,
+          49,
+          46,
+          43,
+          41,
+          38,
+          36,
+          34,
+          32,
+          30,
+          28,
+          26,
+          25,
+          23,
+          22,
+          21,
+          19,
+          18,
+          17,
+          16,
+          15,
+          14,
+          13,
+          12,
+          12,
+          11,
+          10,
+          10,
+          9,
+          9,
+          8,
+          8,
+          7,
+          7,
+          6,
+          6,
+          6,
+          5,
+          5,
+          5,
+          4,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "alternating_horizontal": false,
+        "shared_prefix": true
+      }
+    }
+  ],
+  "execution_values": [
+    {
+      "name": "qkv_q",
+      "producer": null,
+      "view": null
+    },
+    {
+      "name": "control",
+      "producer": null,
+      "view": null
+    },
+    {
+      "name": "cached_qk_raw",
+      "producer": "cached_qk_aie",
+      "view": null
+    },
+    {
+      "name": "cached_qk_descriptor",
+      "producer": "cached_qk_aie",
+      "view": null
+    },
+    {
+      "name": "masked_softmax_raw",
+      "producer": "masked_softmax_aie",
+      "view": null
+    },
+    {
+      "name": "cached_value_product_out",
+      "producer": "cached_value_product_aie",
+      "view": null
+    }
+  ],
+  "physical": {
+    "placements": {
+      "cached_qk_aie": {
+        "col": 5,
+        "row": 0,
+        "width": 1,
+        "height": 4,
+        "buffers": [
+          [
+            4,
+            0,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            5,
+            0,
+            [
+              1
+            ]
+          ],
+          [
+            5,
+            0,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            5,
+            0,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            4,
+            1,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            5,
+            1,
+            [
+              1
+            ]
+          ],
+          [
+            5,
+            1,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            5,
+            1,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            4,
+            2,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            5,
+            2,
+            [
+              1
+            ]
+          ],
+          [
+            5,
+            2,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            5,
+            2,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            4,
+            3,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            5,
+            3,
+            [
+              1
+            ]
+          ],
+          [
+            5,
+            3,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            5,
+            3,
+            [
+              0,
+              3
+            ]
+          ]
+        ]
+      },
+      "masked_softmax_aie": {
+        "col": 6,
+        "row": 0,
+        "width": 1,
+        "height": 4,
+        "buffers": [
+          [
+            5,
+            0,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            6,
+            0,
+            [
+              1
+            ]
+          ],
+          [
+            6,
+            0,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            5,
+            1,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            6,
+            1,
+            [
+              1
+            ]
+          ],
+          [
+            6,
+            1,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            5,
+            2,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            6,
+            2,
+            [
+              1
+            ]
+          ],
+          [
+            6,
+            2,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            5,
+            3,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            6,
+            3,
+            [
+              1
+            ]
+          ],
+          [
+            6,
+            3,
+            [
+              0,
+              3
+            ]
+          ]
+        ]
+      },
+      "cached_value_product_aie": {
+        "col": 5,
+        "row": 4,
+        "width": 1,
+        "height": 4,
+        "buffers": [
+          [
+            4,
+            4,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            4,
+            4,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            5,
+            4,
+            [
+              1
+            ]
+          ],
+          [
+            5,
+            4,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            4,
+            5,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            4,
+            5,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            5,
+            5,
+            [
+              1
+            ]
+          ],
+          [
+            5,
+            5,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            4,
+            6,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            4,
+            6,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            5,
+            6,
+            [
+              1
+            ]
+          ],
+          [
+            5,
+            6,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            4,
+            7,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            4,
+            7,
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            5,
+            7,
+            [
+              1
+            ]
+          ],
+          [
+            5,
+            7,
+            [
+              0,
+              3
+            ]
+          ]
+        ]
+      }
+    },
+    "plan": {
+      "buffers": [],
+      "direct_edges": [
+        {
+          "source": "ifm[0]",
+          "target": "cached_qk_aie.in1[0]",
+          "tensor": "qkv_q"
+        },
+        {
+          "source": "ifm[1]",
+          "target": "cached_qk_aie.in1[1]",
+          "tensor": "qkv_q"
+        },
+        {
+          "source": "ifm[2]",
+          "target": "cached_qk_aie.in1[2]",
+          "tensor": "qkv_q"
+        },
+        {
+          "source": "ifm[3]",
+          "target": "cached_qk_aie.in1[3]",
+          "tensor": "qkv_q"
+        },
+        {
+          "source": "ifm[4]",
+          "target": "cached_value_product_aie.in1[0]",
+          "tensor": "qkv_q"
+        },
+        {
+          "source": "ifm[5]",
+          "target": "cached_value_product_aie.in1[1]",
+          "tensor": "qkv_q"
+        },
+        {
+          "source": "ifm[6]",
+          "target": "cached_value_product_aie.in1[2]",
+          "tensor": "qkv_q"
+        },
+        {
+          "source": "ifm[7]",
+          "target": "cached_value_product_aie.in1[3]",
+          "tensor": "qkv_q"
+        },
+        {
+          "source": "ifm[8]",
+          "target": "cached_qk_aie.in2[0]",
+          "tensor": "control"
+        },
+        {
+          "source": "ifm[9]",
+          "target": "cached_qk_aie.in2[1]",
+          "tensor": "control"
+        },
+        {
+          "source": "ifm[10]",
+          "target": "cached_qk_aie.in2[2]",
+          "tensor": "control"
+        },
+        {
+          "source": "ifm[11]",
+          "target": "cached_qk_aie.in2[3]",
+          "tensor": "control"
+        },
+        {
+          "source": "cached_qk_aie.out1[0]",
+          "target": "masked_softmax_aie.in1[0]",
+          "tensor": "cached_qk_raw",
+          "realization": "shared_memory"
+        },
+        {
+          "source": "cached_qk_aie.out1[1]",
+          "target": "masked_softmax_aie.in1[1]",
+          "tensor": "cached_qk_raw",
+          "realization": "shared_memory"
+        },
+        {
+          "source": "cached_qk_aie.out1[2]",
+          "target": "masked_softmax_aie.in1[2]",
+          "tensor": "cached_qk_raw",
+          "realization": "shared_memory"
+        },
+        {
+          "source": "cached_qk_aie.out1[3]",
+          "target": "masked_softmax_aie.in1[3]",
+          "tensor": "cached_qk_raw",
+          "realization": "shared_memory"
+        },
+        {
+          "source": "cached_qk_aie.out2[0]",
+          "target": "masked_softmax_aie.in2[0]",
+          "tensor": "cached_qk_descriptor",
+          "realization": "dma"
+        },
+        {
+          "source": "cached_qk_aie.out2[1]",
+          "target": "masked_softmax_aie.in2[1]",
+          "tensor": "cached_qk_descriptor",
+          "realization": "dma"
+        },
+        {
+          "source": "cached_qk_aie.out2[2]",
+          "target": "masked_softmax_aie.in2[2]",
+          "tensor": "cached_qk_descriptor",
+          "realization": "dma"
+        },
+        {
+          "source": "cached_qk_aie.out2[3]",
+          "target": "masked_softmax_aie.in2[3]",
+          "tensor": "cached_qk_descriptor",
+          "realization": "dma"
+        },
+        {
+          "source": "masked_softmax_aie.out1[0]",
+          "target": "cached_value_product_aie.in2[0]",
+          "tensor": "masked_softmax_raw",
+          "realization": "dma"
+        },
+        {
+          "source": "masked_softmax_aie.out1[1]",
+          "target": "cached_value_product_aie.in2[1]",
+          "tensor": "masked_softmax_raw",
+          "realization": "dma"
+        },
+        {
+          "source": "masked_softmax_aie.out1[2]",
+          "target": "cached_value_product_aie.in2[2]",
+          "tensor": "masked_softmax_raw",
+          "realization": "dma"
+        },
+        {
+          "source": "masked_softmax_aie.out1[3]",
+          "target": "cached_value_product_aie.in2[3]",
+          "tensor": "masked_softmax_raw",
+          "realization": "dma"
+        },
+        {
+          "source": "cached_qk_aie.out2[0]",
+          "target": "cached_value_product_aie.in3[0]",
+          "tensor": "cached_qk_descriptor",
+          "realization": "dma"
+        },
+        {
+          "source": "cached_qk_aie.out2[1]",
+          "target": "cached_value_product_aie.in3[1]",
+          "tensor": "cached_qk_descriptor",
+          "realization": "dma"
+        },
+        {
+          "source": "cached_qk_aie.out2[2]",
+          "target": "cached_value_product_aie.in3[2]",
+          "tensor": "cached_qk_descriptor",
+          "realization": "dma"
+        },
+        {
+          "source": "cached_qk_aie.out2[3]",
+          "target": "cached_value_product_aie.in3[3]",
+          "tensor": "cached_qk_descriptor",
+          "realization": "dma"
+        },
+        {
+          "source": "cached_value_product_aie.out1[0]",
+          "target": "ofm[0]",
+          "tensor": "cached_value_product_out"
+        },
+        {
+          "source": "cached_value_product_aie.out1[1]",
+          "target": "ofm[1]",
+          "tensor": "cached_value_product_out"
+        },
+        {
+          "source": "cached_value_product_aie.out1[2]",
+          "target": "ofm[2]",
+          "tensor": "cached_value_product_out"
+        },
+        {
+          "source": "cached_value_product_aie.out1[3]",
+          "target": "ofm[3]",
+          "tensor": "cached_value_product_out"
+        }
+      ],
+      "merges": [],
+      "io_ports": [
+        {
+          "direction": "input",
+          "port": 0,
+          "tensor": "qkv_q",
+          "endpoint": "cached_qk_aie.in1[0]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              3072,
+              1
+            ],
+            "tiling_dimension": [
+              3072,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 3072,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_tiling_dimension": [
+              3072,
+              1
+            ]
+          },
+          "staging": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              3072,
+              4
+            ],
+            "tiling_dimension": [
+              3072,
+              1
+            ],
+            "io_tiling_dimension": [
+              3072,
+              1
+            ],
+            "io_boundary_dimension": [
+              3072,
+              4
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "logical_origin": [
+              0,
+              0
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1
+          },
+          "dtype": {
+            "format": "int8",
+            "frac": 4,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          }
+        },
+        {
+          "direction": "input",
+          "port": 1,
+          "tensor": "qkv_q",
+          "endpoint": "cached_qk_aie.in1[1]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              3072,
+              1
+            ],
+            "tiling_dimension": [
+              3072,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 3072,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_tiling_dimension": [
+              3072,
+              1
+            ]
+          },
+          "staging": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              3072,
+              4
+            ],
+            "tiling_dimension": [
+              3072,
+              1
+            ],
+            "io_tiling_dimension": [
+              3072,
+              1
+            ],
+            "io_boundary_dimension": [
+              3072,
+              4
+            ],
+            "offset": [
+              0,
+              1
+            ],
+            "logical_origin": [
+              0,
+              1
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1
+          },
+          "dtype": {
+            "format": "int8",
+            "frac": 4,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          }
+        },
+        {
+          "direction": "input",
+          "port": 2,
+          "tensor": "qkv_q",
+          "endpoint": "cached_qk_aie.in1[2]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              3072,
+              1
+            ],
+            "tiling_dimension": [
+              3072,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 3072,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_tiling_dimension": [
+              3072,
+              1
+            ]
+          },
+          "staging": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              3072,
+              4
+            ],
+            "tiling_dimension": [
+              3072,
+              1
+            ],
+            "io_tiling_dimension": [
+              3072,
+              1
+            ],
+            "io_boundary_dimension": [
+              3072,
+              4
+            ],
+            "offset": [
+              0,
+              2
+            ],
+            "logical_origin": [
+              0,
+              2
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1
+          },
+          "dtype": {
+            "format": "int8",
+            "frac": 4,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          }
+        },
+        {
+          "direction": "input",
+          "port": 3,
+          "tensor": "qkv_q",
+          "endpoint": "cached_qk_aie.in1[3]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              3072,
+              1
+            ],
+            "tiling_dimension": [
+              3072,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 3072,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_tiling_dimension": [
+              3072,
+              1
+            ]
+          },
+          "staging": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              3072,
+              4
+            ],
+            "tiling_dimension": [
+              3072,
+              1
+            ],
+            "io_tiling_dimension": [
+              3072,
+              1
+            ],
+            "io_boundary_dimension": [
+              3072,
+              4
+            ],
+            "offset": [
+              0,
+              3
+            ],
+            "logical_origin": [
+              0,
+              3
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1
+          },
+          "dtype": {
+            "format": "int8",
+            "frac": 4,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          }
+        },
+        {
+          "direction": "input",
+          "port": 4,
+          "tensor": "qkv_q",
+          "endpoint": "cached_value_product_aie.in1[0]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              3072,
+              1
+            ],
+            "tiling_dimension": [
+              3072,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 3072,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_tiling_dimension": [
+              3072,
+              1
+            ]
+          },
+          "staging": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              3072,
+              4
+            ],
+            "tiling_dimension": [
+              3072,
+              1
+            ],
+            "io_tiling_dimension": [
+              3072,
+              1
+            ],
+            "io_boundary_dimension": [
+              3072,
+              4
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "logical_origin": [
+              0,
+              0
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1
+          },
+          "dtype": {
+            "format": "int8",
+            "frac": 4,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          }
+        },
+        {
+          "direction": "input",
+          "port": 5,
+          "tensor": "qkv_q",
+          "endpoint": "cached_value_product_aie.in1[1]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              3072,
+              1
+            ],
+            "tiling_dimension": [
+              3072,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 3072,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_tiling_dimension": [
+              3072,
+              1
+            ]
+          },
+          "staging": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              3072,
+              4
+            ],
+            "tiling_dimension": [
+              3072,
+              1
+            ],
+            "io_tiling_dimension": [
+              3072,
+              1
+            ],
+            "io_boundary_dimension": [
+              3072,
+              4
+            ],
+            "offset": [
+              0,
+              1
+            ],
+            "logical_origin": [
+              0,
+              1
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1
+          },
+          "dtype": {
+            "format": "int8",
+            "frac": 4,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          }
+        },
+        {
+          "direction": "input",
+          "port": 6,
+          "tensor": "qkv_q",
+          "endpoint": "cached_value_product_aie.in1[2]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              3072,
+              1
+            ],
+            "tiling_dimension": [
+              3072,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 3072,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_tiling_dimension": [
+              3072,
+              1
+            ]
+          },
+          "staging": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              3072,
+              4
+            ],
+            "tiling_dimension": [
+              3072,
+              1
+            ],
+            "io_tiling_dimension": [
+              3072,
+              1
+            ],
+            "io_boundary_dimension": [
+              3072,
+              4
+            ],
+            "offset": [
+              0,
+              2
+            ],
+            "logical_origin": [
+              0,
+              2
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1
+          },
+          "dtype": {
+            "format": "int8",
+            "frac": 4,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          }
+        },
+        {
+          "direction": "input",
+          "port": 7,
+          "tensor": "qkv_q",
+          "endpoint": "cached_value_product_aie.in1[3]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              3072,
+              1
+            ],
+            "tiling_dimension": [
+              3072,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 3072,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_tiling_dimension": [
+              3072,
+              1
+            ]
+          },
+          "staging": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              3072,
+              4
+            ],
+            "tiling_dimension": [
+              3072,
+              1
+            ],
+            "io_tiling_dimension": [
+              3072,
+              1
+            ],
+            "io_boundary_dimension": [
+              3072,
+              4
+            ],
+            "offset": [
+              0,
+              3
+            ],
+            "logical_origin": [
+              0,
+              3
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1
+          },
+          "dtype": {
+            "format": "int8",
+            "frac": 4,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          }
+        },
+        {
+          "direction": "input",
+          "port": 8,
+          "tensor": "control",
+          "endpoint": "cached_qk_aie.in2[0]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              2,
+              1
+            ],
+            "tiling_dimension": [
+              2,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 2,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "boundary_dimension": [
+              2,
+              1
+            ],
+            "io_boundary_dimension": [
+              2,
+              1
+            ],
+            "io_tiling_dimension": [
+              2,
+              1
+            ]
+          },
+          "staging": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              2,
+              4
+            ],
+            "tiling_dimension": [
+              2,
+              1
+            ],
+            "io_tiling_dimension": [
+              2,
+              1
+            ],
+            "io_boundary_dimension": [
+              2,
+              4
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "logical_origin": [
+              0,
+              0
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1
+          },
+          "dtype": {
+            "format": "int32",
+            "frac": 0,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          }
+        },
+        {
+          "direction": "input",
+          "port": 9,
+          "tensor": "control",
+          "endpoint": "cached_qk_aie.in2[1]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              2,
+              1
+            ],
+            "tiling_dimension": [
+              2,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 2,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "boundary_dimension": [
+              2,
+              1
+            ],
+            "io_boundary_dimension": [
+              2,
+              1
+            ],
+            "io_tiling_dimension": [
+              2,
+              1
+            ]
+          },
+          "staging": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              2,
+              4
+            ],
+            "tiling_dimension": [
+              2,
+              1
+            ],
+            "io_tiling_dimension": [
+              2,
+              1
+            ],
+            "io_boundary_dimension": [
+              2,
+              4
+            ],
+            "offset": [
+              0,
+              1
+            ],
+            "logical_origin": [
+              0,
+              1
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1
+          },
+          "dtype": {
+            "format": "int32",
+            "frac": 0,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          }
+        },
+        {
+          "direction": "input",
+          "port": 10,
+          "tensor": "control",
+          "endpoint": "cached_qk_aie.in2[2]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              2,
+              1
+            ],
+            "tiling_dimension": [
+              2,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 2,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "boundary_dimension": [
+              2,
+              1
+            ],
+            "io_boundary_dimension": [
+              2,
+              1
+            ],
+            "io_tiling_dimension": [
+              2,
+              1
+            ]
+          },
+          "staging": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              2,
+              4
+            ],
+            "tiling_dimension": [
+              2,
+              1
+            ],
+            "io_tiling_dimension": [
+              2,
+              1
+            ],
+            "io_boundary_dimension": [
+              2,
+              4
+            ],
+            "offset": [
+              0,
+              2
+            ],
+            "logical_origin": [
+              0,
+              2
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1
+          },
+          "dtype": {
+            "format": "int32",
+            "frac": 0,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          }
+        },
+        {
+          "direction": "input",
+          "port": 11,
+          "tensor": "control",
+          "endpoint": "cached_qk_aie.in2[3]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              2,
+              1
+            ],
+            "tiling_dimension": [
+              2,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 2,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "boundary_dimension": [
+              2,
+              1
+            ],
+            "io_boundary_dimension": [
+              2,
+              1
+            ],
+            "io_tiling_dimension": [
+              2,
+              1
+            ]
+          },
+          "staging": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              2,
+              4
+            ],
+            "tiling_dimension": [
+              2,
+              1
+            ],
+            "io_tiling_dimension": [
+              2,
+              1
+            ],
+            "io_boundary_dimension": [
+              2,
+              4
+            ],
+            "offset": [
+              0,
+              3
+            ],
+            "logical_origin": [
+              0,
+              3
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1
+          },
+          "dtype": {
+            "format": "int32",
+            "frac": 0,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          }
+        },
+        {
+          "direction": "output",
+          "port": 0,
+          "tensor": "cached_value_product_out",
+          "endpoint": "cached_value_product_aie.out1[0]",
+          "descriptor": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              1024,
+              1
+            ],
+            "tiling_dimension": [
+              1024,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 1024,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              1024,
+              1
+            ],
+            "io_tiling_dimension": [
+              1024,
+              1
+            ]
+          },
+          "staging": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              1024,
+              4
+            ],
+            "tiling_dimension": [
+              1024,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 1024,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              1024,
+              4
+            ],
+            "io_tiling_dimension": [
+              1024,
+              1
+            ]
+          },
+          "dtype": {
+            "format": "int8",
+            "frac": 4,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          }
+        },
+        {
+          "direction": "output",
+          "port": 1,
+          "tensor": "cached_value_product_out",
+          "endpoint": "cached_value_product_aie.out1[1]",
+          "descriptor": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              1024,
+              1
+            ],
+            "tiling_dimension": [
+              1024,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 1024,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              1024,
+              1
+            ],
+            "io_tiling_dimension": [
+              1024,
+              1
+            ]
+          },
+          "staging": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              1024,
+              4
+            ],
+            "tiling_dimension": [
+              1024,
+              1
+            ],
+            "offset": [
+              0,
+              1
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 1024,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              1
+            ],
+            "io_boundary_dimension": [
+              1024,
+              4
+            ],
+            "io_tiling_dimension": [
+              1024,
+              1
+            ]
+          },
+          "dtype": {
+            "format": "int8",
+            "frac": 4,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          }
+        },
+        {
+          "direction": "output",
+          "port": 2,
+          "tensor": "cached_value_product_out",
+          "endpoint": "cached_value_product_aie.out1[2]",
+          "descriptor": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              1024,
+              1
+            ],
+            "tiling_dimension": [
+              1024,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 1024,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              1024,
+              1
+            ],
+            "io_tiling_dimension": [
+              1024,
+              1
+            ]
+          },
+          "staging": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              1024,
+              4
+            ],
+            "tiling_dimension": [
+              1024,
+              1
+            ],
+            "offset": [
+              0,
+              2
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 1024,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              2
+            ],
+            "io_boundary_dimension": [
+              1024,
+              4
+            ],
+            "io_tiling_dimension": [
+              1024,
+              1
+            ]
+          },
+          "dtype": {
+            "format": "int8",
+            "frac": 4,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          }
+        },
+        {
+          "direction": "output",
+          "port": 3,
+          "tensor": "cached_value_product_out",
+          "endpoint": "cached_value_product_aie.out1[3]",
+          "descriptor": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              1024,
+              1
+            ],
+            "tiling_dimension": [
+              1024,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 1024,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              1024,
+              1
+            ],
+            "io_tiling_dimension": [
+              1024,
+              1
+            ]
+          },
+          "staging": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              1024,
+              4
+            ],
+            "tiling_dimension": [
+              1024,
+              1
+            ],
+            "offset": [
+              0,
+              3
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 1024,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              3
+            ],
+            "io_boundary_dimension": [
+              1024,
+              4
+            ],
+            "io_tiling_dimension": [
+              1024,
+              1
+            ]
+          },
+          "dtype": {
+            "format": "int8",
+            "frac": 4,
+            "rounding": "RND_CONV",
+            "saturation": "SAT"
+          }
+        }
+      ],
+      "kernel_read_accesses": [
+        {
+          "endpoint": "cached_value_product_aie.kk[0].out[0]",
+          "descriptor": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              1024,
+              1
+            ],
+            "tiling_dimension": [
+              1024,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 1024,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              1024,
+              1
+            ],
+            "io_tiling_dimension": [
+              1024,
+              1
+            ]
+          }
+        },
+        {
+          "endpoint": "cached_value_product_aie.kk[1].out[0]",
+          "descriptor": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              1024,
+              1
+            ],
+            "tiling_dimension": [
+              1024,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 1024,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              1024,
+              1
+            ],
+            "io_tiling_dimension": [
+              1024,
+              1
+            ]
+          }
+        },
+        {
+          "endpoint": "cached_value_product_aie.kk[2].out[0]",
+          "descriptor": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              1024,
+              1
+            ],
+            "tiling_dimension": [
+              1024,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 1024,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              1024,
+              1
+            ],
+            "io_tiling_dimension": [
+              1024,
+              1
+            ]
+          }
+        },
+        {
+          "endpoint": "cached_value_product_aie.kk[3].out[0]",
+          "descriptor": {
+            "access": "write",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              1024,
+              1
+            ],
+            "tiling_dimension": [
+              1024,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 1024,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "io_boundary_dimension": [
+              1024,
+              1
+            ],
+            "io_tiling_dimension": [
+              1024,
+              1
+            ]
+          }
+        }
+      ],
+      "kernel_write_accesses": [
+        {
+          "endpoint": "cached_qk_aie.kk[0].in[0]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              3072,
+              1
+            ],
+            "tiling_dimension": [
+              3072,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 3072,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_tiling_dimension": [
+              3072,
+              1
+            ]
+          }
+        },
+        {
+          "endpoint": "cached_qk_aie.kk[1].in[0]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              3072,
+              1
+            ],
+            "tiling_dimension": [
+              3072,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 3072,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_tiling_dimension": [
+              3072,
+              1
+            ]
+          }
+        },
+        {
+          "endpoint": "cached_qk_aie.kk[2].in[0]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              3072,
+              1
+            ],
+            "tiling_dimension": [
+              3072,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 3072,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_tiling_dimension": [
+              3072,
+              1
+            ]
+          }
+        },
+        {
+          "endpoint": "cached_qk_aie.kk[3].in[0]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              3072,
+              1
+            ],
+            "tiling_dimension": [
+              3072,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 3072,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_tiling_dimension": [
+              3072,
+              1
+            ]
+          }
+        },
+        {
+          "endpoint": "cached_value_product_aie.kk[0].in[0]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              3072,
+              1
+            ],
+            "tiling_dimension": [
+              3072,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 3072,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_tiling_dimension": [
+              3072,
+              1
+            ]
+          }
+        },
+        {
+          "endpoint": "cached_value_product_aie.kk[1].in[0]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              3072,
+              1
+            ],
+            "tiling_dimension": [
+              3072,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 3072,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_tiling_dimension": [
+              3072,
+              1
+            ]
+          }
+        },
+        {
+          "endpoint": "cached_value_product_aie.kk[2].in[0]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              3072,
+              1
+            ],
+            "tiling_dimension": [
+              3072,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 3072,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_tiling_dimension": [
+              3072,
+              1
+            ]
+          }
+        },
+        {
+          "endpoint": "cached_value_product_aie.kk[3].in[0]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              3072,
+              1
+            ],
+            "tiling_dimension": [
+              3072,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 3072,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_boundary_dimension": [
+              3072,
+              1
+            ],
+            "io_tiling_dimension": [
+              3072,
+              1
+            ]
+          }
+        },
+        {
+          "endpoint": "cached_qk_aie.kk[0].in[1]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              2,
+              1
+            ],
+            "tiling_dimension": [
+              2,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 2,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "boundary_dimension": [
+              2,
+              1
+            ],
+            "io_boundary_dimension": [
+              2,
+              1
+            ],
+            "io_tiling_dimension": [
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "endpoint": "cached_qk_aie.kk[1].in[1]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              2,
+              1
+            ],
+            "tiling_dimension": [
+              2,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 2,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "boundary_dimension": [
+              2,
+              1
+            ],
+            "io_boundary_dimension": [
+              2,
+              1
+            ],
+            "io_tiling_dimension": [
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "endpoint": "cached_qk_aie.kk[2].in[1]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              2,
+              1
+            ],
+            "tiling_dimension": [
+              2,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 2,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "boundary_dimension": [
+              2,
+              1
+            ],
+            "io_boundary_dimension": [
+              2,
+              1
+            ],
+            "io_tiling_dimension": [
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "endpoint": "cached_qk_aie.kk[3].in[1]",
+          "descriptor": {
+            "access": "read",
+            "storage_layout": "linear",
+            "buffer_dimension": [
+              2,
+              1
+            ],
+            "tiling_dimension": [
+              2,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "tile_traversal": [
+              {
+                "dimension": 1,
+                "stride": 1,
+                "wrap": 1
+              },
+              {
+                "dimension": 0,
+                "stride": 2,
+                "wrap": 1
+              }
+            ],
+            "slice_dimension": 1,
+            "inner_dimension": 0,
+            "outer_dimension": 1,
+            "logical_origin": [
+              0,
+              0
+            ],
+            "boundary_dimension": [
+              2,
+              1
+            ],
+            "io_boundary_dimension": [
+              2,
+              1
+            ],
+            "io_tiling_dimension": [
+              2,
+              1
+            ]
+          }
+        }
+      ],
+      "graph_input_count": 12,
+      "graph_output_count": 4
+    },
+    "estimate": {
+      "latency": 1326,
+      "interval": 768,
+      "copies": 12,
+      "proven": true
+    }
+  },
+  "optimizer": {
+    "mode": "throughput",
+    "max_tiles": 16,
+    "tiles": 12,
+    "memtile_legs": 0,
+    "designs_tried": 1,
+    "proven": true,
+    "doubts": []
+  }
+}

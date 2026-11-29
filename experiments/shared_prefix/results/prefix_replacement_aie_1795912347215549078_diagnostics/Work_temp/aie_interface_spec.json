@@ -1,0 +1,454 @@
+{
+    "inputs": [
+        {
+            "type": "plio",
+            "dataFile": "data/ifm_c0.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ifm_0",
+            "direction": "input",
+            "index": 0,
+            "ports": [
+                {
+                    "portName": "in[0]",
+                    "qualifiedName": "dut.dut.cached_qk_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 3072,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ifm[0]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/ifm_c1.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ifm_1",
+            "direction": "input",
+            "index": 1,
+            "ports": [
+                {
+                    "portName": "in[0]",
+                    "qualifiedName": "dut.dut.cached_qk_aie.kk[1]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 3072,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ifm[1]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/ifm_c2.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ifm_2",
+            "direction": "input",
+            "index": 2,
+            "ports": [
+                {
+                    "portName": "in[0]",
+                    "qualifiedName": "dut.dut.cached_qk_aie.kk[2]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 3072,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ifm[2]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/ifm_c3.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ifm_3",
+            "direction": "input",
+            "index": 3,
+            "ports": [
+                {
+                    "portName": "in[0]",
+                    "qualifiedName": "dut.dut.cached_qk_aie.kk[3]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 3072,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ifm[3]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/ifm_c4.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ifm_4",
+            "direction": "input",
+            "index": 4,
+            "ports": [
+                {
+                    "portName": "in[0]",
+                    "qualifiedName": "dut.dut.cached_value_product_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 3072,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ifm[4]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/ifm_c5.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ifm_5",
+            "direction": "input",
+            "index": 5,
+            "ports": [
+                {
+                    "portName": "in[0]",
+                    "qualifiedName": "dut.dut.cached_value_product_aie.kk[1]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 3072,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ifm[5]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/ifm_c6.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ifm_6",
+            "direction": "input",
+            "index": 6,
+            "ports": [
+                {
+                    "portName": "in[0]",
+                    "qualifiedName": "dut.dut.cached_value_product_aie.kk[2]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 3072,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ifm[6]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/ifm_c7.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ifm_7",
+            "direction": "input",
+            "index": 7,
+            "ports": [
+                {
+                    "portName": "in[0]",
+                    "qualifiedName": "dut.dut.cached_value_product_aie.kk[3]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 3072,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ifm[7]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/ifm_c8.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ifm_8",
+            "direction": "input",
+            "index": 8,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.cached_qk_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 8,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ifm[8]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/ifm_c9.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ifm_9",
+            "direction": "input",
+            "index": 9,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.cached_qk_aie.kk[1]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 8,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ifm[9]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/ifm_c10.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ifm_10",
+            "direction": "input",
+            "index": 10,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.cached_qk_aie.kk[2]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 8,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ifm[10]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/ifm_c11.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ifm_11",
+            "direction": "input",
+            "index": 11,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.cached_qk_aie.kk[3]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 8,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ifm[11]"
+            ]
+        }
+    ],
+    "outputs": [
+        {
+            "type": "plio",
+            "dataFile": "data/y_p0.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ofm_0",
+            "direction": "output",
+            "index": 0,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "dut.dut.cached_value_product_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "out",
+                    "blockSize": 1024,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ofm[0]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/y_p1.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ofm_1",
+            "direction": "output",
+            "index": 1,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "dut.dut.cached_value_product_aie.kk[1]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "out",
+                    "blockSize": 1024,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ofm[1]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/y_p2.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ofm_2",
+            "direction": "output",
+            "index": 2,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "dut.dut.cached_value_product_aie.kk[2]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "out",
+                    "blockSize": 1024,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ofm[2]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/y_p3.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ofm_3",
+            "direction": "output",
+            "index": 3,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "dut.dut.cached_value_product_aie.kk[3]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "out",
+                    "blockSize": 1024,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ofm[3]"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,802 @@
+{
+  "NodeConstraints": {
+    "dut.dut.cached_qk_aie.kk[0]": {
+      "tile": {
+        "column": 5,
+        "row": 0,
+        "tile_type": "core"
+      },
+      "tile_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/cached_qk/cached_qk_graph.h",
+        "line": 15,
+        "column": 2
+      },
+      "reserved_memory": {
+        "column": 5,
+        "row": 0,
+        "bankId": 1
+      },
+      "reserved_memory_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/cached_qk/cached_qk_graph.h",
+        "line": 16,
+        "column": 2
+      }
+    },
+    "dut.dut.cached_qk_aie.kk[1]": {
+      "tile": {
+        "column": 5,
+        "row": 1,
+        "tile_type": "core"
+      },
+      "tile_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/cached_qk/cached_qk_graph.h",
+        "line": 15,
+        "column": 2
+      },
+      "reserved_memory": {
+        "column": 5,
+        "row": 1,
+        "bankId": 1
+      },
+      "reserved_memory_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/cached_qk/cached_qk_graph.h",
+        "line": 16,
+        "column": 2
+      }
+    },
+    "dut.dut.cached_qk_aie.kk[2]": {
+      "tile": {
+        "column": 5,
+        "row": 2,
+        "tile_type": "core"
+      },
+      "tile_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/cached_qk/cached_qk_graph.h",
+        "line": 15,
+        "column": 2
+      },
+      "reserved_memory": {
+        "column": 5,
+        "row": 2,
+        "bankId": 1
+      },
+      "reserved_memory_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/cached_qk/cached_qk_graph.h",
+        "line": 16,
+        "column": 2
+      }
+    },
+    "dut.dut.cached_qk_aie.kk[3]": {
+      "tile": {
+        "column": 5,
+        "row": 3,
+        "tile_type": "core"
+      },
+      "tile_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/cached_qk/cached_qk_graph.h",
+        "line": 15,
+        "column": 2
+      },
+      "reserved_memory": {
+        "column": 5,
+        "row": 3,
+        "bankId": 1
+      },
+      "reserved_memory_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/cached_qk/cached_qk_graph.h",
+        "line": 16,
+        "column": 2
+      }
+    },
+    "dut.dut.masked_softmax_aie.kk[0]": {
+      "tile": {
+        "column": 6,
+        "row": 0,
+        "tile_type": "core"
+      },
+      "tile_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/masked_softmax/masked_softmax_graph.h",
+        "line": 14,
+        "column": 2
+      },
+      "reserved_memory": {
+        "column": 6,
+        "row": 0,
+        "bankId": 1
+      },
+      "reserved_memory_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/masked_softmax/masked_softmax_graph.h",
+        "line": 15,
+        "column": 2
+      }
+    },
+    "dut.dut.masked_softmax_aie.kk[1]": {
+      "tile": {
+        "column": 6,
+        "row": 1,
+        "tile_type": "core"
+      },
+      "tile_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/masked_softmax/masked_softmax_graph.h",
+        "line": 14,
+        "column": 2
+      },
+      "reserved_memory": {
+        "column": 6,
+        "row": 1,
+        "bankId": 1
+      },
+      "reserved_memory_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/masked_softmax/masked_softmax_graph.h",
+        "line": 15,
+        "column": 2
+      }
+    },
+    "dut.dut.masked_softmax_aie.kk[2]": {
+      "tile": {
+        "column": 6,
+        "row": 2,
+        "tile_type": "core"
+      },
+      "tile_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/masked_softmax/masked_softmax_graph.h",
+        "line": 14,
+        "column": 2
+      },
+      "reserved_memory": {
+        "column": 6,
+        "row": 2,
+        "bankId": 1
+      },
+      "reserved_memory_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/masked_softmax/masked_softmax_graph.h",
+        "line": 15,
+        "column": 2
+      }
+    },
+    "dut.dut.masked_softmax_aie.kk[3]": {
+      "tile": {
+        "column": 6,
+        "row": 3,
+        "tile_type": "core"
+      },
+      "tile_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/masked_softmax/masked_softmax_graph.h",
+        "line": 14,
+        "column": 2
+      },
+      "reserved_memory": {
+        "column": 6,
+        "row": 3,
+        "bankId": 1
+      },
+      "reserved_memory_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/masked_softmax/masked_softmax_graph.h",
+        "line": 15,
+        "column": 2
+      }
+    },
+    "dut.dut.cached_value_product_aie.kk[0]": {
+      "tile": {
+        "column": 5,
+        "row": 4,
+        "tile_type": "core"
+      },
+      "tile_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/cached_value_product/cached_value_product_graph.h",
+        "line": 15,
+        "column": 2
+      },
+      "reserved_memory": {
+        "column": 5,
+        "row": 4,
+        "bankId": 1
+      },
+      "reserved_memory_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/cached_value_product/cached_value_product_graph.h",
+        "line": 16,
+        "column": 2
+      }
+    },
+    "dut.dut.cached_value_product_aie.kk[1]": {
+      "tile": {
+        "column": 5,
+        "row": 5,
+        "tile_type": "core"
+      },
+      "tile_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/cached_value_product/cached_value_product_graph.h",
+        "line": 15,
+        "column": 2
+      },
+      "reserved_memory": {
+        "column": 5,
+        "row": 5,
+        "bankId": 1
+      },
+      "reserved_memory_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/cached_value_product/cached_value_product_graph.h",
+        "line": 16,
+        "column": 2
+      }
+    },
+    "dut.dut.cached_value_product_aie.kk[2]": {
+      "tile": {
+        "column": 5,
+        "row": 6,
+        "tile_type": "core"
+      },
+      "tile_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/cached_value_product/cached_value_product_graph.h",
+        "line": 15,
+        "column": 2
+      },
+      "reserved_memory": {
+        "column": 5,
+        "row": 6,
+        "bankId": 1
+      },
+      "reserved_memory_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/cached_value_product/cached_value_product_graph.h",
+        "line": 16,
+        "column": 2
+      }
+    },
+    "dut.dut.cached_value_product_aie.kk[3]": {
+      "tile": {
+        "column": 5,
+        "row": 7,
+        "tile_type": "core"
+      },
+      "tile_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/cached_value_product/cached_value_product_graph.h",
+        "line": 15,
+        "column": 2
+      },
+      "reserved_memory": {
+        "column": 5,
+        "row": 7,
+        "bankId": 1
+      },
+      "reserved_memory_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/cached_value_product/cached_value_product_graph.h",
+        "line": 16,
+        "column": 2
+      }
+    }
+  },
+  "PortConstraints": {
+    "dut.dut.cached_qk_aie.kk[0].param[0]": {
+      "buffers": [{
+          "column": 5,
+          "row": 0,
+          "bankId": 2
+        }],
+      "buffers_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/cached_qk/cached_qk_graph.h",
+        "line": 17,
+        "column": 2
+      }
+    },
+    "dut.dut.cached_qk_aie.kk[0].in[0]": {
+      "buffers": [{
+          "column": 4,
+          "row": 0,
+          "bankId": 0
+        }, {
+          "column": 4,
+          "row": 0,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.cached_qk_aie.kk[0].in[1]": {
+      "buffers": [{
+          "column": 5,
+          "row": 0,
+          "bankId": 1
+        }]
+    },
+    "dut.dut.cached_qk_aie.kk[0].out[0]": {
+      "buffers": [{
+          "column": 5,
+          "row": 0,
+          "bankId": 0
+        }, {
+          "column": 5,
+          "row": 0,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.cached_qk_aie.kk[0].out[1]": {
+      "buffers": [{
+          "column": 5,
+          "row": 0,
+          "bankId": 0
+        }, {
+          "column": 5,
+          "row": 0,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.cached_qk_aie.kk[1].param[0]": {
+      "buffers": [{
+          "column": 5,
+          "row": 1,
+          "bankId": 2
+        }],
+      "buffers_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/cached_qk/cached_qk_graph.h",
+        "line": 17,
+        "column": 2
+      }
+    },
+    "dut.dut.cached_qk_aie.kk[1].in[0]": {
+      "buffers": [{
+          "column": 4,
+          "row": 1,
+          "bankId": 0
+        }, {
+          "column": 4,
+          "row": 1,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.cached_qk_aie.kk[1].in[1]": {
+      "buffers": [{
+          "column": 5,
+          "row": 1,
+          "bankId": 1
+        }]
+    },
+    "dut.dut.cached_qk_aie.kk[1].out[0]": {
+      "buffers": [{
+          "column": 5,
+          "row": 1,
+          "bankId": 0
+        }, {
+          "column": 5,
+          "row": 1,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.cached_qk_aie.kk[1].out[1]": {
+      "buffers": [{
+          "column": 5,
+          "row": 1,
+          "bankId": 0
+        }, {
+          "column": 5,
+          "row": 1,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.cached_qk_aie.kk[2].param[0]": {
+      "buffers": [{
+          "column": 5,
+          "row": 2,
+          "bankId": 2
+        }],
+      "buffers_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/cached_qk/cached_qk_graph.h",
+        "line": 17,
+        "column": 2
+      }
+    },
+    "dut.dut.cached_qk_aie.kk[2].in[0]": {
+      "buffers": [{
+          "column": 4,
+          "row": 2,
+          "bankId": 0
+        }, {
+          "column": 4,
+          "row": 2,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.cached_qk_aie.kk[2].in[1]": {
+      "buffers": [{
+          "column": 5,
+          "row": 2,
+          "bankId": 1
+        }]
+    },
+    "dut.dut.cached_qk_aie.kk[2].out[0]": {
+      "buffers": [{
+          "column": 5,
+          "row": 2,
+          "bankId": 0
+        }, {
+          "column": 5,
+          "row": 2,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.cached_qk_aie.kk[2].out[1]": {
+      "buffers": [{
+          "column": 5,
+          "row": 2,
+          "bankId": 0
+        }, {
+          "column": 5,
+          "row": 2,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.cached_qk_aie.kk[3].param[0]": {
+      "buffers": [{
+          "column": 5,
+          "row": 3,
+          "bankId": 2
+        }],
+      "buffers_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/cached_qk/cached_qk_graph.h",
+        "line": 17,
+        "column": 2
+      }
+    },
+    "dut.dut.cached_qk_aie.kk[3].in[0]": {
+      "buffers": [{
+          "column": 4,
+          "row": 3,
+          "bankId": 0
+        }, {
+          "column": 4,
+          "row": 3,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.cached_qk_aie.kk[3].in[1]": {
+      "buffers": [{
+          "column": 5,
+          "row": 3,
+          "bankId": 1
+        }]
+    },
+    "dut.dut.cached_qk_aie.kk[3].out[0]": {
+      "buffers": [{
+          "column": 5,
+          "row": 3,
+          "bankId": 0
+        }, {
+          "column": 5,
+          "row": 3,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.cached_qk_aie.kk[3].out[1]": {
+      "buffers": [{
+          "column": 5,
+          "row": 3,
+          "bankId": 0
+        }, {
+          "column": 5,
+          "row": 3,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.masked_softmax_aie.kk[0].in[0]": {
+      "buffers": [{
+          "column": 5,
+          "row": 0,
+          "bankId": 0
+        }, {
+          "column": 5,
+          "row": 0,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.masked_softmax_aie.kk[0].in[1]": {
+      "buffers": [{
+          "column": 6,
+          "row": 0,
+          "bankId": 1
+        }]
+    },
+    "dut.dut.masked_softmax_aie.kk[0].out[0]": {
+      "buffers": [{
+          "column": 6,
+          "row": 0,
+          "bankId": 0
+        }, {
+          "column": 6,
+          "row": 0,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.masked_softmax_aie.kk[1].in[0]": {
+      "buffers": [{
+          "column": 5,
+          "row": 1,
+          "bankId": 0
+        }, {
+          "column": 5,
+          "row": 1,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.masked_softmax_aie.kk[1].in[1]": {
+      "buffers": [{
+          "column": 6,
+          "row": 1,
+          "bankId": 1
+        }]
+    },
+    "dut.dut.masked_softmax_aie.kk[1].out[0]": {
+      "buffers": [{
+          "column": 6,
+          "row": 1,
+          "bankId": 0
+        }, {
+          "column": 6,
+          "row": 1,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.masked_softmax_aie.kk[2].in[0]": {
+      "buffers": [{
+          "column": 5,
+          "row": 2,
+          "bankId": 0
+        }, {
+          "column": 5,
+          "row": 2,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.masked_softmax_aie.kk[2].in[1]": {
+      "buffers": [{
+          "column": 6,
+          "row": 2,
+          "bankId": 1
+        }]
+    },
+    "dut.dut.masked_softmax_aie.kk[2].out[0]": {
+      "buffers": [{
+          "column": 6,
+          "row": 2,
+          "bankId": 0
+        }, {
+          "column": 6,
+          "row": 2,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.masked_softmax_aie.kk[3].in[0]": {
+      "buffers": [{
+          "column": 5,
+          "row": 3,
+          "bankId": 0
+        }, {
+          "column": 5,
+          "row": 3,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.masked_softmax_aie.kk[3].in[1]": {
+      "buffers": [{
+          "column": 6,
+          "row": 3,
+          "bankId": 1
+        }]
+    },
+    "dut.dut.masked_softmax_aie.kk[3].out[0]": {
+      "buffers": [{
+          "column": 6,
+          "row": 3,
+          "bankId": 0
+        }, {
+          "column": 6,
+          "row": 3,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.cached_value_product_aie.kk[0].param[0]": {
+      "buffers": [{
+          "column": 5,
+          "row": 4,
+          "bankId": 2
+        }],
+      "buffers_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/cached_value_product/cached_value_product_graph.h",
+        "line": 17,
+        "column": 2
+      }
+    },
+    "dut.dut.cached_value_product_aie.kk[0].in[0]": {
+      "buffers": [{
+          "column": 4,
+          "row": 4,
+          "bankId": 0
+        }, {
+          "column": 4,
+          "row": 4,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.cached_value_product_aie.kk[0].in[1]": {
+      "buffers": [{
+          "column": 4,
+          "row": 4,
+          "bankId": 0
+        }, {
+          "column": 4,
+          "row": 4,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.cached_value_product_aie.kk[0].in[2]": {
+      "buffers": [{
+          "column": 5,
+          "row": 4,
+          "bankId": 1
+        }]
+    },
+    "dut.dut.cached_value_product_aie.kk[0].out[0]": {
+      "buffers": [{
+          "column": 5,
+          "row": 4,
+          "bankId": 0
+        }, {
+          "column": 5,
+          "row": 4,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.cached_value_product_aie.kk[1].param[0]": {
+      "buffers": [{
+          "column": 5,
+          "row": 5,
+          "bankId": 2
+        }],
+      "buffers_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/cached_value_product/cached_value_product_graph.h",
+        "line": 17,
+        "column": 2
+      }
+    },
+    "dut.dut.cached_value_product_aie.kk[1].in[0]": {
+      "buffers": [{
+          "column": 4,
+          "row": 5,
+          "bankId": 0
+        }, {
+          "column": 4,
+          "row": 5,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.cached_value_product_aie.kk[1].in[1]": {
+      "buffers": [{
+          "column": 4,
+          "row": 5,
+          "bankId": 0
+        }, {
+          "column": 4,
+          "row": 5,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.cached_value_product_aie.kk[1].in[2]": {
+      "buffers": [{
+          "column": 5,
+          "row": 5,
+          "bankId": 1
+        }]
+    },
+    "dut.dut.cached_value_product_aie.kk[1].out[0]": {
+      "buffers": [{
+          "column": 5,
+          "row": 5,
+          "bankId": 0
+        }, {
+          "column": 5,
+          "row": 5,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.cached_value_product_aie.kk[2].param[0]": {
+      "buffers": [{
+          "column": 5,
+          "row": 6,
+          "bankId": 2
+        }],
+      "buffers_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/cached_value_product/cached_value_product_graph.h",
+        "line": 17,
+        "column": 2
+      }
+    },
+    "dut.dut.cached_value_product_aie.kk[2].in[0]": {
+      "buffers": [{
+          "column": 4,
+          "row": 6,
+          "bankId": 0
+        }, {
+          "column": 4,
+          "row": 6,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.cached_value_product_aie.kk[2].in[1]": {
+      "buffers": [{
+          "column": 4,
+          "row": 6,
+          "bankId": 0
+        }, {
+          "column": 4,
+          "row": 6,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.cached_value_product_aie.kk[2].in[2]": {
+      "buffers": [{
+          "column": 5,
+          "row": 6,
+          "bankId": 1
+        }]
+    },
+    "dut.dut.cached_value_product_aie.kk[2].out[0]": {
+      "buffers": [{
+          "column": 5,
+          "row": 6,
+          "bankId": 0
+        }, {
+          "column": 5,
+          "row": 6,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.cached_value_product_aie.kk[3].param[0]": {
+      "buffers": [{
+          "column": 5,
+          "row": 7,
+          "bankId": 2
+        }],
+      "buffers_src_info": {
+        "file": "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_replacement_aie_1795912347215549078/src/kernels/cached_value_product/cached_value_product_graph.h",
+        "line": 17,
+        "column": 2
+      }
+    },
+    "dut.dut.cached_value_product_aie.kk[3].in[0]": {
+      "buffers": [{
+          "column": 4,
+          "row": 7,
+          "bankId": 0
+        }, {
+          "column": 4,
+          "row": 7,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.cached_value_product_aie.kk[3].in[1]": {
+      "buffers": [{
+          "column": 4,
+          "row": 7,
+          "bankId": 0
+        }, {
+          "column": 4,
+          "row": 7,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.cached_value_product_aie.kk[3].in[2]": {
+      "buffers": [{
+          "column": 5,
+          "row": 7,
+          "bankId": 1
+        }]
+    },
+    "dut.dut.cached_value_product_aie.kk[3].out[0]": {
+      "buffers": [{
+          "column": 5,
+          "row": 7,
+          "bankId": 0
+        }, {
+          "column": 5,
+          "row": 7,
+          "bankId": 3
+        }]
+    }
+  }
+}

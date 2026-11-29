@@ -1,0 +1,358 @@
+                                           AI Engine Compiler
+                                     Version 2026.1 (linux64-bit)
+                                     SW Build 8a00835 (release_2026_1_1) on 2026-08-31-10:44:37
+                          Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+                          Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+INFO: [aiecompiler 77-297] Cmd Line : /workspace/eda/AMD/2026.1.1/Vitis/aietools/bin/unwrapped/lnx64.o/aiecompiler --config /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/Work/aie_hw.cfg 
+INFO: [aiecompiler 77-404] Executing Cmd: /workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/clang++ -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/include/c++/8.3.0 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/include/c++/8.3.0/x86_64-pc-linux-gnu -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/include  -Wno-error=reserved-user-defined-literal  -E  --std=c++17  -D__ADF_FRONTEND__ -D__AIE_ARCH__=20 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/include  -I .  -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/elementwise_add" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/qk_scores" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/cached_qk" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/masked_softmax" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/attention_common" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/causal_softmax" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/qkv_repack" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/cached_value_product" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/conv2d" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/dense_bias_relu" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/cached_attention" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/softmax" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/layer_norm" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/dynamic_affine" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/matmul" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/rollout_controller" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/value_product" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/weights" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src" /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/app.cpp > /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/temp/app.ii
+INFO: [aiecompiler 77-404] Executing Cmd: /workspace/eda/AMD/2026.1.1/Vitis/aietools/bin/graph_preprocessor /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/temp/app.ii -o /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/temp/app.processed.ii -report-core-dump  --keep-intermediate-results=1 --  -std=c++17   -ftemplate-depth=2048  -Wno-return-stack-address  -Wno-missing-declarations  -Wno-parentheses-equality  -Wno-shift-negative-value  
+INFO: [aiecompiler 77-404] Executing Cmd: /workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/clang++ --gcc-install-dir=/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/lib/gcc/x86_64-pc-linux-gnu/8.3.0 -stdlib=libstdc++  -Wno-error=reserved-user-defined-literal   -std=c++17   -I .  /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/temp/app.processed.ii -o /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/temp/app.out -L /workspace/eda/AMD/2026.1.1/Vitis/aietools/lib/lnx64.o -g -O0 -Wl,--unresolved-symbols=ignore-all  -Wno-return-stack-address  -Wno-missing-declarations  -laiecompiler_client 
+INFO: [aiecompiler 77-404] Executing Cmd: /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/temp/app.out --kernel-linting true --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/elementwise_add" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/qk_scores" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/cached_qk" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/masked_softmax" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/attention_common" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/causal_softmax" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/qkv_repack" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/cached_value_product" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/conv2d" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/dense_bias_relu" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/cached_attention" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/softmax" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/layer_norm" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/dynamic_affine" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/matmul" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/rollout_controller" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/value_product" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/weights" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src" --workdir /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work --part xcve2802-vsvh1760-2MP-e-S --aiearch aie-ml --log-level 2 --pl-axi-lite 0 --enable-multi-layer 0 --multi-layer-opt 0 --disable-dma-autostart 0 --enable-light-cdo 0 --large-program-memory 0 --swfifo-threshold 40 --enable-dma-fifo 1 --keep-intermediate-results 1 --target hw --dump-frontend-impl 0 --out-of-order-mode 0
+INFO: [aiecompiler 77-749] Reading logical device VC2802
+INFO: [aiecompiler 77-404] Executing Cmd: /workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/clang++ -D_X86SIM_LIBCPP_16 -std=c++2a -stdlib=libc++ -x c++-header ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/aie_core.h -o /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/temp/aie_core.h.pch -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/runtime_cxx/libs/libcxx-16/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/lib/clang/20/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/target_aie_ml/chessdir -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/osci_systemc/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/DWFC_fp/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/DWFC_fp_multifunc/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/dwfc_multifunc/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/runtime_cxx/libcxx-lite/include/ -Wno-return-stack-address -Wno-missing-declarations -Wno-parentheses-equality -Wno-shift-negative-value -Wno-bitwise-op-parentheses -Wno-unused-value -Wno-c++17-extensions
+INFO: [aiecompiler 77-404] Executing Cmd: rm -f /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/temp/app_kernels.json
+INFO: [aiecompiler 77-404] Executing Cmd: kernel_preprocessor /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/temp/app_kernels.cpp -o /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/temp/app_kernels.json -srcidx 0 -- -std=c++2a -stdlib=libc++  -include-pch /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/temp/aie_core.h.pch -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/elementwise_add -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/qk_scores -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/cached_qk -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/masked_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/attention_common -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/causal_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/qkv_repack -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/cached_value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/conv2d -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/dense_bias_relu -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/cached_attention -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/layer_norm -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/dynamic_affine -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/matmul -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/rollout_controller -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/weights -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/versal_prod/lib/runtime_cxx/libs/libcxx-16/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/lib/clang/20/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/target_aie_ml/chessdir -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/DWFC_fp/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/DWFC_fp_multifunc/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/dwfc_multifunc/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/runtime_cxx/libcxx-lite/include/ -I ${XILINX_HLS}/include -I . -include aie_core.h -include me_defines.h -include aie_core.h -fconstexpr-steps=2000000 -Wno-return-stack-address -Wno-missing-declarations -Wno-parentheses-equality -Wno-shift-negative-value -Wno-bitwise-op-parentheses -Wno-unused-value -D__AIENGINE__ -D__PTHREAD_API__ -D__X86SIM__ -D_X86SIM_LIBCPP_16 -DLLVM -D__AIE_ARCH__=20 -D__SRCIDX__=0
+INFO: [aiecompiler 77-404] Executing Cmd: kernel_preprocessor /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/temp/app_kernels.cpp -o /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/temp/app_kernels.json -srcidx 1 -- -std=c++2a -stdlib=libc++  -include-pch /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/temp/aie_core.h.pch -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/elementwise_add -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/qk_scores -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/cached_qk -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/masked_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/attention_common -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/causal_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/qkv_repack -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/cached_value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/conv2d -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/dense_bias_relu -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/cached_attention -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/layer_norm -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/dynamic_affine -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/matmul -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/rollout_controller -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/weights -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/versal_prod/lib/runtime_cxx/libs/libcxx-16/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/lib/clang/20/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/target_aie_ml/chessdir -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/DWFC_fp/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/DWFC_fp_multifunc/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/dwfc_multifunc/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/runtime_cxx/libcxx-lite/include/ -I ${XILINX_HLS}/include -I . -include aie_core.h -include me_defines.h -include aie_core.h -fconstexpr-steps=2000000 -Wno-return-stack-address -Wno-missing-declarations -Wno-parentheses-equality -Wno-shift-negative-value -Wno-bitwise-op-parentheses -Wno-unused-value -D__AIENGINE__ -D__PTHREAD_API__ -D__X86SIM__ -D_X86SIM_LIBCPP_16 -DLLVM -D__AIE_ARCH__=20 -D__SRCIDX__=1
+INFO: [aiecompiler 77-404] Executing Cmd: kernel_preprocessor /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/temp/app_kernels.cpp -o /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/temp/app_kernels.json -srcidx 2 -- -std=c++2a -stdlib=libc++  -include-pch /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/temp/aie_core.h.pch -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/elementwise_add -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/qk_scores -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/cached_qk -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/masked_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/attention_common -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/causal_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/qkv_repack -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/cached_value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/conv2d -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/dense_bias_relu -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/cached_attention -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/layer_norm -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/dynamic_affine -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/matmul -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/rollout_controller -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/kernels/value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src/weights -I /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/src -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/versal_prod/lib/runtime_cxx/libs/libcxx-16/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/lib/clang/20/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/target_aie_ml/chessdir -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/DWFC_fp/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/DWFC_fp_multifunc/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/dwfc_multifunc/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/runtime_cxx/libcxx-lite/include/ -I ${XILINX_HLS}/include -I . -include aie_core.h -include me_defines.h -include aie_core.h -fconstexpr-steps=2000000 -Wno-return-stack-address -Wno-missing-declarations -Wno-parentheses-equality -Wno-shift-negative-value -Wno-bitwise-op-parentheses -Wno-unused-value -D__AIENGINE__ -D__PTHREAD_API__ -D__X86SIM__ -D_X86SIM_LIBCPP_16 -DLLVM -D__AIE_ARCH__=20 -D__SRCIDX__=2
+INFO: [aiecompiler 77-749] Reading logical device VC2802
+INFO: [aiecompiler 77-750] Reading physical device xcve2802-vsvh1760-2MP-e-S
+INFO: [aiecompiler 21-403] Loading part xcve2802-vsvh1760-2MP-e-S
+INFO: [aiecompiler 77-4400] Finish reading physical device xcve2802-vsvh1760-2MP-e-S
+INFO: [aiecompiler 77-23537] device xcve2802-vsvh1760-2MP-e-S does not support optimized transaction binary format; forcing enable-txn-format-1p0 to false
+WARNING: [aiecompiler 77-23909] When --event-trace option is not enabled, --extend-trace-partition is forced to false.
+DEBUG:BuildIR:### Building AIEIr 
+INFO: [aiecompiler 77-757] Opening input file: /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/temp/app.json
+DEBUG:BuildIR:### Done with  Building AIEIr 
+INFO: [aiecompiler 77-656] Processing Graph 'root'
+DEBUG:KernelCompilation:### Entering Kernel Compilation Pass 
+INFO: [aiecompiler 77-404] Executing Cmd: 	cd /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/aie/ir 
+	/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/target_aie_ml/bin/LNa64bin/chesscc +f +s -p me -P /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib +Wllvm,-O2,-fno-jump-tables,-femit-all-decls,-fno-discard-value-names,-Xclang,-chess-only-info-critical-passes,-g -D_LIBCPP_LIMITS_H -D_LIBCPP_STDIO_H -D_LIBCPP_STDINT_H -D__AIENGINE__ -D__AIE_ARCH__=20 -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/runtime_cxx/libcxx-lite/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/runtime_cxx/libs/libcxx-16/include-lite -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/runtime/include empty.cc -o _header.ll
+INFO: [aiecompiler 77-404] Executing Cmd: make -C /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/aie/ir -O -j8 -f i0_wrap_cached_qk.makefile -f i4_wrap_masked_softmax.makefile -f i8_wrap_cached_value_product.makefile all 2>&1
+INFO: [aiecompiler 77-404] Executing Cmd: rm -f /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/aie/ir/i0_wrap_cached_qk.makefile /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/aie/ir/i4_wrap_masked_softmax.makefile /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/aie/ir/i8_wrap_cached_value_product.makefile;
+DEBUG:KernelCompilation:### Done Kernel Compilation Pass 
+DEBUG:LLVMIRAnalysis:### Entering Generate Kernel IR Pass 
+INFO: [aiecompiler 77-404] Executing Cmd: 	cd /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/aie/ir 
+	export XILINX_CARDANO_KERNEL_ANALYSIS_OPTIONS="-spec=i0_wrap_cached_qk_spec.json -max-required-vector-alignment=32 "  
+	/workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/opt  -S -load-pass-plugin /workspace/eda/AMD/2026.1.1/Vitis/aietools/lib/lnx64.o/libLLVMKernelAnalysis.so -passes=kernel_analysis i0_wrap_cached_qk.ll -spec=i0_wrap_cached_qk_spec.json  > /dev/null 
+	export XILINX_CARDANO_KERNEL_ANALYSIS_OPTIONS="-spec=i4_wrap_masked_softmax_spec.json -max-required-vector-alignment=32 "  
+	/workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/opt  -S -load-pass-plugin /workspace/eda/AMD/2026.1.1/Vitis/aietools/lib/lnx64.o/libLLVMKernelAnalysis.so -passes=kernel_analysis i4_wrap_masked_softmax.ll -spec=i4_wrap_masked_softmax_spec.json  > /dev/null 
+	export XILINX_CARDANO_KERNEL_ANALYSIS_OPTIONS="-spec=i8_wrap_cached_value_product_spec.json -max-required-vector-alignment=32 "  
+	/workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/opt  -S -load-pass-plugin /workspace/eda/AMD/2026.1.1/Vitis/aietools/lib/lnx64.o/libLLVMKernelAnalysis.so -passes=kernel_analysis i8_wrap_cached_value_product.ll -spec=i8_wrap_cached_value_product_spec.json  > /dev/null
+WARNING: [aiecompiler 77-5515] NOT-FOUND:0 Potential sharing hazard for global variable 'me_primitive::control_rnd':
+    1. It is written by kernel instance 'dut.dut.cached_value_product_aie.kk[0]'.
+    2. It is written by kernel instance 'dut.dut.cached_value_product_aie.kk[1]'.
+    3. It is written by kernel instance 'dut.dut.cached_value_product_aie.kk[2]'.
+    4. It is written by kernel instance 'dut.dut.cached_value_product_aie.kk[3]'.
+Graph functionality may depend on kernel-to-core mapping. Simulation results from aiesimulator and x86simulator may differ.
+WARNING: [aiecompiler 77-5515] NOT-FOUND:0 Potential sharing hazard for global variable 'me_primitive::control_sat':
+    1. It is written by kernel instance 'dut.dut.cached_value_product_aie.kk[0]'.
+    2. It is written by kernel instance 'dut.dut.cached_value_product_aie.kk[1]'.
+    3. It is written by kernel instance 'dut.dut.cached_value_product_aie.kk[2]'.
+    4. It is written by kernel instance 'dut.dut.cached_value_product_aie.kk[3]'.
+Graph functionality may depend on kernel-to-core mapping. Simulation results from aiesimulator and x86simulator may differ.
+INFO: [aiecompiler 77-404] Executing Cmd: 	cd /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/aie/ir 
+	/workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/opt -S -load-pass-plugin=/workspace/eda/AMD/2026.1.1/Vitis/aietools/lib/lnx64.o/libLLVMXLOptPreProc.so -passes=XLOptPreProc -spec=i0_wrap_cached_qk_spec.json i0_wrap_cached_qk.ll -o i0_wrap_cached_qk.ll 2>/dev/null 
+	/workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/opt -S -load-pass-plugin=/workspace/eda/AMD/2026.1.1/Vitis/aietools/lib/lnx64.o/libLLVMXLOptPreProc.so -passes=XLOptPreProc -spec=i4_wrap_masked_softmax_spec.json i4_wrap_masked_softmax.ll -o i4_wrap_masked_softmax.ll 2>/dev/null 
+	/workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/opt -S -load-pass-plugin=/workspace/eda/AMD/2026.1.1/Vitis/aietools/lib/lnx64.o/libLLVMXLOptPreProc.so -passes=XLOptPreProc -spec=i8_wrap_cached_value_product_spec.json i8_wrap_cached_value_product.ll -o i8_wrap_cached_value_product.ll 2>/dev/null
+DEBUG:LLVMIRAnalysis:### Done Generate Kernel IR Pass
+DEBUG:MultirateAnalysis:### Entering MULTIRATE ANALYSIS pass
+DEBUG:MultirateAnalysis:### Completing MULTIRATE ANALYSIS pass
+DEBUG:TransformIR:### Performing AIEIr transformations on graph 'root'
+INFO: [aiecompiler 77-22551] For window broadcast, src and destination should be on different cores. Note, may add non-colocation constraint for window broadcast to window & stream case also. Adding non-colocation constraint between nodes i0:dut.dut.cached_qk_aie.kk[0] & i4:dut.dut.masked_softmax_aie.kk[0]
+INFO: [aiecompiler 77-22551] For window broadcast, src and destination should be on different cores. Note, may add non-colocation constraint for window broadcast to window & stream case also. Adding non-colocation constraint between nodes i0:dut.dut.cached_qk_aie.kk[0] & i8:dut.dut.cached_value_product_aie.kk[0]
+INFO: [aiecompiler 77-22551] For window broadcast, src and destination should be on different cores. Note, may add non-colocation constraint for window broadcast to window & stream case also. Adding non-colocation constraint between nodes i1:dut.dut.cached_qk_aie.kk[1] & i5:dut.dut.masked_softmax_aie.kk[1]
+INFO: [aiecompiler 77-22551] For window broadcast, src and destination should be on different cores. Note, may add non-colocation constraint for window broadcast to window & stream case also. Adding non-colocation constraint between nodes i1:dut.dut.cached_qk_aie.kk[1] & i9:dut.dut.cached_value_product_aie.kk[1]
+INFO: [aiecompiler 77-22551] For window broadcast, src and destination should be on different cores. Note, may add non-colocation constraint for window broadcast to window & stream case also. Adding non-colocation constraint between nodes i2:dut.dut.cached_qk_aie.kk[2] & i6:dut.dut.masked_softmax_aie.kk[2]
+INFO: [aiecompiler 77-22551] For window broadcast, src and destination should be on different cores. Note, may add non-colocation constraint for window broadcast to window & stream case also. Adding non-colocation constraint between nodes i2:dut.dut.cached_qk_aie.kk[2] & i10:dut.dut.cached_value_product_aie.kk[2]
+INFO: [aiecompiler 77-22551] For window broadcast, src and destination should be on different cores. Note, may add non-colocation constraint for window broadcast to window & stream case also. Adding non-colocation constraint between nodes i3:dut.dut.cached_qk_aie.kk[3] & i7:dut.dut.masked_softmax_aie.kk[3]
+INFO: [aiecompiler 77-22551] For window broadcast, src and destination should be on different cores. Note, may add non-colocation constraint for window broadcast to window & stream case also. Adding non-colocation constraint between nodes i3:dut.dut.cached_qk_aie.kk[3] & i11:dut.dut.cached_value_product_aie.kk[3]
+DEBUG:TransformIR:### Done with  AIEIr transformations
+DEBUG:ConstraintsProcessor:###Entering Constraints Processor Phase
+DEBUG:ConstraintsProcessor:###Reading Constraints From JSON File /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/temp/app_meir_constraints.json
+DEBUG:ConstraintsProcessor:###Done Constraints Processor Phase
+DEBUG:MapperPartitioner:###Entering Mapper Partitioning Phase
+WARNING: [aiecompiler 77-3488] The buffer size of port i20_po0 is not a multiple of 16. Rounding its size from 8 to 16. Emulation-SW and Emulation-AIE results may NOT match.
+WARNING: [aiecompiler 77-3488] The buffer size of port i21_po0 is not a multiple of 16. Rounding its size from 8 to 16. Emulation-SW and Emulation-AIE results may NOT match.
+WARNING: [aiecompiler 77-3488] The buffer size of port i22_po0 is not a multiple of 16. Rounding its size from 8 to 16. Emulation-SW and Emulation-AIE results may NOT match.
+WARNING: [aiecompiler 77-3488] The buffer size of port i23_po0 is not a multiple of 16. Rounding its size from 8 to 16. Emulation-SW and Emulation-AIE results may NOT match.
+WARNING: [aiecompiler 77-3488] The buffer size of port i20_po0 is not a multiple of 16. Rounding its size from 8 to 16. Emulation-SW and Emulation-AIE results may NOT match.
+WARNING: [aiecompiler 77-3488] The buffer size of port i21_po0 is not a multiple of 16. Rounding its size from 8 to 16. Emulation-SW and Emulation-AIE results may NOT match.
+WARNING: [aiecompiler 77-3488] The buffer size of port i22_po0 is not a multiple of 16. Rounding its size from 8 to 16. Emulation-SW and Emulation-AIE results may NOT match.
+WARNING: [aiecompiler 77-3488] The buffer size of port i23_po0 is not a multiple of 16. Rounding its size from 8 to 16. Emulation-SW and Emulation-AIE results may NOT match.
+WARNING: [aiecompiler 77-3488] The buffer size of port i20_po0 is not a multiple of 16. Rounding its size from 8 to 16. Emulation-SW and Emulation-AIE results may NOT match.
+WARNING: [aiecompiler 77-3488] The buffer size of port i21_po0 is not a multiple of 16. Rounding its size from 8 to 16. Emulation-SW and Emulation-AIE results may NOT match.
+WARNING: [aiecompiler 77-3488] The buffer size of port i22_po0 is not a multiple of 16. Rounding its size from 8 to 16. Emulation-SW and Emulation-AIE results may NOT match.
+WARNING: [aiecompiler 77-3488] The buffer size of port i23_po0 is not a multiple of 16. Rounding its size from 8 to 16. Emulation-SW and Emulation-AIE results may NOT match.
+INFO: [aiecompiler 77-281] ###Writing Partition Data To JSON File /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/temp/app_partition.json
+DEBUG:MapperPartitioner:###Done Mapper Partitioning Phase 
+DEBUG:PostPartitionDrc:###Enter: Post Partition DRC Phase
+DEBUG:PostPartitionDrc:###Exit: Post Partition DRC Phase
+INFO: [aiecompiler 18-6358] GCLK_DESKEW_DEFAULT not specified in Clock Expansion Window constraints config file for device xcve2802.  GCLK Deskew mode will be Off and cannot be enabled via GCLK_DESKEW override.
+INFO: [aiecompiler 18-5720] The default GCLK Deskew mode is Off.
+INFO: [aiecompiler 21-9335] Optimized delay calculation is enabled for this device.
+INFO: [aiecompiler 18-13227] Created floorplan with Advanced Flow Feature Set
+DEBUG:AIEngineDesignAnalyzer:###Enter: Design Analyzer Phase
+DEBUG:AIEngineDesignAnalyzer:Insert FIFO
+INFO: [aiecompiler 77-5927] FIFO depth of size 12 recommended on buffer net net2 from port "kk[0].out[0]" to port "kk[0].in[0]" 
+INFO: [aiecompiler 77-5927] FIFO depth of size 12 recommended on buffer net D_net2 from port "kk[0].out[0]" to port "kk[0].in[0]" 
+INFO: [aiecompiler 77-5927] FIFO depth of size 12 recommended on buffer net net7 from port "kk[1].out[0]" to port "kk[1].in[0]" 
+INFO: [aiecompiler 77-5927] FIFO depth of size 12 recommended on buffer net D_net7 from port "kk[1].out[0]" to port "kk[1].in[0]" 
+INFO: [aiecompiler 77-5927] FIFO depth of size 12 recommended on buffer net net17 from port "kk[3].out[0]" to port "kk[3].in[0]" 
+INFO: [aiecompiler 77-5927] FIFO depth of size 12 recommended on buffer net D_net17 from port "kk[3].out[0]" to port "kk[3].in[0]" 
+INFO: [aiecompiler 77-5927] FIFO depth of size 12 recommended on buffer net net7 from port "kk[1].out[0]" to port "kk[1].in[0]" 
+INFO: [aiecompiler 77-5927] FIFO depth of size 12 recommended on buffer net D_net7 from port "kk[1].out[0]" to port "kk[1].in[0]" 
+INFO: [aiecompiler 77-5927] FIFO depth of size 12 recommended on buffer net net12 from port "kk[2].out[0]" to port "kk[2].in[0]" 
+INFO: [aiecompiler 77-5927] FIFO depth of size 12 recommended on buffer net D_net12 from port "kk[2].out[0]" to port "kk[2].in[0]" 
+INFO: [aiecompiler 77-5927] FIFO depth of size 12 recommended on buffer net net12 from port "kk[2].out[0]" to port "kk[2].in[0]" 
+INFO: [aiecompiler 77-5927] FIFO depth of size 12 recommended on buffer net D_net12 from port "kk[2].out[0]" to port "kk[2].in[0]" 
+INFO: [aiecompiler 77-5927] FIFO depth of size 12 recommended on buffer net net2 from port "kk[0].out[0]" to port "kk[0].in[0]" 
+INFO: [aiecompiler 77-5927] FIFO depth of size 12 recommended on buffer net D_net2 from port "kk[0].out[0]" to port "kk[0].in[0]" 
+INFO: [aiecompiler 77-5927] FIFO depth of size 12 recommended on buffer net net17 from port "kk[3].out[0]" to port "kk[3].in[0]" 
+INFO: [aiecompiler 77-5927] FIFO depth of size 12 recommended on buffer net D_net17 from port "kk[3].out[0]" to port "kk[3].in[0]" 
+DEBUG:AIEngineDesignAnalyzer:Adding Core local memory colocation constraints
+DEBUG:AIEngineDesignAnalyzer:###Exit: Design Analyzer Phase Finished Successfully
+INFO: [aiecompiler 75-4195] Writing AI Engine constraints file '/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/temp/app_aie_constraints_for_placer.aiecst'
+INFO: [aiecompiler 75-4193] Reading constraints schema from /workspace/eda/AMD/2026.1.1/data/aietools_constr_schema.json
+INFO: [aiecompiler 47-71] Setting memory conflict optimization level to 8 for new placer because the following option is specified: -Xmapper bufferoptlevel8
+INFO: [aiecompiler 47-778] Running Pass 0 of AIE Mapper.
+INFO: [aiecompiler 47-777] Running Global placer
+INFO: [aiecompiler 47-776] Running Detail placer
+INFO: [aiecompiler 47-116] Mapper found an optimal solution for BufferOptLevel9.
+INFO: [aiecompiler 77-6291] Entering MAPPING ANALYSIS pass 
+INFO: [aiecompiler 77-6284] Done with MAPPING ANALYSIS pass 
+INFO: [aiecompiler 77-6290] Entering INTERPOSER ANALYSIS pass
+INFO: [aiecompiler 77-6281] Done with INTERPOSER ANALYSIS pass
+DEBUG:LockAllocation:### Entering LOCK ALLOCATION pass
+DEBUG:LockAllocation:### Done with LOCK ALLOCATION pass
+DEBUG:StreamAllocation:### Entering STREAM ALLOCATION pass
+DEBUG:StreamAllocation:### Done with STREAM ALLOCATION pass
+DEBUG:DMAAllocation:### Entering DMA ALLOCATION pass
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_qk_aie._dma[0].in[0]', allocated DMA is 'tile: aie, col:5, row:0, channel:0, dir:mm2s'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.masked_softmax_aie._dma[0].out[0]', allocated DMA is 'tile: aie, col:6, row:0, channel:0, dir:s2mm'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_value_product_aie._dma[0].out[0]', allocated DMA is 'tile: aie, col:5, row:4, channel:0, dir:s2mm'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_qk_aie._dma[1].in[0]', allocated DMA is 'tile: aie, col:5, row:1, channel:0, dir:mm2s'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.masked_softmax_aie._dma[1].out[0]', allocated DMA is 'tile: aie, col:6, row:1, channel:0, dir:s2mm'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_value_product_aie._dma[1].out[0]', allocated DMA is 'tile: aie, col:5, row:5, channel:0, dir:s2mm'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_qk_aie._dma[2].in[0]', allocated DMA is 'tile: aie, col:5, row:2, channel:0, dir:mm2s'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.masked_softmax_aie._dma[2].out[0]', allocated DMA is 'tile: aie, col:6, row:2, channel:0, dir:s2mm'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_value_product_aie._dma[2].out[0]', allocated DMA is 'tile: aie, col:5, row:6, channel:0, dir:s2mm'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_qk_aie._dma[3].in[0]', allocated DMA is 'tile: aie, col:5, row:3, channel:0, dir:mm2s'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.masked_softmax_aie._dma[3].out[0]', allocated DMA is 'tile: aie, col:6, row:3, channel:0, dir:s2mm'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_value_product_aie._dma[3].out[0]', allocated DMA is 'tile: aie, col:5, row:7, channel:0, dir:s2mm'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_qk_aie.kk[0].in[0]', allocated DMA is 'tile: aie, col:4, row:0, channel:0, dir:s2mm'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_qk_aie.kk[0].in[1]', allocated DMA is 'tile: aie, col:5, row:0, channel:0, dir:s2mm'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_value_product_aie.kk[2].in[0]', allocated DMA is 'tile: aie, col:4, row:6, channel:0, dir:s2mm'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_value_product_aie.kk[2].in[1]', allocated DMA is 'tile: aie, col:4, row:6, channel:1, dir:s2mm'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_value_product_aie.kk[2].out[0]', allocated DMA is 'tile: aie, col:5, row:6, channel:0, dir:mm2s'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_value_product_aie.kk[3].in[0]', allocated DMA is 'tile: aie, col:4, row:7, channel:0, dir:s2mm'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_value_product_aie.kk[3].in[1]', allocated DMA is 'tile: aie, col:4, row:7, channel:1, dir:s2mm'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_value_product_aie.kk[3].out[0]', allocated DMA is 'tile: aie, col:5, row:7, channel:0, dir:mm2s'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_qk_aie.kk[1].in[0]', allocated DMA is 'tile: aie, col:4, row:1, channel:0, dir:s2mm'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_qk_aie.kk[1].in[1]', allocated DMA is 'tile: aie, col:5, row:1, channel:0, dir:s2mm'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_qk_aie.kk[2].in[0]', allocated DMA is 'tile: aie, col:4, row:2, channel:0, dir:s2mm'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_qk_aie.kk[2].in[1]', allocated DMA is 'tile: aie, col:5, row:2, channel:0, dir:s2mm'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_qk_aie.kk[3].in[0]', allocated DMA is 'tile: aie, col:4, row:3, channel:0, dir:s2mm'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_qk_aie.kk[3].in[1]', allocated DMA is 'tile: aie, col:5, row:3, channel:0, dir:s2mm'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.masked_softmax_aie.kk[0].out[0]', allocated DMA is 'tile: aie, col:6, row:0, channel:0, dir:mm2s'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.masked_softmax_aie.kk[1].out[0]', allocated DMA is 'tile: aie, col:6, row:1, channel:0, dir:mm2s'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.masked_softmax_aie.kk[2].out[0]', allocated DMA is 'tile: aie, col:6, row:2, channel:0, dir:mm2s'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.masked_softmax_aie.kk[3].out[0]', allocated DMA is 'tile: aie, col:6, row:3, channel:0, dir:mm2s'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_value_product_aie.kk[0].in[0]', allocated DMA is 'tile: aie, col:4, row:4, channel:0, dir:s2mm'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_value_product_aie.kk[0].in[1]', allocated DMA is 'tile: aie, col:4, row:4, channel:1, dir:s2mm'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_value_product_aie.kk[0].out[0]', allocated DMA is 'tile: aie, col:5, row:4, channel:0, dir:mm2s'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_value_product_aie.kk[1].in[0]', allocated DMA is 'tile: aie, col:4, row:5, channel:0, dir:s2mm'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_value_product_aie.kk[1].in[1]', allocated DMA is 'tile: aie, col:4, row:5, channel:1, dir:s2mm'
+INFO: [aiecompiler 77-6570] For port 'dut.dut.cached_value_product_aie.kk[1].out[0]', allocated DMA is 'tile: aie, col:5, row:5, channel:0, dir:mm2s'
+DEBUG:DMAAllocation:### Done with DMA ALLOCATION pass
+INFO: [aiecompiler 35-3142] AIE Router building the Nodegraph
+INFO: [aiecompiler 35-3197] AIE Router finished building the Nodegraph.
+INFO: [aiecompiler 35-3196] AIE Router Nodegraph build cpu time 20.080000 wall time 20.080000
+INFO: [aiecompiler 35-3225] AIE Router starting Netlist building.
+INFO: [aiecompiler 35-3162] AIE Router creating Pin Mapper
+INFO: [aiecompiler 35-3211] AIE Router finished creating Pin Mapper.
+INFO: [aiecompiler 35-3212] AIE Router Pin Mapper creation cpu time 0.030000 wall time 0.030000
+INFO: [aiecompiler 35-3182] AIE Router finished building the Netlist.
+INFO: [aiecompiler 35-3183] AIE Router Netlist building cpu time 0.030000 wall time 0.040000
+INFO: [aiecompiler 35-3223] AIE Router starting Constraint Manager.
+INFO: [aiecompiler 35-3148] AIE Router finished reading area constraints.
+INFO: [aiecompiler 35-3147] AIE Router Constraint Manager cpu time -0.000001 wall time -0.000001
+INFO: [aiecompiler 35-3326] AIE Router starting projection of pins
+INFO: [aiecompiler 35-3325] AIE Router finished projection of pins
+INFO: [aiecompiler 35-3324] AIE Router Projection cpu time 0.009999 wall time -0.000001
+INFO: [aiecompiler 35-3224] AIE Router starting Cost Builder.
+INFO: [aiecompiler 35-3152] AIE Router finished Cost Builder.
+INFO: [aiecompiler 35-3151] AIE Router Cost Builder cpu time 0.000001 wall time 0.000001
+INFO: [aiecompiler 35-3226] AIE Router starting to route nets.
+INFO: [aiecompiler 35-21] Average Estimated Local Routing Congestion:
+ +-----------+-------------+-------------+
+ | Direction | Region Size | Utilization |
+ +-----------+-------------+-------------+
+ | North     | 2 x 2       |     100.00% |
+ | South     | 1 x 1       |     100.00% |
+ | East      | 1 x 1       |      50.00% |
+ | West      | 1 x 1       |     125.00% |
+ +-----------+-------------+-------------+
+
+INFO: [aiecompiler 35-3366] Initial Estimated Cut Congestion
+NORTH: No Congestion
+SOUTH: No Congestion
+EAST: No Congestion
+WEST: [6 -> 5]  400 (100.00%) 0 (0.00%) 0 (0.00%) 400 (125.00%) 
+
+
+INFO: [aiecompiler 35-3172] AIE Router is on Global Iteration: 0
+INFO: [aiecompiler 35-3130] AIE Router Local Iteration Report: 
+    IterNum: 2
+    Nets Routed: 2
+    Total Expand: 0.00685M
+    Total Pop: 0.003622M
+    Total Eval: 0.007004M
+    Total nodes with num nets overflow: 0
+    Total node congestion because of nets: 0
+    Total num of over utilized nodes : 0
+    Total over utilization : 0
+
+INFO: [aiecompiler 35-3329] Trace Net Routing Global Iteration 0
+INFO: [aiecompiler 35-3130] AIE Router Local Iteration Report: 
+    IterNum: 2
+    Nets Routed: 0
+    Total Expand: 0.00685M
+    Total Pop: 0.003622M
+    Total Eval: 0.007004M
+    Total nodes with num nets overflow: 0
+    Total node congestion because of nets: 0
+    Total num of over utilized nodes : 0
+    Total over utilization : 0
+
+INFO: [aiecompiler 35-3130] AIE Router Local Iteration Report: 
+    IterNum: 3
+    Nets Routed: 0
+    Total Expand: 0.00685M
+    Total Pop: 0.003622M
+    Total Eval: 0.007004M
+    Total nodes with num nets overflow: 0
+    Total node congestion because of nets: 0
+    Total num of over utilized nodes : 0
+    Total over utilization : 0
+
+INFO: [aiecompiler 35-3391] Estimated FIFO Congestion
+*******************************************
+* Type        * Region Size * Utilisation *
+*******************************************
+| Switch FIFO | 1x1         |  0.00%      |
+| DMA FIFO    | 1x1         |  0.00%      |
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+INFO: [aiecompiler 35-3220] AIE Router finished routing nets.
+INFO: [aiecompiler 35-3219] AIE Router routing cpu time 1.000001 wall time 1.000001
+INFO: [aiecompiler 35-3252] AIE Router successfully routed all nets.
+INFO: [aiecompiler 75-4195] Writing AI Engine constraints file '/workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/temp/app_aie_constraints.aiecst'
+INFO: [aiecompiler 75-4193] Reading constraints schema from /workspace/eda/AMD/2026.1.1/data/aietools_constr_schema.json
+DEBUG:TileRouter:### Entering TILE ROUTER pass
+DEBUG:TileRouter:### Done with TILE ROUTER pass
+INFO: [aiecompiler 77-6289] Entering Dump_Partition_Graph pass 
+INFO: [aiecompiler 77-6283] Done with Dump_Partition_Graph pass 
+INFO: [aiecompiler 77-6256] Analyzing inter-kernel dependencies through control registers: begin
+INFO: [aiecompiler 77-6257] Analyzing inter-kernel dependencies through control registers: end
+DEBUG:SwitchConfig:### Entering Stream Switch Configuration pass
+DEBUG:SwitchConfig:### Done with Stream Switch Configuration pass
+DEBUG:MainMaker:### Entering Main Maker Pass 
+INFO: [aiecompiler 77-6319] Writing proc file /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/aie/5_0/src/5_0.cc
+DEBUG:MainMaker:dut.dut.cached_qk_aie.kk[0] 1
+INFO: [aiecompiler 77-6319] Writing proc file /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/aie/5_1/src/5_1.cc
+DEBUG:MainMaker:dut.dut.cached_qk_aie.kk[1] 1
+INFO: [aiecompiler 77-6319] Writing proc file /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/aie/5_2/src/5_2.cc
+DEBUG:MainMaker:dut.dut.cached_qk_aie.kk[2] 1
+INFO: [aiecompiler 77-6319] Writing proc file /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/aie/5_3/src/5_3.cc
+DEBUG:MainMaker:dut.dut.cached_qk_aie.kk[3] 1
+INFO: [aiecompiler 77-6319] Writing proc file /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/aie/5_4/src/5_4.cc
+DEBUG:MainMaker:dut.dut.cached_value_product_aie.kk[0] 1
+INFO: [aiecompiler 77-6319] Writing proc file /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/aie/5_5/src/5_5.cc
+DEBUG:MainMaker:dut.dut.cached_value_product_aie.kk[1] 1
+INFO: [aiecompiler 77-6319] Writing proc file /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/aie/5_6/src/5_6.cc
+DEBUG:MainMaker:dut.dut.cached_value_product_aie.kk[2] 1
+INFO: [aiecompiler 77-6319] Writing proc file /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/aie/5_7/src/5_7.cc
+DEBUG:MainMaker:dut.dut.cached_value_product_aie.kk[3] 1
+INFO: [aiecompiler 77-6319] Writing proc file /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/aie/6_0/src/6_0.cc
+DEBUG:MainMaker:dut.dut.masked_softmax_aie.kk[0] 1
+INFO: [aiecompiler 77-6319] Writing proc file /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/aie/6_1/src/6_1.cc
+DEBUG:MainMaker:dut.dut.masked_softmax_aie.kk[1] 1
+INFO: [aiecompiler 77-6319] Writing proc file /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/aie/6_2/src/6_2.cc
+DEBUG:MainMaker:dut.dut.masked_softmax_aie.kk[2] 1
+INFO: [aiecompiler 77-6319] Writing proc file /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/aie/6_3/src/6_3.cc
+DEBUG:MainMaker:dut.dut.masked_softmax_aie.kk[3] 1
+DEBUG:MainMaker:### Done with Main Maker Pass
+INFO: [aiecompiler 77-6497] runtime-opt stats: Avoided compilation of 9 cores out of 12 cores.
+DEBUG:LLVMIROptimizer:### Entering Partition Optimizer Pass 
+DEBUG:LLVMIROptimizer:Printing equivalent partitions:
+{ PT0[1.00 PT1[1.00 PT4[1.00 PT5[1.00 }
+{ PT2[1.00 PT3[1.00 PT10[1.00 PT11[1.00 }
+{ PT6[1.00 PT7[1.00 PT8[1.00 PT9[1.00 }
+DEBUG:LLVMIROptimizer:### Done Partition Optimizer Pass 
+DEBUG:GlobalMemoryAccess:### Entering GlobalMemory Handler pass
+INFO: [aiecompiler 77-329] No Global Memory IO Nodes - nothing to do in this pass
+DEBUG:GlobalMemoryAccess:### Done with NoC compiler
+DEBUG:GlobalMemoryAccess:### Done with GlobalMemory Handler pass
+INFO: [aiecompiler 77-6293] Entering XPE_Report_Generator pass 
+INFO: [aiecompiler 77-6285] Done with XPE_Report_Generator pass 
+DEBUG:GenSimConfigJSON:### Entering GENERATE SIMULATOR JSON CONFIGURATION pass
+DEBUG:GenSimConfigJSON:### Done with GENERATE SIMULATOR JSON CONFIGURATION pass
+DEBUG:LinkerGen:### Entering Linker and Elf Generation Pass 
+INFO: [aiecompiler 77-6298] Generating CHESS Project File for processor at (5,0)
+INFO: [aiecompiler 77-6298] Generating CHESS Project File for processor at (5,1)
+INFO: [aiecompiler 77-6298] Generating CHESS Project File for processor at (5,2)
+INFO: [aiecompiler 77-6298] Generating CHESS Project File for processor at (5,3)
+INFO: [aiecompiler 77-6298] Generating CHESS Project File for processor at (5,4)
+INFO: [aiecompiler 77-6298] Generating CHESS Project File for processor at (5,5)
+INFO: [aiecompiler 77-6298] Generating CHESS Project File for processor at (5,6)
+INFO: [aiecompiler 77-6298] Generating CHESS Project File for processor at (5,7)
+INFO: [aiecompiler 77-6298] Generating CHESS Project File for processor at (6,0)
+INFO: [aiecompiler 77-6298] Generating CHESS Project File for processor at (6,1)
+INFO: [aiecompiler 77-6298] Generating CHESS Project File for processor at (6,2)
+INFO: [aiecompiler 77-6298] Generating CHESS Project File for processor at (6,3)
+DEBUG:LinkerGen:### Done with Linker and Elf Generation Pass
+DEBUG:ElfGen:### Entering ELF GENERATOR pass
+INFO: [aiecompiler 77-404] Executing Cmd: make -C /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/aie -O -j8 -f 5_0.llgen.Makefile -f 5_4.llgen.Makefile -f 6_0.llgen.Makefile all 2>&1
+INFO: [aiecompiler 77-404] Executing Cmd: make -C /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/aie -O -j8 -f 5_0.elfgen.Makefile -f 5_4.elfgen.Makefile -f 6_0.elfgen.Makefile all 2>&1
+INFO: [aiecompiler 77-404] Executing Cmd: make -C /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/aie -O -j8 -f 5_2.llgen.Makefile -f 5_3.llgen.Makefile -f 5_5.llgen.Makefile -f 5_6.llgen.Makefile -f 5_7.llgen.Makefile -f 6_1.llgen.Makefile -f 6_2.llgen.Makefile -f 6_3.llgen.Makefile all 2>&1
+INFO: [aiecompiler 77-404] Executing Cmd: make -C /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/aie -O -j8 -f 5_2.elfgen.Makefile -f 5_3.elfgen.Makefile -f 5_5.elfgen.Makefile -f 5_6.elfgen.Makefile -f 5_7.elfgen.Makefile -f 6_1.elfgen.Makefile -f 6_2.elfgen.Makefile -f 6_3.elfgen.Makefile all 2>&1
+DEBUG:ElfGen:### Done with ELF GENERATOR pass
+DEBUG:PLAnalysis:### Entering PL ANALYSIS pass
+DEBUG:PLAnalysis:### Completing PL ANALYSIS pass
+DEBUG:CControlProgramMaker:### Entering CONTROL PROGRAM MAKER pass
+INFO: [aiecompiler 77-5774] The AIE partition identified post placement and routing on basis of used columns is '4:7'
+DEBUG:CControlProgramMaker:adfApiLogLevel = 2
+DEBUG:CControlProgramMaker:### Done with CONTROL PROGRAM MAKER pass
+DEBUG:CompilePLBlocks:### Entering Compile PL Blocks pass
+INFO: [aiecompiler 77-6226] ### Compiling PL Block ps_i28
+INFO: [aiecompiler 77-6311] Opened file : /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/ps/c_rts/systemC/generated-source/genwrapper_for_ps_i28.cpp
+INFO: [aiecompiler 77-404] Executing Cmd: make -C /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/ps/c_rts/systemC -f Makefile all
+DEBUG:CompilePLBlocks:### Done with Compile PL Blocks pass
+DEBUG:AIEConfigGenerator:### Entering AIE CDO Generator pass
+INFO: [aiecompiler 77-6311] Opened file : /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/ps/cdo/generated-source/cdo_main.cpp
+INFO: [aiecompiler 77-6311] Opened file : /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/ps/cdo/generated-source/gen_cdo.cpp
+INFO: [aiecompiler 77-6311] Opened file : /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/ps/cdo/generated-source/gen_cdo.h
+INFO: [aiecompiler 77-6311] Opened file : /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/ps/cdo/Makefile
+INFO: [aiecompiler 77-404] Executing Cmd: make -C /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/ps/cdo -f Makefile all
+DEBUG:AIEConfigGenerator:### Done with AIE CDO Generator pass
+DEBUG:AIEConfigForTrace:### Started AIE CONFIG FOR TRACE Generator pass
+DEBUG:AIEConfigForTrace:### Done with AIE CONFIG FOR TRACE Generator pass
+DEBUG:ControlProgramData:### Entering Control Program Data Generation pass
+DEBUG:ControlProgramData:### Completing Control Program Data Generation pass
+INFO: [aiecompiler 77-6288] Entering Compiler Report Generator pass 
+INFO: [aiecompiler 77-6230] ####Writing Placement For Nodes 
+INFO: [aiecompiler 77-6282] Done with AIE Tools Report Generator pass 
+INFO: [aiecompiler 77-6228] ### Entering Packager pass
+INFO: [aiecompiler 77-1083] Adding hardware components under: /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/temp/hw.o 
+INFO: [aiecompiler 77-1085] Adding software components under: /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/temp/sw.o 
+INFO: [aiecompiler 77-5380] Adding config components under: /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/temp/cfg.o
+INFO: [aiecompiler 77-1086] Generating hand-off archive: libadf.a
+INFO: [aiecompiler 77-6227] ### Done with Packager pass
+INFO: [aiecompiler 77-6439] Run completed. Find additional information in:
+	Guidance: /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/reports/guidance.html
+INFO: [aiecompiler 77-6440] Use the vitis_analyzer tool to visualize and navigate the relevant reports. Run: 
+	vitis_analyzer /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325/./Work/app.aiecompile_summary
+
+Compilation Complete
+(WARNING:15, CRITICAL-WARNING:0, ERROR:0)
