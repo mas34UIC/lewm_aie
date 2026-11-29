@@ -1,6 +1,8 @@
 {% set P = L.op_impl.parameters %}
 {% from 'variants/placement.jinja' import buffer_locations %}
 struct {{L.struct_name}} {
+ static constexpr bool SHARED_PREFIX = {{ "true" if P.shared_prefix else "false" }};
+ static constexpr int STATE_BYTES = SHARED_PREFIX ? 6144 : 4096;
  static constexpr int CAS_NUM = {{P.parallelism.cas_num}};
  static constexpr int CAS_LENGTH = {{P.parallelism.cas_length}};
  using in1_t = {{P.precision.in1.c_type}};

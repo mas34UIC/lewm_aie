@@ -27,6 +27,7 @@ class ModuleConfig:
     bias_codes: tuple
     exp_lut: tuple
     alternating_horizontal: bool
+    shared_prefix: bool
 class ModuleVariant(OpImplVariant):
     plevel=10
     supported_directives=frozenset({'parallelism'})
@@ -39,7 +40,7 @@ class ModuleVariant(OpImplVariant):
             for i,t in enumerate(ts):
                 views[t.name]=build_tensor_view(node,t,direction,full_inner=t.shape[1],tile_inner=t.shape[1],tile_inner_raw=t.shape[1],full_outer=4,tile_outer=1,tile_outer_raw=1)
                 precision[('in' if direction=='inputs' else 'out')+str(i+1)]=resolve_exact_storage_dtype(t.precision,namespace=t.name,layer_name=node.name)
-        return ModuleConfig(precision,ParallelismConfig(cas_num=4,contract='outer'),views,tuple(node.metadata.get('bias_codes',[0]*48)),tuple(round(32768*math.exp(-g/16)) for g in range(256)),device.alternating_horizontal)
+        return ModuleConfig(precision,ParallelismConfig(cas_num=4,contract='outer'),views,tuple(node.metadata.get('bias_codes',[0]*48)),tuple(round(32768*math.exp(-g/16)) for g in range(256)),device.alternating_horizontal,bool(node.metadata.get("shared_prefix",False)))
     def input_precision(self,config,role):
         roles={'cached_qk':['qkv','control'],'masked_softmax':['scores','descriptor'],'cached_value_product':['qkv','probabilities','descriptor']}[self.op_type]
         return config.precision['in'+str(roles.index(role)+1)]

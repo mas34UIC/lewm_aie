@@ -1,0 +1,50 @@
+Stage A saved-artifact audit (2026-11-28); no Vitis rerun
+Source: experiments/autoregression/results/
+full_block_closed-loop_stream_aie_1795899381815217743_analysis_1795909118980572022*
+
+Correctness (measured): all ten complete input/output frames, 7680 codes each.
+All input and output codes independently compared equal to closed-loop x86
+1795657472121482517. Seeds and seven feedback transitions pass. Stateful replay
+600/7680 differ, max1; autonomous drift max2; no saturated outputs.
+
+Timing (measured): history start to first future prediction71142.4ns;
+seven dependent intervals mean24929.371ns, min24924.8 max24931.2;
+return observation gap435.2ns every step; mean forward gap24494.171ns.
+Return observation gap is1.746% of dependent interval, not isolated controller
+compute cost. 3.088us prerecorded pipeline spacing is not dependent latency.
+Simulator263.608001us /1212.08s wall. Package recovered after compiler printed
+Compilation Complete and aborted in munmap_chunk; simulation validated the
+package, not a clean compiler process exit.
+
+Profiles: ten-call averages, function+descendant cycles; ranges across kernels.
+Class                              instances  min cc   max cc
+masked_softmax_kernel                      4    3666     3666
+cached_qk_kernel                           4    3171     3171
+dense_vector_last                         32     597     1365
+dense_vector_middle                      114     367     1247
+layernorm_i8_tiled                         3    1014     1014
+cached_value_product_kernel                4     911      911
+dense_vector_first                        32     288      690
+qkv_repack_kernel                          1     398      398
+rollout_gather                             1     267      267
+rollout_scatter (two separate kernels)     2     208      208
+dynamic_affine_kernel                      4      92       92
+rollout_controller                         1   30727    30727
+
+Interpretation/optimization shortlist (not a critical-path decomposition):
+1. Masked softmax and cached QK are largest predictor kernel averages. Inspect
+   their work and dependency path first if optimizing latency; history lengths
+   vary across the ten calls, and profile durations can include blocking.
+2. Dense cascades and three serial LayerNorm operations warrant per-operation
+   timing before changing parallelism. Summing tile costs double-counts parallel
+   execution; class ranges alone do not rank individual dense operations.
+3. Repack and cache data movement are secondary candidates. Saved profiles do
+   not separate all lock/DMA waiting from arithmetic. Request a focused trace
+   only to answer a specific unresolved cost question.
+4. Do not optimize controller based on30727cc: it includes the full predictor
+   wait. Scatter208cc/gather267cc remain at the small-benchmark vector costs.
+
+No kernel tuning now. Shared prefix targets repeated initialization, not the
+approximately24.93us subsequent decode dependency. One invocation contains four
+lanes. Interleaving independent groups requires a later scheduler/cache-capacity
+change; snapshot reuse by itself does not create pipeline concurrency.

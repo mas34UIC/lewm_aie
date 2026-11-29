@@ -21,7 +21,7 @@ public:
  pin_buffer(kk[c].out[0],ConfigT::OUT1_BUFFER_LOCATIONS[c],COL_START,ROW_START);
  }}
  cached_value_product_graph() { for(int c=0;c<4;++c) {
- kk[c]=kernel::create_object<cached_value_product_kernel<ConfigT>>(std::vector<int8_t>(4096,0));
+ kk[c]=kernel::create_object<cached_value_product_kernel<ConfigT>>(std::vector<int8_t>(ConfigT::STATE_BYTES,0));
  source(kk[c])="cached_value_product.cpp"; runtime<ratio>(kk[c])=1.0;
  connect<>(in1[c],kk[c].in[0]); dimensions(kk[c].in[0])={3072};
  connect<>(in2[c],kk[c].in[1]); dimensions(kk[c].in[1])={48};

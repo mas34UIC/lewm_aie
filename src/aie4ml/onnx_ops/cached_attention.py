@@ -30,13 +30,14 @@ def build_cached_attention_onnx(nodes, initializers, value_infos, *, src, contro
     return dst
 
 
-def make_cached_attention_model(bias_q, *, modular=True):
+def make_cached_attention_model(bias_q, *, modular=True, shared_prefix=False):
+    if shared_prefix and not modular: raise ValueError("shared prefix requires modular attention")
     nodes, initializers, infos = [], [], []
     initializers.extend([numpy_helper.from_array(np.float32(2**-4), 'qkv_scale'),
                          numpy_helper.from_array(np.int8(0), 'qkv_zero')])
     nodes.append(helper.make_node('DequantizeLinear', ['qkv_q','qkv_scale','qkv_zero'], ['qkv']))
     if modular:
-        out = build_modular_cached_attention_onnx(nodes, initializers, infos, src='qkv', control='control', bias_q=bias_q)
+        out = build_modular_cached_attention_onnx(nodes, initializers, infos, src='qkv', control='control', bias_q=bias_q, shared_prefix=shared_prefix)
     else:
         out = build_cached_attention_onnx(nodes, initializers, infos, src='qkv', control='control', bias_q=bias_q)
     graph = helper.make_graph(nodes, 'cached_attention', [
@@ -50,12 +51,12 @@ def make_cached_attention_model(bias_q, *, modular=True):
     return model
 
 
-def build_modular_cached_attention_onnx(nodes, initializers, infos, *, src, control, bias_q, prefix=""):
+def build_modular_cached_attention_onnx(nodes, initializers, infos, *, src, control, bias_q, prefix="", shared_prefix=False):
     """Compose three modules from an existing QDQ view and raw control."""
     from .cached_qk import build_cached_qk_onnx
     from .masked_softmax import build_masked_softmax_onnx
     from .cached_value_product import build_cached_value_product_onnx
-    scores, descriptor = build_cached_qk_onnx(nodes, initializers, infos, src=src, control=control, bias_q=bias_q, prefix=prefix+'cached_qk')
+    scores, descriptor = build_cached_qk_onnx(nodes, initializers, infos, src=src, control=control, bias_q=bias_q, prefix=prefix+'cached_qk', shared_prefix=shared_prefix)
     probabilities = build_masked_softmax_onnx(nodes, initializers, infos, src=scores, descriptor=descriptor, prefix=prefix+'masked_softmax')
-    out = build_cached_value_product_onnx(nodes, initializers, infos, src=src, probabilities=probabilities, descriptor=descriptor, prefix=prefix+'cached_value_product')
+    out = build_cached_value_product_onnx(nodes, initializers, infos, src=src, probabilities=probabilities, descriptor=descriptor, prefix=prefix+'cached_value_product', shared_prefix=shared_prefix)
     return out

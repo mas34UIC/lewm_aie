@@ -1,0 +1,22 @@
+{
+  "purpose": "Preserved capture provenance; generated workstation package must be retained on workstation",
+  "aie_analysis": "full_block_closed-loop_stream_aie_1795899381815217743_analysis_1795909118980572022",
+  "x86": "full_block_x86_1795657472121482517",
+  "exact_code_comparison": true,
+  "sha256": {
+    "experiments/autoregression/results/full_block_closed-loop_stream_aie_1795899381815217743_analysis_1795909118980572022_feedback_input.txt": "c291df1a1dcf6462663cb7ad94b825b270247f97e11b3be22ad7a5bc61ebfad4",
+    "experiments/autoregression/results/full_block_x86_1795657472121482517_feedback_input.txt": "84b2f3420cda55974299336212b757be04e0d54f91eae5287fb662f1ba043228",
+    "experiments/autoregression/results/full_block_closed-loop_stream_aie_1795899381815217743_analysis_1795909118980572022_y_p0.txt": "4f3942a5bb7b6383d0eaf88998ffe94c60407e41e6f1e7460b55f18128b8bf27",
+    "experiments/autoregression/results/full_block_x86_1795657472121482517_y_p0.txt": "90578bd68e8a20c9b2a756934450df4d6bc29abfafe9713fca64a73c522bcf9d",
+    "experiments/autoregression/results/full_block_closed-loop_stream_aie_1795899381815217743_analysis_1795909118980572022_y_p1.txt": "73c5047ae4f74aaba134f6407dab270052cf89d7b405c12620bf24f8c7eb08d2",
+    "experiments/autoregression/results/full_block_x86_1795657472121482517_y_p1.txt": "ca0c55b85bc6b6f796aca782158539f0de2aac6aa8f59c5d08728036628611ee",
+    "experiments/autoregression/results/full_block_closed-loop_stream_aie_1795899381815217743_analysis_1795909118980572022_y_p2.txt": "c0036232569a34c539c503cf9f5586a327e181bb85e246645b9bfa47f29ac548",
+    "experiments/autoregression/results/full_block_x86_1795657472121482517_y_p2.txt": "b5a37c88eb8a77b434789d959d933d98810eedbdcf819bb795c4d26b891e7c49",
+    "experiments/autoregression/results/full_block_closed-loop_stream_aie_1795899381815217743_analysis_1795909118980572022_y_p3.txt": "db03c9860f0a9f333090f7eb092ae27c3beb51478430309321def78ea5b130b5",
+    "experiments/autoregression/results/full_block_x86_1795657472121482517_y_p3.txt": "a27c0f435b7a0427d3c727a96b09e5aa6e72ed86c9af914a4111368049b85a55",
+    "experiments/autoregression/results/full_block_closed-loop_stream_aie_1795899381815217743_analysis_1795909118980572022_y_p4.txt": "b4aec20f3579abb3b474794176a7fdcc7c5f35a690c477aa0be49252ab801845",
+    "experiments/autoregression/results/full_block_x86_1795657472121482517_y_p4.txt": "aa825c891a537d42fd6ae3012a17cb18ee3eb9cb11db5834c55989b2b2c8629c",
+    "experiments/autoregression/results/full_block_closed-loop_stream_aie_1795899381815217743_analysis_1795909118980572022_y_p5.txt": "ef6fc1d04a320fc4866c786883e2308a3c98f37acbac477fb00b6b526715f32b",
+    "experiments/autoregression/results/full_block_x86_1795657472121482517_y_p5.txt": "9c3f58971dd7d707715eb2b9e8c1b9da352ae56e14aadd78f76da4a785e913cc"
+  }
+}

@@ -40,13 +40,15 @@ class ModuleTests(unittest.TestCase):
                                        'aie::rounding_mode', 'aie::saturation_mode'):
                             self.assertNotIn(symbol, header)
                         if name != 'masked_softmax':
-                            self.assertIn('int8_t (&state)[4096]', header)
+                            self.assertIn('int8_t (&state)[ConfigT::STATE_BYTES]', header)
                             self.assertIn('REGISTER_PARAMETER(state)', header)
-                            self.assertIn(f'{name}_kernel(int8_t (&storage)[4096])', header)
+                            self.assertIn('SHARED_PREFIX = false', config.group(1))
+                            self.assertIn('STATE_BYTES = SHARED_PREFIX ? 6144 : 4096', config.group(1))
+                            self.assertIn(f'{name}_kernel(int8_t (&storage)[ConfigT::STATE_BYTES])', header)
                         if name == 'cached_value_product':
-                            self.assertIn('cached_value_product_kernel(int8_t (&storage)[4096]);', header)
+                            self.assertIn('cached_value_product_kernel(int8_t (&storage)[ConfigT::STATE_BYTES]);', header)
                             cpp = (sources / f'{name}.cpp').read_text()
-                            self.assertRegex(cpp, r'cached_value_product_kernel<ConfigT>::cached_value_product_kernel\(int8_t \(&storage\)\[4096\]\)\s*:\s*state\(storage\)')
+                            self.assertRegex(cpp, r'cached_value_product_kernel<ConfigT>::cached_value_product_kernel\(int8_t \(&storage\)\[ConfigT::STATE_BYTES\]\)\s*:\s*state\(storage\)')
                             self.assertIn('aie::set_rounding(aie::rounding_mode::conv_even)', cpp)
                             self.assertIn('aie::set_saturation(aie::saturation_mode::saturate)', cpp)
 

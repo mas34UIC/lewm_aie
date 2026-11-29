@@ -18,6 +18,9 @@ def handle(ctx,node,node_name,directives):
         bias=tuple(int(v) for v in attr(node,'bias_codes'))
         if len(bias)!=48 or any(abs(v)>2**31-1-64*128*128 for v in bias): raise ValueError('unsafe bias')
         metadata['bias_codes']=bias
+    prefix = attr(node, 'shared_prefix', 0)
+    if prefix not in (0,1): raise ValueError('shared_prefix must be 0 or 1')
+    metadata['shared_prefix'] = bool(prefix)
     outputs=[]
     for n,(cols,w,f,s) in zip(node.output,outs):
         if ctx.output_shape(n,node_name)!=(4,cols): raise ValueError('invalid output shape')
