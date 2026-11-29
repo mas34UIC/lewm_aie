@@ -1,0 +1,12 @@
+BEIGN FIFO Recommendation Report 
+---------------------------------------------------------------------------------------------------------------------
+Buffer Net Name  = net109  	| From Port : kk[3].out[0]	| To Port : kk[3].in[0]	| Recomended Max FIFO depth = 12
+Buffer Net Name  = D_net109	| From Port : kk[3].out[0]	| To Port : kk[3].in[0]	| Recomended Max FIFO depth = 12
+Buffer Net Name  = net99   	| From Port : kk[1].out[0]	| To Port : kk[1].in[0]	| Recomended Max FIFO depth = 12
+Buffer Net Name  = D_net99 	| From Port : kk[1].out[0]	| To Port : kk[1].in[0]	| Recomended Max FIFO depth = 12
+Buffer Net Name  = net104  	| From Port : kk[2].out[0]	| To Port : kk[2].in[0]	| Recomended Max FIFO depth = 12
+Buffer Net Name  = D_net104	| From Port : kk[2].out[0]	| To Port : kk[2].in[0]	| Recomended Max FIFO depth = 12
+Buffer Net Name  = net94   	| From Port : kk[0].out[0]	| To Port : kk[0].in[0]	| Recomended Max FIFO depth = 12
+Buffer Net Name  = D_net94 	| From Port : kk[0].out[0]	| To Port : kk[0].in[0]	| Recomended Max FIFO depth = 12
+---------------------------------------------------------------------------------------------------------------------
+END FIFO Recommendation Report.

@@ -1,0 +1,97 @@
+shared: compile wall seconds=865.219
+shared: simulation wall seconds=516.973
+predictor / shared: max reference difference=1, mismatches=195/7680, tolerance=1
+invocation 1: max=1, mismatches=40
+invocation 2: max=1, mismatches=24
+invocation 3: max=1, mismatches=41
+invocation 4: max=0, mismatches=0
+invocation 5: max=0, mismatches=0
+invocation 6: max=1, mismatches=18
+invocation 7: max=1, mismatches=25
+invocation 8: max=1, mismatches=16
+invocation 9: max=1, mismatches=21
+invocation 10: max=1, mismatches=10
+1: group/command=[0, 1], complete_ns=33804.8, interval_ns=None
+2: group/command=[0, 6], complete_ns=38134.4, interval_ns=4329.5999999999985
+3: group/command=[1, 7], complete_ns=41660.8, interval_ns=3526.4000000000015
+4: group/command=[0, 1], complete_ns=43184.0, interval_ns=1523.199999999997
+5: group/command=[0, 10], complete_ns=46764.8, interval_ns=3580.800000000003
+6: group/command=[1, 0], complete_ns=49820.8, interval_ns=3056.0
+7: group/command=[0, 11], complete_ns=53148.8, interval_ns=3328.0
+8: group/command=[0, 0], complete_ns=56012.8, interval_ns=2864.0
+9: group/command=[1, 11], complete_ns=59324.8, interval_ns=3312.0
+10: group/command=[1, 0], complete_ns=62172.8, interval_ns=2848.0
+Prerecorded predictor boundary. Mixed intervals are not isolated restore cost or autoregressive latency.
+==============================================================================
+  aie4ml  |  AIE project report
+  /workspace/eda/aie4ml/experiments/shared_prefix/build/predictor_prefix_replacement_aie_1795990112438721426/shared
+==============================================================================
+  17 ops on 198 AIE tiles, 11 memtile buffers (46,592 B)
+  Device: xcve2802-vsvh1760-2MP-e-S (AIE-ML), AIE clock: 1.25 GHz
+  Design search (throughput): 198 tiles of 240, 11 legs through a memory tile
+
+Latency  (first input beat to output complete; excludes start-up and initial weight initialization)
+    latency              28,067 cc      22,453.6 ns   first invocation
+      compute            18,381 cc      14,704.8 ns   average stage costs, 17 stages; not first-sample decomposition
+      data move             n/a   (requires matching per-invocation measurements)
+
+Throughput  (steady state)
+    output interval        3,940 cc      3,152.2 ns   avg (1,523.2 min)
+    sample rate           0.317 MS/s   sustained, one sample per interval
+    compute rate       5,987.61 GOP/s    18,874,368 ops/inference
+
+Per-stage cost
+    op                         kernel                 tiles   cc/iter        ns   busy  prog B
+    masked_softmax_aie         masked_softmax_kernel      4     3,509   2,807.2  68.5%   1,872
+    cached_qk_aie              cached_qk_kernel           4     3,198   2,558.4  68.1%   4,320
+    qkv_aie                    dense_vector_middle       42     1,941   1,552.8  23.9%   1,504
+    mlp_fc2_aie                dense_vector_last         32     1,391   1,112.8  23.6%   1,424
+    predictor_output_fc2_aie   dense_vector_last         24     1,324   1,059.2  20.7%   1,248
+    cached_value_product_aie   cached_value_product_kernel     4     1,052     841.6  20.1%   4,208
+    predictor_output_norm_aie  layernorm_i8_tiled         1     1,015     812.0  16.7%   2,736
+    norm1_aie                  layernorm_i8_tiled         1     1,015     812.0  88.5%   2,736
+    norm2_aie                  layernorm_i8_tiled         1     1,015     812.0  18.1%   2,736
+    predictor_output_fc1_aie   dense_vector_last         24       846     676.8  13.6%   1,520
+    output_projection_aie      dense_vector_last         24       720     576.0  13.4%   1,456
+    mlp_fc1_aie                dense_vector_last         32       589     471.2  10.3%   1,520
+    qkv_repack_aie             qkv_repack_kernel          1       398     318.4  11.3%     864
+    dynamic_affine_add_residual_mlp_aie dynamic_affine_kernel      1        92      73.6   1.6%   1,248
+    dynamic_affine_add_mod_msa_aie dynamic_affine_kernel      1        92      73.6   8.0%   1,264
+    dynamic_affine_add_residual_msa_aie dynamic_affine_kernel      1        92      73.6   1.7%   1,248
+    dynamic_affine_add_mod_mlp_aie dynamic_affine_kernel      1        92      73.6   1.6%   1,264
+
+    by kernel class
+        dense_vector_last          4,870 cc    3,896.0 ns   26.5%
+        masked_softmax_kernel      3,509 cc    2,807.2 ns   19.1%
+        cached_qk_kernel           3,198 cc    2,558.4 ns   17.4%
+        layernorm_i8_tiled         3,045 cc    2,436.0 ns   16.6%
+        dense_vector_middle        1,941 cc    1,552.8 ns   10.6%
+        cached_value_product_kernel     1,052 cc      841.6 ns    5.7%
+        qkv_repack_kernel            398 cc      318.4 ns    2.2%
+        dynamic_affine_kernel        368 cc      294.4 ns    2.0%
+
+PLIO throughput
+    PLIO_ifm_0       IN      1076.23 MBps
+    PLIO_ifm_1       IN      1059.25 MBps
+    PLIO_ifm_2       IN      1058.78 MBps
+    PLIO_ifm_3       IN      6250.00 MBps
+    PLIO_ifm_4       IN      6250.00 MBps
+    PLIO_ifm_5       IN      6250.00 MBps
+    PLIO_ifm_6       IN      6250.00 MBps
+    PLIO_ifm_7       IN       207.86 MBps
+    PLIO_ifm_8       IN       207.84 MBps
+    PLIO_ifm_9       IN       199.93 MBps
+    PLIO_ifm_10      IN       199.92 MBps
+    PLIO_ifm_11      IN       187.42 MBps
+    PLIO_ofm_0       OUT       45.08 MBps
+    PLIO_ofm_1       OUT       45.08 MBps
+    PLIO_ofm_2       OUT       45.08 MBps
+    PLIO_ofm_3       OUT       45.08 MBps
+    PLIO_ofm_4       OUT       45.08 MBps
+    PLIO_ofm_5       OUT       45.08 MBps
+
+Memory high-water (worst core)
+    program     4,320 /  16,384 B   26.4%  across 198 cores
+    stack         224 /   2,048 B   10.9%  across 198 cores
+    heap          516 /     613 B   84.2%  across 198 cores
+log: [INFO] : Simulation Finished, Sim result: 0 Total Simulation time 69017601 ps, Wall clock time 514.41 s

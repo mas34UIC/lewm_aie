@@ -1,0 +1,5694 @@
+{
+    "inputs": [
+        {
+            "type": "plio",
+            "dataFile": "data/ifm_c0.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ifm_0",
+            "direction": "input",
+            "index": 0,
+            "ports": [
+                {
+                    "portName": "in[0]",
+                    "qualifiedName": "dut.dut.norm1_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 768,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ifm[0]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/ifm_c1.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ifm_1",
+            "direction": "input",
+            "index": 1,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.dynamic_affine_add_mod_msa_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 768,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ifm[1]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/ifm_c2.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ifm_2",
+            "direction": "input",
+            "index": 2,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.dynamic_affine_add_mod_msa_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 768,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ifm[2]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/ifm_c3.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ifm_3",
+            "direction": "input",
+            "index": 3,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.cached_qk_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 8,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ifm[3]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/ifm_c4.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ifm_4",
+            "direction": "input",
+            "index": 4,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.cached_qk_aie.kk[1]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 8,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ifm[4]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/ifm_c5.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ifm_5",
+            "direction": "input",
+            "index": 5,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.cached_qk_aie.kk[2]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 8,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ifm[5]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/ifm_c6.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ifm_6",
+            "direction": "input",
+            "index": 6,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.cached_qk_aie.kk[3]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 8,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ifm[6]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/ifm_c7.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ifm_7",
+            "direction": "input",
+            "index": 7,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.dynamic_affine_add_residual_msa_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 768,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ifm[7]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/ifm_c8.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ifm_8",
+            "direction": "input",
+            "index": 8,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.dynamic_affine_add_residual_msa_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 768,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ifm[8]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/ifm_c9.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ifm_9",
+            "direction": "input",
+            "index": 9,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.dynamic_affine_add_mod_mlp_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 768,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ifm[9]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/ifm_c10.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ifm_10",
+            "direction": "input",
+            "index": 10,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.dynamic_affine_add_mod_mlp_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 768,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ifm[10]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/ifm_c11.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ifm_11",
+            "direction": "input",
+            "index": 11,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.dynamic_affine_add_residual_mlp_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 768,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ifm[11]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 12,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.norm1_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int16",
+                    "direction": "in",
+                    "blockSize": 1536,
+                    "isSync": false,
+                    "dimensions": [
+                        768
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.gamma1[0]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 13,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.norm1_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int16",
+                    "direction": "in",
+                    "blockSize": 1536,
+                    "isSync": false,
+                    "dimensions": [
+                        768
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.beta1[0]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 14,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[0]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 15,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 1792,
+                    "isSync": false,
+                    "dimensions": [
+                        448
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias3[0]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 16,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[1]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[1]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 17,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[2]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[2]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 18,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[3]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[3]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 19,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[4]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[4]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 20,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[5]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[5]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 21,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[6]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[6]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 22,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[6]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 1792,
+                    "isSync": false,
+                    "dimensions": [
+                        448
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias3[1]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 23,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[7]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[7]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 24,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[8]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[8]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 25,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[9]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[9]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 26,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[10]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[10]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 27,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[11]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[11]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 28,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[12]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[12]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 29,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[12]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 1792,
+                    "isSync": false,
+                    "dimensions": [
+                        448
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias3[2]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 30,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[13]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[13]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 31,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[14]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[14]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 32,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[15]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[15]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 33,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[16]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[16]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 34,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[17]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[17]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 35,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[18]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[18]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 36,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[18]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 1792,
+                    "isSync": false,
+                    "dimensions": [
+                        448
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias3[3]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 37,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[19]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[19]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 38,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[20]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[20]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 39,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[21]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[21]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 40,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[22]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[22]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 41,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[23]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[23]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 42,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[24]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[24]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 43,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[24]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 1792,
+                    "isSync": false,
+                    "dimensions": [
+                        448
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias3[4]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 44,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[25]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[25]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 45,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[26]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[26]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 46,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[27]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[27]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 47,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[28]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[28]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 48,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[29]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[29]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 49,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[30]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[30]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 50,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[30]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 1792,
+                    "isSync": false,
+                    "dimensions": [
+                        448
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias3[5]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 51,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[31]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[31]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 52,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[32]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[32]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 53,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[33]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[33]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 54,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[34]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[34]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 55,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[35]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[35]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 56,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[36]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[36]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 57,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[36]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 1792,
+                    "isSync": false,
+                    "dimensions": [
+                        448
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias3[6]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 58,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[37]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[37]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 59,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[38]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[38]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 60,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[39]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[39]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 61,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[40]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[40]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 62,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.qkv_aie.kk[41]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 14336,
+                    "isSync": false,
+                    "dimensions": [
+                        14336
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts3[41]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 63,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "isSync": false,
+                    "dimensions": [
+                        8192
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts8[0]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 64,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 256,
+                    "isSync": false,
+                    "dimensions": [
+                        64
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias8[0]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 65,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[1]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "isSync": false,
+                    "dimensions": [
+                        8192
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts8[1]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 66,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[2]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "isSync": false,
+                    "dimensions": [
+                        8192
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts8[2]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 67,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[3]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "isSync": false,
+                    "dimensions": [
+                        8192
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts8[3]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 68,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[4]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "isSync": false,
+                    "dimensions": [
+                        8192
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts8[4]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 69,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[5]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "isSync": false,
+                    "dimensions": [
+                        8192
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts8[5]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 70,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[6]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "isSync": false,
+                    "dimensions": [
+                        8192
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts8[6]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 71,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[7]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "isSync": false,
+                    "dimensions": [
+                        8192
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts8[7]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 72,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[8]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "isSync": false,
+                    "dimensions": [
+                        8192
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts8[8]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 73,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[8]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 256,
+                    "isSync": false,
+                    "dimensions": [
+                        64
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias8[1]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 74,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[9]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "isSync": false,
+                    "dimensions": [
+                        8192
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts8[9]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 75,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[10]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "isSync": false,
+                    "dimensions": [
+                        8192
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts8[10]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 76,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[11]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "isSync": false,
+                    "dimensions": [
+                        8192
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts8[11]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 77,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[12]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "isSync": false,
+                    "dimensions": [
+                        8192
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts8[12]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 78,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[13]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "isSync": false,
+                    "dimensions": [
+                        8192
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts8[13]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 79,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[14]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "isSync": false,
+                    "dimensions": [
+                        8192
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts8[14]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 80,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[15]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "isSync": false,
+                    "dimensions": [
+                        8192
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts8[15]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 81,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[16]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "isSync": false,
+                    "dimensions": [
+                        8192
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts8[16]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 82,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[16]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 256,
+                    "isSync": false,
+                    "dimensions": [
+                        64
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias8[2]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 83,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[17]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "isSync": false,
+                    "dimensions": [
+                        8192
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts8[17]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 84,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[18]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "isSync": false,
+                    "dimensions": [
+                        8192
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts8[18]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 85,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[19]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "isSync": false,
+                    "dimensions": [
+                        8192
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts8[19]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 86,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[20]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "isSync": false,
+                    "dimensions": [
+                        8192
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts8[20]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 87,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[21]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "isSync": false,
+                    "dimensions": [
+                        8192
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts8[21]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 88,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[22]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "isSync": false,
+                    "dimensions": [
+                        8192
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts8[22]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 89,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.output_projection_aie.kk[23]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 8192,
+                    "isSync": false,
+                    "dimensions": [
+                        8192
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts8[23]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 90,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.norm2_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int16",
+                    "direction": "in",
+                    "blockSize": 1536,
+                    "isSync": false,
+                    "dimensions": [
+                        768
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.gamma10[0]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 91,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.norm2_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int16",
+                    "direction": "in",
+                    "blockSize": 1536,
+                    "isSync": false,
+                    "dimensions": [
+                        768
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.beta10[0]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 92,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[0]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 93,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 1024,
+                    "isSync": false,
+                    "dimensions": [
+                        256
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias12[0]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 94,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[1]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[1]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 95,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[2]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[2]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 96,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[3]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[3]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 97,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[4]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[4]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 98,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[4]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 1024,
+                    "isSync": false,
+                    "dimensions": [
+                        256
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias12[1]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 99,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[5]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[5]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 100,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[6]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[6]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 101,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[7]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[7]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 102,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[8]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[8]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 103,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[8]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 1024,
+                    "isSync": false,
+                    "dimensions": [
+                        256
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias12[2]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 104,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[9]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[9]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 105,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[10]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[10]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 106,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[11]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[11]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 107,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[12]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[12]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 108,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[12]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 1024,
+                    "isSync": false,
+                    "dimensions": [
+                        256
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias12[3]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 109,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[13]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[13]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 110,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[14]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[14]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 111,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[15]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[15]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 112,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[16]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[16]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 113,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[16]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 1024,
+                    "isSync": false,
+                    "dimensions": [
+                        256
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias12[4]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 114,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[17]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[17]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 115,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[18]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[18]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 116,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[19]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[19]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 117,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[20]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[20]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 118,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[20]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 1024,
+                    "isSync": false,
+                    "dimensions": [
+                        256
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias12[5]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 119,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[21]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[21]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 120,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[22]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[22]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 121,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[23]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[23]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 122,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[24]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[24]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 123,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[24]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 1024,
+                    "isSync": false,
+                    "dimensions": [
+                        256
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias12[6]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 124,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[25]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[25]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 125,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[26]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[26]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 126,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[27]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[27]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 127,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[28]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[28]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 128,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[28]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 1024,
+                    "isSync": false,
+                    "dimensions": [
+                        256
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias12[7]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 129,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[29]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[29]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 130,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[30]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[30]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 131,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc1_aie.kk[31]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts12[31]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 132,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[0]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 133,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 192,
+                    "isSync": false,
+                    "dimensions": [
+                        48
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias13[0]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 134,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[1]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[1]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 135,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[2]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[2]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 136,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[3]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[3]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 137,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[4]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[4]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 138,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[5]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[5]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 139,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[6]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[6]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 140,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[7]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[7]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 141,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[8]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[8]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 142,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[8]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 192,
+                    "isSync": false,
+                    "dimensions": [
+                        48
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias13[1]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 143,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[9]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[9]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 144,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[10]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[10]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 145,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[11]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[11]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 146,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[12]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[12]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 147,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[13]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[13]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 148,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[14]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[14]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 149,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[15]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[15]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 150,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[16]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[16]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 151,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[16]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 192,
+                    "isSync": false,
+                    "dimensions": [
+                        48
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias13[2]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 152,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[17]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[17]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 153,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[18]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[18]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 154,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[19]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[19]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 155,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[20]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[20]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 156,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[21]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[21]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 157,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[22]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[22]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 158,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[23]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[23]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 159,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[24]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[24]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 160,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[24]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 192,
+                    "isSync": false,
+                    "dimensions": [
+                        48
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias13[3]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 161,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[25]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[25]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 162,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[26]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[26]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 163,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[27]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[27]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 164,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[28]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[28]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 165,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[29]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[29]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 166,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[30]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[30]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 167,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.mlp_fc2_aie.kk[31]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 12288,
+                    "isSync": false,
+                    "dimensions": [
+                        12288
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts13[31]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 168,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_norm_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int16",
+                    "direction": "in",
+                    "blockSize": 1536,
+                    "isSync": false,
+                    "dimensions": [
+                        768
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.gamma15[0]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 169,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.predictor_output_norm_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int16",
+                    "direction": "in",
+                    "blockSize": 1536,
+                    "isSync": false,
+                    "dimensions": [
+                        768
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.beta15[0]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 170,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts16[0]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 171,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 2048,
+                    "isSync": false,
+                    "dimensions": [
+                        512
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias16[0]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 172,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[1]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts16[1]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 173,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[2]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts16[2]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 174,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[3]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts16[3]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 175,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[4]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts16[4]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 176,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[5]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts16[5]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 177,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[6]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts16[6]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 178,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[6]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 2048,
+                    "isSync": false,
+                    "dimensions": [
+                        512
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias16[1]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 179,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[7]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts16[7]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 180,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[8]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts16[8]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 181,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[9]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts16[9]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 182,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[10]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts16[10]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 183,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[11]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts16[11]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 184,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[12]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts16[12]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 185,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[12]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 2048,
+                    "isSync": false,
+                    "dimensions": [
+                        512
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias16[2]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 186,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[13]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts16[13]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 187,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[14]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts16[14]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 188,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[15]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts16[15]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 189,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[16]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts16[16]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 190,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[17]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts16[17]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 191,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[18]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts16[18]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 192,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[18]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 2048,
+                    "isSync": false,
+                    "dimensions": [
+                        512
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias16[3]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 193,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[19]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts16[19]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 194,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[20]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts16[20]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 195,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[21]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts16[21]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 196,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[22]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts16[22]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 197,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc1_aie.kk[23]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts16[23]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 198,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts17[0]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 199,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[0]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 128,
+                    "isSync": false,
+                    "dimensions": [
+                        32
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias17[0]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 200,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[1]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts17[1]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 201,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[2]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts17[2]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 202,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[3]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts17[3]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 203,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[4]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts17[4]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 204,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[4]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 128,
+                    "isSync": false,
+                    "dimensions": [
+                        32
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias17[1]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 205,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[5]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts17[5]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 206,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[6]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts17[6]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 207,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[7]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts17[7]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 208,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[8]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts17[8]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 209,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[8]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 128,
+                    "isSync": false,
+                    "dimensions": [
+                        32
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias17[2]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 210,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[9]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts17[9]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 211,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[10]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts17[10]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 212,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[11]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts17[11]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 213,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[12]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts17[12]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 214,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[12]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 128,
+                    "isSync": false,
+                    "dimensions": [
+                        32
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias17[3]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 215,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[13]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts17[13]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 216,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[14]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts17[14]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 217,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[15]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts17[15]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 218,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[16]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts17[16]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 219,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[16]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 128,
+                    "isSync": false,
+                    "dimensions": [
+                        32
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias17[4]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 220,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[17]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts17[17]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 221,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[18]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts17[18]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 222,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[19]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts17[19]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 223,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[20]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts17[20]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 224,
+            "ports": [
+                {
+                    "portName": "in[2]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[20]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int32",
+                    "direction": "in",
+                    "blockSize": 128,
+                    "isSync": false,
+                    "dimensions": [
+                        32
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.bias17[5]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 225,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[21]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts17[21]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 226,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[22]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts17[22]"
+            ]
+        },
+        {
+            "type": "rtp",
+            "direction": "input",
+            "index": 227,
+            "ports": [
+                {
+                    "portName": "in[1]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[23]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "rtp",
+                    "elementType": "int8",
+                    "direction": "in",
+                    "blockSize": 16384,
+                    "isSync": false,
+                    "dimensions": [
+                        16384
+                    ]
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.wts17[23]"
+            ]
+        }
+    ],
+    "outputs": [
+        {
+            "type": "plio",
+            "dataFile": "data/y_p0.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ofm_0",
+            "direction": "output",
+            "index": 0,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[3]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "out",
+                    "blockSize": 128,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ofm[0]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/y_p1.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ofm_1",
+            "direction": "output",
+            "index": 1,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[7]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "out",
+                    "blockSize": 128,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ofm[1]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/y_p2.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ofm_2",
+            "direction": "output",
+            "index": 2,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[11]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "out",
+                    "blockSize": 128,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ofm[2]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/y_p3.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ofm_3",
+            "direction": "output",
+            "index": 3,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[15]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "out",
+                    "blockSize": 128,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ofm[3]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/y_p4.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ofm_4",
+            "direction": "output",
+            "index": 4,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[19]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "out",
+                    "blockSize": 128,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ofm[4]"
+            ]
+        },
+        {
+            "type": "plio",
+            "dataFile": "data/y_p5.txt",
+            "dataWidth": "128",
+            "frequency": 0.0,
+            "hex": false,
+            "logicalName": "PLIO_ofm_5",
+            "direction": "output",
+            "index": 5,
+            "ports": [
+                {
+                    "portName": "out[0]",
+                    "qualifiedName": "dut.dut.predictor_output_fc2_aie.kk[23]",
+                    "graphName": "dut",
+                    "graphType": "dut_graph",
+                    "type": "iobuffer",
+                    "elementType": "int8",
+                    "direction": "out",
+                    "blockSize": 128,
+                    "addressingMode": "linear",
+                    "margin": 0,
+                    "isSync": true
+                }
+            ],
+            "qualifiedGraphPortAliasNames": [
+                "dut.dut.ofm[5]"
+            ]
+        }
+    ]
+}

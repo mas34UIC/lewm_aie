@@ -1,0 +1,29 @@
+independent: compile wall seconds=77.746
+independent: simulation wall seconds=0.902
+predictor / independent: max reference difference=1, mismatches=334/7680, tolerance=1
+invocation 1: max=1, mismatches=40
+invocation 2: max=1, mismatches=24
+invocation 3: max=1, mismatches=41
+invocation 4: max=1, mismatches=43
+invocation 5: max=1, mismatches=26
+invocation 6: max=1, mismatches=40
+invocation 7: max=1, mismatches=24
+invocation 8: max=1, mismatches=29
+invocation 9: max=1, mismatches=37
+invocation 10: max=1, mismatches=30
+Prerecorded predictor boundary. Mixed intervals are not isolated restore cost or autoregressive latency.
+shared: compile wall seconds=81.093
+shared: simulation wall seconds=0.854
+predictor / shared: max reference difference=1, mismatches=354/7680, tolerance=1
+invocation 1: max=1, mismatches=40
+invocation 2: max=1, mismatches=24
+invocation 3: max=1, mismatches=41
+invocation 4: max=1, mismatches=43
+invocation 5: max=1, mismatches=26
+invocation 6: max=1, mismatches=29
+invocation 7: max=1, mismatches=37
+invocation 8: max=1, mismatches=30
+invocation 9: max=1, mismatches=41
+invocation 10: max=1, mismatches=43
+Prerecorded predictor boundary. Mixed intervals are not isolated restore cost or autoregressive latency.
+Exact paired hardware equivalence: PASS (all ten mapped shared outputs, 7680 codes)
