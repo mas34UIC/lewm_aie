@@ -1,0 +1,89 @@
+shared: compile wall seconds=519.094
+shared: simulation wall seconds=282.487
+shared: max reference difference=1, mismatches=34/7680, tolerance=1
+invocation 1: max=0, mismatches=0
+invocation 2: max=0, mismatches=0
+invocation 3: max=1, mismatches=12
+invocation 4: max=0, mismatches=0
+invocation 5: max=0, mismatches=0
+invocation 6: max=1, mismatches=3
+invocation 7: max=1, mismatches=6
+invocation 8: max=1, mismatches=8
+invocation 9: max=1, mismatches=2
+invocation 10: max=1, mismatches=3
+1: group/command=[0, 1], complete_ns=26393.6, interval_ns=None
+2: group/command=[0, 6], complete_ns=30732.8, interval_ns=4339.200000000001
+3: group/command=[1, 7], complete_ns=34262.4, interval_ns=3529.600000000002
+4: group/command=[0, 1], complete_ns=35779.2, interval_ns=1516.7999999999956
+5: group/command=[0, 10], complete_ns=39360.0, interval_ns=3580.800000000003
+6: group/command=[1, 0], complete_ns=42422.4, interval_ns=3062.4000000000015
+7: group/command=[0, 11], complete_ns=45747.2, interval_ns=3324.7999999999956
+8: group/command=[0, 0], complete_ns=48598.4, interval_ns=2851.2000000000044
+9: group/command=[1, 11], complete_ns=51920.0, interval_ns=3321.5999999999985
+10: group/command=[1, 0], complete_ns=54774.4, interval_ns=2854.4000000000015
+Prerecorded full block only. Mixed intervals are not isolated restore cost or autoregressive latency.
+==============================================================================
+  aie4ml  |  AIE project report
+  /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_replacement_aie_1795983672156081335/shared
+==============================================================================
+  14 ops on 115 AIE tiles, 9 memtile buffers (44,800 B)
+  Device: xcve2802-vsvh1760-2MP-e-S (AIE-ML), AIE clock: 1.25 GHz
+  Design search (throughput): 115 tiles of 160, 9 legs through a memory tile
+
+Latency  (first input beat to output complete; excludes start-up and initial weight initialization)
+    latency              23,688 cc      18,950.4 ns   first invocation
+      compute            15,604 cc      12,483.2 ns   average stage costs, 14 stages; not first-sample decomposition
+      data move             n/a   (requires matching per-invocation measurements)
+
+Throughput  (steady state)
+    output interval        3,942 cc      3,153.4 ns   avg (1,516.8 min)
+    sample rate           0.317 MS/s   sustained, one sample per interval
+    compute rate       3,990.24 GOP/s    12,582,912 ops/inference
+
+Per-stage cost
+    op                         kernel                 tiles   cc/iter        ns   busy  prog B
+    masked_softmax_aie         masked_softmax_kernel      4     3,509   2,807.2  69.2%   1,872
+    cached_qk_aie              cached_qk_kernel           4     3,198   2,558.4  68.9%   4,320
+    qkv_aie                    dense_vector_middle       36     1,933   1,546.4  27.6%   1,504
+    mlp_fc2_aie                dense_vector_last         24     1,324   1,059.2  22.5%   1,248
+    cached_value_product_aie   cached_value_product_kernel     4     1,052     841.6  20.3%   4,208
+    norm1_aie                  layernorm_i8_tiled         1     1,015     812.0  89.5%   2,736
+    norm2_aie                  layernorm_i8_tiled         1     1,015     812.0  18.3%   2,736
+    output_projection_aie      dense_vector_last         12       954     763.2  17.8%   1,456
+    mlp_fc1_aie                dense_vector_last         24       838     670.4  14.7%   1,520
+    qkv_repack_aie             qkv_repack_kernel          1       398     318.4  11.4%     864
+    dynamic_affine_add_residual_msa_aie dynamic_affine_kernel      1        92      73.6   1.7%   1,248
+    dynamic_affine_add_residual_mlp_aie dynamic_affine_kernel      1        92      73.6   1.6%   1,248
+    dynamic_affine_add_mod_mlp_aie dynamic_affine_kernel      1        92      73.6   1.7%   1,264
+    dynamic_affine_add_mod_msa_aie dynamic_affine_kernel      1        92      73.6   8.1%   1,264
+
+    by kernel class
+        masked_softmax_kernel      3,509 cc    2,807.2 ns   22.5%
+        cached_qk_kernel           3,198 cc    2,558.4 ns   20.5%
+        dense_vector_last          3,116 cc    2,492.8 ns   20.0%
+        layernorm_i8_tiled         2,030 cc    1,624.0 ns   13.0%
+        dense_vector_middle        1,933 cc    1,546.4 ns   12.4%
+        cached_value_product_kernel     1,052 cc      841.6 ns    6.7%
+        qkv_repack_kernel            398 cc      318.4 ns    2.6%
+        dynamic_affine_kernel        368 cc      294.4 ns    2.4%
+
+PLIO throughput
+    PLIO_ifm_0       IN      1076.23 MBps
+    PLIO_ifm_1       IN      1059.25 MBps
+    PLIO_ifm_2       IN      1058.32 MBps
+    PLIO_ifm_3       IN      6250.00 MBps
+    PLIO_ifm_4       IN      6250.00 MBps
+    PLIO_ifm_5       IN      6250.00 MBps
+    PLIO_ifm_6       IN      6250.00 MBps
+    PLIO_ifm_7       IN       208.29 MBps
+    PLIO_ifm_8       IN       208.26 MBps
+    PLIO_ifm_9       IN       201.08 MBps
+    PLIO_ifm_10      IN       201.06 MBps
+    PLIO_ifm_11      IN       187.04 MBps
+    PLIO_ofm_0       OUT      269.18 MBps
+
+Memory high-water (worst core)
+    program     4,320 /  16,384 B   26.4%  across 115 cores
+    stack         224 /   2,048 B   10.9%  across 115 cores
+    heap          516 /     613 B   84.2%  across 115 cores
+log: [INFO] : Simulation Finished, Sim result: 0 Total Simulation time 61172401 ps, Wall clock time 280.34 s

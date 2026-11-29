@@ -1,0 +1,1345 @@
+
+****** v++ v2026.1.1 (64-bit)
+  **** SW Build 6605050 on 2026-09-03-23:49:03
+  **** Start of session at: Sun Nov 29 19:32:10 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+INFO: [v++ 60-1548] Creating build summary session with primary output /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/Work_x86/Work_x86.aiecompiler_summary, at Sun Nov 29 19:32:13 2026
+INFO: [v++ 82-10534] Setting option --aie.num-trace-streams to value 4
+INFO: [v++ 82-31] Launching aiecompiler: aiecompiler --config /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/Work_x86/aie_x86sim.cfg
+WARNING: The locale 'en_US.UTF-8' is not installed on your system.\nPlease install it by running:\n  Ubuntu/Debian: sudo locale-gen en_US.UTF-8 && sudo update-locale\n  RHEL/CentOS:   sudo localedef -i en_US -f UTF-8 en_US.UTF-8
+                                           AI Engine Compiler
+                                     Version 2026.1 (linux64-bit)
+                                     SW Build 8a00835 (release_2026_1_1) on 2026-08-31-10:44:37
+                          Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+                          Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+INFO: [aiecompiler 77-297] Cmd Line : /workspace/eda/AMD/2026.1.1/Vitis/aietools/bin/unwrapped/lnx64.o/aiecompiler --config /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/Work_x86/aie_x86sim.cfg 
+INFO: [aiecompiler 77-404] Executing Cmd: /workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/clang++ -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/include/c++/8.3.0 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/include/c++/8.3.0/x86_64-pc-linux-gnu -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/include  -Wno-error=reserved-user-defined-literal  -E  --std=c++17  -D__ADF_FRONTEND__ -D__AIE_ARCH__=20 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/include  -I .  -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/elementwise_add" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qk_scores" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_qk" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/masked_softmax" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/attention_common" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/causal_softmax" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qkv_repack" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_value_product" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/conv2d" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dense_bias_relu" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_attention" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/softmax" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/layer_norm" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dynamic_affine" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/matmul" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/rollout_controller" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/value_product" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/weights" -I "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src" /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/app.cpp > /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/app.ii
+INFO: [aiecompiler 77-404] Executing Cmd: /workspace/eda/AMD/2026.1.1/Vitis/aietools/bin/graph_preprocessor /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/app.ii -o /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/app.processed.ii -report-core-dump  --keep-intermediate-results=1 --  -std=c++17   -ftemplate-depth=2048  -Wno-return-stack-address  -Wno-missing-declarations  -Wno-parentheses-equality  -Wno-shift-negative-value  
+WARNING: The locale 'en_US.UTF-8' is not installed on your system.\nPlease install it by running:\n  Ubuntu/Debian: sudo locale-gen en_US.UTF-8 && sudo update-locale\n  RHEL/CentOS:   sudo localedef -i en_US -f UTF-8 en_US.UTF-8
+INFO: [aiecompiler 77-404] Executing Cmd: /workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/clang++ --gcc-install-dir=/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/lib/gcc/x86_64-pc-linux-gnu/8.3.0 -stdlib=libstdc++  -Wno-error=reserved-user-defined-literal   -std=c++17   -I .  /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/app.processed.ii -o /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/app.out -L /workspace/eda/AMD/2026.1.1/Vitis/aietools/lib/lnx64.o -g -O0 -Wl,--unresolved-symbols=ignore-all  -Wno-return-stack-address  -Wno-missing-declarations  -laiecompiler_client 
+clang++: warning: argument unused during compilation: '-I .' [-Wunused-command-line-argument]
+INFO: [aiecompiler 77-404] Executing Cmd: /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/app.out --kernel-linting true --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/elementwise_add" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qk_scores" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_qk" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/masked_softmax" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/attention_common" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/causal_softmax" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qkv_repack" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_value_product" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/conv2d" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dense_bias_relu" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_attention" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/softmax" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/layer_norm" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dynamic_affine" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/matmul" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/rollout_controller" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/value_product" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/weights" --include "/workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src" --workdir /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86 --part xcve2802-vsvh1760-2MP-e-S --aiearch aie-ml --log-level 2 --pl-axi-lite 0 --enable-multi-layer 0 --multi-layer-opt 0 --disable-dma-autostart 0 --enable-light-cdo 0 --large-program-memory 0 --swfifo-threshold 40 --enable-dma-fifo 1 --keep-intermediate-results 1 --target x86sim --dump-frontend-impl 0 --out-of-order-mode 0
+INFO: [aiecompiler 77-749] Reading logical device VC2802
+INFO: [aiecompiler 77-404] Executing Cmd: /workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/clang++ -D_X86SIM_LIBCPP_16 -std=c++2a -stdlib=libc++ -x c++-header ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/aie_core.h -o /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/aie_core.h.pch -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/runtime_cxx/libs/libcxx-16/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/lib/clang/20/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/target_aie_ml/chessdir -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/osci_systemc/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/DWFC_fp/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/DWFC_fp_multifunc/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/dwfc_multifunc/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/runtime_cxx/libcxx-lite/include/ -Wno-return-stack-address -Wno-missing-declarations -Wno-parentheses-equality -Wno-shift-negative-value -Wno-bitwise-op-parentheses -Wno-unused-value -Wno-c++17-extensions
+In file included from /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/aie_core.h:358:
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/me_vmult_cfloat_emulated.h:399:1: warning: '/*' within block comment [-Wcomment]
+  399 | /** @name Emulated element-wise multiplication of complex float and complex float */
+      | ^
+1 warning generated.
+INFO: [aiecompiler 77-404] Executing Cmd: rm -f /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/app_kernels.json
+INFO: [aiecompiler 77-404] Executing Cmd: kernel_preprocessor /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/app_kernels.cpp -o /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/app_kernels.json -srcidx 0 -- -std=c++2a -stdlib=libc++  -include-pch /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/aie_core.h.pch -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/elementwise_add -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qk_scores -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_qk -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/masked_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/attention_common -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/causal_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qkv_repack -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/conv2d -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dense_bias_relu -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_attention -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/layer_norm -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dynamic_affine -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/matmul -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/rollout_controller -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/weights -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/versal_prod/lib/runtime_cxx/libs/libcxx-16/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/lib/clang/20/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/target_aie_ml/chessdir -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/DWFC_fp/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/DWFC_fp_multifunc/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/dwfc_multifunc/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/runtime_cxx/libcxx-lite/include/ -I ${XILINX_HLS}/include -I . -include aie_core.h -include me_defines.h -include aie_core.h -fconstexpr-steps=2000000 -Wno-return-stack-address -Wno-missing-declarations -Wno-parentheses-equality -Wno-shift-negative-value -Wno-bitwise-op-parentheses -Wno-unused-value -D__AIENGINE__ -D__PTHREAD_API__ -D__X86SIM__ -D_X86SIM_LIBCPP_16 -DLLVM -D__AIE_ARCH__=20 -D__SRCIDX__=0
+WARNING: The locale 'en_US.UTF-8' is not installed on your system.\nPlease install it by running:\n  Ubuntu/Debian: sudo locale-gen en_US.UTF-8 && sudo update-locale\n  RHEL/CentOS:   sudo localedef -i en_US -f UTF-8 en_US.UTF-8
+INFO: [aiecompiler 77-404] Executing Cmd: kernel_preprocessor /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/app_kernels.cpp -o /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/app_kernels.json -srcidx 1 -- -std=c++2a -stdlib=libc++  -include-pch /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/aie_core.h.pch -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/elementwise_add -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qk_scores -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_qk -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/masked_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/attention_common -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/causal_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qkv_repack -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/conv2d -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dense_bias_relu -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_attention -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/layer_norm -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dynamic_affine -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/matmul -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/rollout_controller -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/weights -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/versal_prod/lib/runtime_cxx/libs/libcxx-16/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/lib/clang/20/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/target_aie_ml/chessdir -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/DWFC_fp/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/DWFC_fp_multifunc/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/dwfc_multifunc/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/runtime_cxx/libcxx-lite/include/ -I ${XILINX_HLS}/include -I . -include aie_core.h -include me_defines.h -include aie_core.h -fconstexpr-steps=2000000 -Wno-return-stack-address -Wno-missing-declarations -Wno-parentheses-equality -Wno-shift-negative-value -Wno-bitwise-op-parentheses -Wno-unused-value -D__AIENGINE__ -D__PTHREAD_API__ -D__X86SIM__ -D_X86SIM_LIBCPP_16 -DLLVM -D__AIE_ARCH__=20 -D__SRCIDX__=1
+WARNING: The locale 'en_US.UTF-8' is not installed on your system.\nPlease install it by running:\n  Ubuntu/Debian: sudo locale-gen en_US.UTF-8 && sudo update-locale\n  RHEL/CentOS:   sudo localedef -i en_US -f UTF-8 en_US.UTF-8
+INFO: [aiecompiler 77-404] Executing Cmd: kernel_preprocessor /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/app_kernels.cpp -o /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/app_kernels.json -srcidx 2 -- -std=c++2a -stdlib=libc++  -include-pch /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/aie_core.h.pch -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/elementwise_add -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qk_scores -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_qk -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/masked_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/attention_common -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/causal_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qkv_repack -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/conv2d -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dense_bias_relu -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_attention -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/layer_norm -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dynamic_affine -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/matmul -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/rollout_controller -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/weights -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/versal_prod/lib/runtime_cxx/libs/libcxx-16/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/lib/clang/20/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/target_aie_ml/chessdir -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/DWFC_fp/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/DWFC_fp_multifunc/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/dwfc_multifunc/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/runtime_cxx/libcxx-lite/include/ -I ${XILINX_HLS}/include -I . -include aie_core.h -include me_defines.h -include aie_core.h -fconstexpr-steps=2000000 -Wno-return-stack-address -Wno-missing-declarations -Wno-parentheses-equality -Wno-shift-negative-value -Wno-bitwise-op-parentheses -Wno-unused-value -D__AIENGINE__ -D__PTHREAD_API__ -D__X86SIM__ -D_X86SIM_LIBCPP_16 -DLLVM -D__AIE_ARCH__=20 -D__SRCIDX__=2
+WARNING: The locale 'en_US.UTF-8' is not installed on your system.\nPlease install it by running:\n  Ubuntu/Debian: sudo locale-gen en_US.UTF-8 && sudo update-locale\n  RHEL/CentOS:   sudo localedef -i en_US -f UTF-8 en_US.UTF-8
+INFO: [aiecompiler 77-404] Executing Cmd: kernel_preprocessor /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/app_kernels.cpp -o /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/app_kernels.json -srcidx 3 -- -std=c++2a -stdlib=libc++  -include-pch /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/aie_core.h.pch -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/elementwise_add -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qk_scores -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_qk -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/masked_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/attention_common -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/causal_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qkv_repack -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/conv2d -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dense_bias_relu -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_attention -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/layer_norm -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dynamic_affine -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/matmul -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/rollout_controller -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/weights -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/versal_prod/lib/runtime_cxx/libs/libcxx-16/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/lib/clang/20/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/target_aie_ml/chessdir -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/DWFC_fp/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/DWFC_fp_multifunc/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/dwfc_multifunc/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/runtime_cxx/libcxx-lite/include/ -I ${XILINX_HLS}/include -I . -include aie_core.h -include me_defines.h -include aie_core.h -fconstexpr-steps=2000000 -Wno-return-stack-address -Wno-missing-declarations -Wno-parentheses-equality -Wno-shift-negative-value -Wno-bitwise-op-parentheses -Wno-unused-value -D__AIENGINE__ -D__PTHREAD_API__ -D__X86SIM__ -D_X86SIM_LIBCPP_16 -DLLVM -D__AIE_ARCH__=20 -D__SRCIDX__=3
+WARNING: The locale 'en_US.UTF-8' is not installed on your system.\nPlease install it by running:\n  Ubuntu/Debian: sudo locale-gen en_US.UTF-8 && sudo update-locale\n  RHEL/CentOS:   sudo localedef -i en_US -f UTF-8 en_US.UTF-8
+INFO: [aiecompiler 77-404] Executing Cmd: kernel_preprocessor /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/app_kernels.cpp -o /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/app_kernels.json -srcidx 4 -- -std=c++2a -stdlib=libc++  -include-pch /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/aie_core.h.pch -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/elementwise_add -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qk_scores -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_qk -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/masked_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/attention_common -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/causal_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qkv_repack -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/conv2d -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dense_bias_relu -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_attention -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/layer_norm -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dynamic_affine -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/matmul -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/rollout_controller -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/weights -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/versal_prod/lib/runtime_cxx/libs/libcxx-16/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/lib/clang/20/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/target_aie_ml/chessdir -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/DWFC_fp/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/DWFC_fp_multifunc/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/dwfc_multifunc/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/runtime_cxx/libcxx-lite/include/ -I ${XILINX_HLS}/include -I . -include aie_core.h -include me_defines.h -include aie_core.h -fconstexpr-steps=2000000 -Wno-return-stack-address -Wno-missing-declarations -Wno-parentheses-equality -Wno-shift-negative-value -Wno-bitwise-op-parentheses -Wno-unused-value -D__AIENGINE__ -D__PTHREAD_API__ -D__X86SIM__ -D_X86SIM_LIBCPP_16 -DLLVM -D__AIE_ARCH__=20 -D__SRCIDX__=4
+WARNING: The locale 'en_US.UTF-8' is not installed on your system.\nPlease install it by running:\n  Ubuntu/Debian: sudo locale-gen en_US.UTF-8 && sudo update-locale\n  RHEL/CentOS:   sudo localedef -i en_US -f UTF-8 en_US.UTF-8
+INFO: [aiecompiler 77-404] Executing Cmd: kernel_preprocessor /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/app_kernels.cpp -o /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/app_kernels.json -srcidx 5 -- -std=c++2a -stdlib=libc++  -include-pch /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/aie_core.h.pch -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/elementwise_add -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qk_scores -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_qk -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/masked_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/attention_common -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/causal_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qkv_repack -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/conv2d -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dense_bias_relu -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_attention -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/layer_norm -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dynamic_affine -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/matmul -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/rollout_controller -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/weights -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/versal_prod/lib/runtime_cxx/libs/libcxx-16/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/lib/clang/20/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/target_aie_ml/chessdir -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/DWFC_fp/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/DWFC_fp_multifunc/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/dwfc_multifunc/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/runtime_cxx/libcxx-lite/include/ -I ${XILINX_HLS}/include -I . -include aie_core.h -include me_defines.h -include aie_core.h -fconstexpr-steps=2000000 -Wno-return-stack-address -Wno-missing-declarations -Wno-parentheses-equality -Wno-shift-negative-value -Wno-bitwise-op-parentheses -Wno-unused-value -D__AIENGINE__ -D__PTHREAD_API__ -D__X86SIM__ -D_X86SIM_LIBCPP_16 -DLLVM -D__AIE_ARCH__=20 -D__SRCIDX__=5
+WARNING: The locale 'en_US.UTF-8' is not installed on your system.\nPlease install it by running:\n  Ubuntu/Debian: sudo locale-gen en_US.UTF-8 && sudo update-locale\n  RHEL/CentOS:   sudo localedef -i en_US -f UTF-8 en_US.UTF-8
+INFO: [aiecompiler 77-404] Executing Cmd: kernel_preprocessor /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/app_kernels.cpp -o /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/app_kernels.json -srcidx 6 -- -std=c++2a -stdlib=libc++  -include-pch /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/aie_core.h.pch -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/elementwise_add -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qk_scores -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_qk -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/masked_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/attention_common -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/causal_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qkv_repack -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/conv2d -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dense_bias_relu -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_attention -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/layer_norm -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dynamic_affine -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/matmul -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/rollout_controller -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/weights -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/versal_prod/lib/runtime_cxx/libs/libcxx-16/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/lib/clang/20/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/target_aie_ml/chessdir -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/DWFC_fp/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/DWFC_fp_multifunc/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/designware/dwfc_multifunc/include -I ${XILINX_VITIS_AIETOOLS}/data/aie_ml/lib/runtime_cxx/libcxx-lite/include/ -I ${XILINX_HLS}/include -I . -include aie_core.h -include me_defines.h -include aie_core.h -fconstexpr-steps=2000000 -Wno-return-stack-address -Wno-missing-declarations -Wno-parentheses-equality -Wno-shift-negative-value -Wno-bitwise-op-parentheses -Wno-unused-value -D__AIENGINE__ -D__PTHREAD_API__ -D__X86SIM__ -D_X86SIM_LIBCPP_16 -DLLVM -D__AIE_ARCH__=20 -D__SRCIDX__=6
+WARNING: The locale 'en_US.UTF-8' is not installed on your system.\nPlease install it by running:\n  Ubuntu/Debian: sudo locale-gen en_US.UTF-8 && sudo update-locale\n  RHEL/CentOS:   sudo localedef -i en_US -f UTF-8 en_US.UTF-8
+INFO: [aiecompiler 77-749] Reading logical device VC2802
+INFO: [aiecompiler 77-23537] device xcve2802-vsvh1760-2MP-e-S does not support optimized transaction binary format; forcing enable-txn-format-1p0 to false
+WARNING: [aiecompiler 77-23909] When --event-trace option is not enabled, --extend-trace-partition is forced to false.
+DEBUG:BuildIR:### Building AIEIr 
+INFO: [aiecompiler 77-757] Opening input file: /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/app.json
+DEBUG:BuildIR:### Done with  Building AIEIr 
+INFO: [aiecompiler 77-656] Processing Graph 'root'
+DEBUG:MultirateAnalysis:### Entering MULTIRATE ANALYSIS pass
+DEBUG:MultirateAnalysis:### Completing MULTIRATE ANALYSIS pass
+INFO: [aiecompiler 77-5607] ### Entering X86Sim Switch Configuration pass
+INFO: [aiecompiler 77-5606] ### Done with X86Sim Switch Configuration pass
+DEBUG::### Entering Build CFGraph pass
+DEBUG::### CF Graph is built
+INFO: [aiecompiler 77-610] Performing x86Sim Graph Analysis
+Start processing Node Instances.
+Processing Node Instance: me  i0:b0 runtime:1 {
+   portinst: i0_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[0].in[0])
+   portinst: i0_pi1 idx[1] datatype:arr<int16>[768]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[0].in[1])
+   portinst: i0_pi2 idx[2] datatype:arr<int16>[768]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[0].in[2])
+   portinst: i0_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[0].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i1:b1 runtime:1 {
+   portinst: i1_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[0].in[0])
+   portinst: i1_pi1 idx[1] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[0].in[1])
+   portinst: i1_pi2 idx[2] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[0].in[2])
+   portinst: i1_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[0].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i2:b2 runtime:1 {
+   portinst: i2_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[0].in[0])
+   portinst: i2_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[0].in[1])
+   portinst: i2_pi2 idx[2] datatype:arr<int32>[512]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[0].in[2])
+   portinst: i2_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[0].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i3:b3 runtime:1 {
+   portinst: i3_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[1].in[0])
+   portinst: i3_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[1].in[1])
+   portinst: i3_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[1].in[2])
+   portinst: i3_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[1].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i4:b3 runtime:1 {
+   portinst: i4_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[2].in[0])
+   portinst: i4_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[2].in[1])
+   portinst: i4_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[2].in[2])
+   portinst: i4_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[2].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i5:b3 runtime:1 {
+   portinst: i5_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[3].in[0])
+   portinst: i5_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[3].in[1])
+   portinst: i5_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[3].in[2])
+   portinst: i5_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[3].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i6:b3 runtime:1 {
+   portinst: i6_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[4].in[0])
+   portinst: i6_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[4].in[1])
+   portinst: i6_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[4].in[2])
+   portinst: i6_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[4].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i7:b4 runtime:1 {
+   portinst: i7_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[5].in[0])
+   portinst: i7_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[5].in[1])
+   portinst: i7_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[5].in[2])
+   portinst: i7_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[5].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i8:b2 runtime:1 {
+   portinst: i8_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[6].in[0])
+   portinst: i8_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[6].in[1])
+   portinst: i8_pi2 idx[2] datatype:arr<int32>[512]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[6].in[2])
+   portinst: i8_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[6].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i9:b3 runtime:1 {
+   portinst: i9_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[7].in[0])
+   portinst: i9_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[7].in[1])
+   portinst: i9_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[7].in[2])
+   portinst: i9_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[7].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i10:b3 runtime:1 {
+   portinst: i10_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[8].in[0])
+   portinst: i10_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[8].in[1])
+   portinst: i10_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[8].in[2])
+   portinst: i10_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[8].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i11:b3 runtime:1 {
+   portinst: i11_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[9].in[0])
+   portinst: i11_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[9].in[1])
+   portinst: i11_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[9].in[2])
+   portinst: i11_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[9].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i12:b3 runtime:1 {
+   portinst: i12_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[10].in[0])
+   portinst: i12_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[10].in[1])
+   portinst: i12_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[10].in[2])
+   portinst: i12_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[10].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i13:b4 runtime:1 {
+   portinst: i13_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[11].in[0])
+   portinst: i13_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[11].in[1])
+   portinst: i13_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[11].in[2])
+   portinst: i13_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[11].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i14:b2 runtime:1 {
+   portinst: i14_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[12].in[0])
+   portinst: i14_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[12].in[1])
+   portinst: i14_pi2 idx[2] datatype:arr<int32>[512]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[12].in[2])
+   portinst: i14_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[12].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i15:b3 runtime:1 {
+   portinst: i15_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[13].in[0])
+   portinst: i15_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[13].in[1])
+   portinst: i15_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[13].in[2])
+   portinst: i15_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[13].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i16:b3 runtime:1 {
+   portinst: i16_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[14].in[0])
+   portinst: i16_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[14].in[1])
+   portinst: i16_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[14].in[2])
+   portinst: i16_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[14].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i17:b3 runtime:1 {
+   portinst: i17_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[15].in[0])
+   portinst: i17_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[15].in[1])
+   portinst: i17_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[15].in[2])
+   portinst: i17_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[15].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i18:b3 runtime:1 {
+   portinst: i18_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[16].in[0])
+   portinst: i18_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[16].in[1])
+   portinst: i18_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[16].in[2])
+   portinst: i18_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[16].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i19:b4 runtime:1 {
+   portinst: i19_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[17].in[0])
+   portinst: i19_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[17].in[1])
+   portinst: i19_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[17].in[2])
+   portinst: i19_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[17].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i20:b2 runtime:1 {
+   portinst: i20_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[18].in[0])
+   portinst: i20_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[18].in[1])
+   portinst: i20_pi2 idx[2] datatype:arr<int32>[512]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[18].in[2])
+   portinst: i20_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[18].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i21:b3 runtime:1 {
+   portinst: i21_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[19].in[0])
+   portinst: i21_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[19].in[1])
+   portinst: i21_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[19].in[2])
+   portinst: i21_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[19].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i22:b3 runtime:1 {
+   portinst: i22_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[20].in[0])
+   portinst: i22_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[20].in[1])
+   portinst: i22_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[20].in[2])
+   portinst: i22_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[20].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i23:b3 runtime:1 {
+   portinst: i23_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[21].in[0])
+   portinst: i23_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[21].in[1])
+   portinst: i23_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[21].in[2])
+   portinst: i23_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[21].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i24:b3 runtime:1 {
+   portinst: i24_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[22].in[0])
+   portinst: i24_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[22].in[1])
+   portinst: i24_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[22].in[2])
+   portinst: i24_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[22].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i25:b4 runtime:1 {
+   portinst: i25_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[23].in[0])
+   portinst: i25_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[23].in[1])
+   portinst: i25_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[23].in[2])
+   portinst: i25_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[23].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i26:b2 runtime:1 {
+   portinst: i26_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[24].in[0])
+   portinst: i26_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[24].in[1])
+   portinst: i26_pi2 idx[2] datatype:arr<int32>[512]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[24].in[2])
+   portinst: i26_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[24].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i27:b3 runtime:1 {
+   portinst: i27_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[25].in[0])
+   portinst: i27_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[25].in[1])
+   portinst: i27_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[25].in[2])
+   portinst: i27_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[25].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i28:b3 runtime:1 {
+   portinst: i28_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[26].in[0])
+   portinst: i28_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[26].in[1])
+   portinst: i28_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[26].in[2])
+   portinst: i28_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[26].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i29:b3 runtime:1 {
+   portinst: i29_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[27].in[0])
+   portinst: i29_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[27].in[1])
+   portinst: i29_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[27].in[2])
+   portinst: i29_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[27].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i30:b3 runtime:1 {
+   portinst: i30_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[28].in[0])
+   portinst: i30_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[28].in[1])
+   portinst: i30_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[28].in[2])
+   portinst: i30_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[28].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i31:b4 runtime:1 {
+   portinst: i31_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[29].in[0])
+   portinst: i31_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[29].in[1])
+   portinst: i31_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[29].in[2])
+   portinst: i31_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[29].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i32:b2 runtime:1 {
+   portinst: i32_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[30].in[0])
+   portinst: i32_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[30].in[1])
+   portinst: i32_pi2 idx[2] datatype:arr<int32>[512]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[30].in[2])
+   portinst: i32_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[30].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i33:b3 runtime:1 {
+   portinst: i33_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[31].in[0])
+   portinst: i33_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[31].in[1])
+   portinst: i33_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[31].in[2])
+   portinst: i33_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[31].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i34:b3 runtime:1 {
+   portinst: i34_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[32].in[0])
+   portinst: i34_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[32].in[1])
+   portinst: i34_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[32].in[2])
+   portinst: i34_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[32].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i35:b3 runtime:1 {
+   portinst: i35_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[33].in[0])
+   portinst: i35_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[33].in[1])
+   portinst: i35_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[33].in[2])
+   portinst: i35_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[33].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i36:b3 runtime:1 {
+   portinst: i36_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[34].in[0])
+   portinst: i36_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[34].in[1])
+   portinst: i36_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[34].in[2])
+   portinst: i36_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[34].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i37:b4 runtime:1 {
+   portinst: i37_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[35].in[0])
+   portinst: i37_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[35].in[1])
+   portinst: i37_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[35].in[2])
+   portinst: i37_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[35].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i38:b5 runtime:1 {
+   portinst: i38_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[0].in[0])
+   portinst: i38_po0 idx[1] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[0].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i39:b6 runtime:1 {
+   portinst: i39_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[0].in[0])
+   portinst: i39_pi1 idx[1] datatype:buff<int32> mem in bw_utlization = 1 (variable name:  kk[0].in[1])
+   portinst: i39_po0 idx[2] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[0].out[0])
+   portinst: i39_po1 idx[3] datatype:buff<int32> mem out bw_utlization = 1 (variable name:  kk[0].out[1])
+   portinst: i39_state idx[-1] datatype:arr<int8>[4096]> lut inout bw_utlization = 1 (variable name:  kk[0].param[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i40:b6 runtime:1 {
+   portinst: i40_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[1].in[0])
+   portinst: i40_pi1 idx[1] datatype:buff<int32> mem in bw_utlization = 1 (variable name:  kk[1].in[1])
+   portinst: i40_po0 idx[2] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[1].out[0])
+   portinst: i40_po1 idx[3] datatype:buff<int32> mem out bw_utlization = 1 (variable name:  kk[1].out[1])
+   portinst: i40_state idx[-1] datatype:arr<int8>[4096]> lut inout bw_utlization = 1 (variable name:  kk[1].param[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i41:b6 runtime:1 {
+   portinst: i41_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[2].in[0])
+   portinst: i41_pi1 idx[1] datatype:buff<int32> mem in bw_utlization = 1 (variable name:  kk[2].in[1])
+   portinst: i41_po0 idx[2] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[2].out[0])
+   portinst: i41_po1 idx[3] datatype:buff<int32> mem out bw_utlization = 1 (variable name:  kk[2].out[1])
+   portinst: i41_state idx[-1] datatype:arr<int8>[4096]> lut inout bw_utlization = 1 (variable name:  kk[2].param[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i42:b6 runtime:1 {
+   portinst: i42_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[3].in[0])
+   portinst: i42_pi1 idx[1] datatype:buff<int32> mem in bw_utlization = 1 (variable name:  kk[3].in[1])
+   portinst: i42_po0 idx[2] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[3].out[0])
+   portinst: i42_po1 idx[3] datatype:buff<int32> mem out bw_utlization = 1 (variable name:  kk[3].out[1])
+   portinst: i42_state idx[-1] datatype:arr<int8>[4096]> lut inout bw_utlization = 1 (variable name:  kk[3].param[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i43:b7 runtime:1 {
+   portinst: i43_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[0].in[0])
+   portinst: i43_pi1 idx[1] datatype:buff<int32> mem in bw_utlization = 1 (variable name:  kk[0].in[1])
+   portinst: i43_po0 idx[2] datatype:buff<uint8> mem out bw_utlization = 1 (variable name:  kk[0].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i44:b7 runtime:1 {
+   portinst: i44_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[1].in[0])
+   portinst: i44_pi1 idx[1] datatype:buff<int32> mem in bw_utlization = 1 (variable name:  kk[1].in[1])
+   portinst: i44_po0 idx[2] datatype:buff<uint8> mem out bw_utlization = 1 (variable name:  kk[1].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i45:b7 runtime:1 {
+   portinst: i45_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[2].in[0])
+   portinst: i45_pi1 idx[1] datatype:buff<int32> mem in bw_utlization = 1 (variable name:  kk[2].in[1])
+   portinst: i45_po0 idx[2] datatype:buff<uint8> mem out bw_utlization = 1 (variable name:  kk[2].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i46:b7 runtime:1 {
+   portinst: i46_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[3].in[0])
+   portinst: i46_pi1 idx[1] datatype:buff<int32> mem in bw_utlization = 1 (variable name:  kk[3].in[1])
+   portinst: i46_po0 idx[2] datatype:buff<uint8> mem out bw_utlization = 1 (variable name:  kk[3].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i47:b8 runtime:1 {
+   portinst: i47_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[0].in[0])
+   portinst: i47_pi1 idx[1] datatype:buff<uint8> mem in bw_utlization = 1 (variable name:  kk[0].in[1])
+   portinst: i47_pi2 idx[2] datatype:buff<int32> mem in bw_utlization = 1 (variable name:  kk[0].in[2])
+   portinst: i47_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[0].out[0])
+   portinst: i47_state idx[-1] datatype:arr<int8>[4096]> lut inout bw_utlization = 1 (variable name:  kk[0].param[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i48:b8 runtime:1 {
+   portinst: i48_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[1].in[0])
+   portinst: i48_pi1 idx[1] datatype:buff<uint8> mem in bw_utlization = 1 (variable name:  kk[1].in[1])
+   portinst: i48_pi2 idx[2] datatype:buff<int32> mem in bw_utlization = 1 (variable name:  kk[1].in[2])
+   portinst: i48_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[1].out[0])
+   portinst: i48_state idx[-1] datatype:arr<int8>[4096]> lut inout bw_utlization = 1 (variable name:  kk[1].param[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i49:b8 runtime:1 {
+   portinst: i49_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[2].in[0])
+   portinst: i49_pi1 idx[1] datatype:buff<uint8> mem in bw_utlization = 1 (variable name:  kk[2].in[1])
+   portinst: i49_pi2 idx[2] datatype:buff<int32> mem in bw_utlization = 1 (variable name:  kk[2].in[2])
+   portinst: i49_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[2].out[0])
+   portinst: i49_state idx[-1] datatype:arr<int8>[4096]> lut inout bw_utlization = 1 (variable name:  kk[2].param[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i50:b8 runtime:1 {
+   portinst: i50_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[3].in[0])
+   portinst: i50_pi1 idx[1] datatype:buff<uint8> mem in bw_utlization = 1 (variable name:  kk[3].in[1])
+   portinst: i50_pi2 idx[2] datatype:buff<int32> mem in bw_utlization = 1 (variable name:  kk[3].in[2])
+   portinst: i50_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[3].out[0])
+   portinst: i50_state idx[-1] datatype:arr<int8>[4096]> lut inout bw_utlization = 1 (variable name:  kk[3].param[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i51:b9 runtime:1 {
+   portinst: i51_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[0].in[0])
+   portinst: i51_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[0].in[1])
+   portinst: i51_pi2 idx[2] datatype:arr<int32>[64]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[0].in[2])
+   portinst: i51_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[0].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i52:b10 runtime:1 {
+   portinst: i52_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[1].in[0])
+   portinst: i52_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[1].in[1])
+   portinst: i52_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[1].in[2])
+   portinst: i52_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[1].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i53:b10 runtime:1 {
+   portinst: i53_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[2].in[0])
+   portinst: i53_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[2].in[1])
+   portinst: i53_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[2].in[2])
+   portinst: i53_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[2].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i54:b11 runtime:1 {
+   portinst: i54_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[3].in[0])
+   portinst: i54_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[3].in[1])
+   portinst: i54_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[3].in[2])
+   portinst: i54_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[3].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i55:b9 runtime:1 {
+   portinst: i55_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[4].in[0])
+   portinst: i55_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[4].in[1])
+   portinst: i55_pi2 idx[2] datatype:arr<int32>[64]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[4].in[2])
+   portinst: i55_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[4].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i56:b10 runtime:1 {
+   portinst: i56_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[5].in[0])
+   portinst: i56_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[5].in[1])
+   portinst: i56_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[5].in[2])
+   portinst: i56_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[5].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i57:b10 runtime:1 {
+   portinst: i57_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[6].in[0])
+   portinst: i57_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[6].in[1])
+   portinst: i57_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[6].in[2])
+   portinst: i57_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[6].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i58:b11 runtime:1 {
+   portinst: i58_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[7].in[0])
+   portinst: i58_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[7].in[1])
+   portinst: i58_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[7].in[2])
+   portinst: i58_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[7].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i59:b9 runtime:1 {
+   portinst: i59_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[8].in[0])
+   portinst: i59_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[8].in[1])
+   portinst: i59_pi2 idx[2] datatype:arr<int32>[64]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[8].in[2])
+   portinst: i59_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[8].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i60:b10 runtime:1 {
+   portinst: i60_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[9].in[0])
+   portinst: i60_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[9].in[1])
+   portinst: i60_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[9].in[2])
+   portinst: i60_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[9].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i61:b10 runtime:1 {
+   portinst: i61_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[10].in[0])
+   portinst: i61_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[10].in[1])
+   portinst: i61_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[10].in[2])
+   portinst: i61_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[10].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i62:b11 runtime:1 {
+   portinst: i62_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[11].in[0])
+   portinst: i62_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[11].in[1])
+   portinst: i62_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[11].in[2])
+   portinst: i62_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[11].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i63:b12 runtime:1 {
+   portinst: i63_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[0].in[0])
+   portinst: i63_pi1 idx[1] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[0].in[1])
+   portinst: i63_pi2 idx[2] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[0].in[2])
+   portinst: i63_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[0].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i64:b13 runtime:1 {
+   portinst: i64_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[0].in[0])
+   portinst: i64_pi1 idx[1] datatype:arr<int16>[768]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[0].in[1])
+   portinst: i64_pi2 idx[2] datatype:arr<int16>[768]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[0].in[2])
+   portinst: i64_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[0].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i65:b14 runtime:1 {
+   portinst: i65_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[0].in[0])
+   portinst: i65_pi1 idx[1] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[0].in[1])
+   portinst: i65_pi2 idx[2] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[0].in[2])
+   portinst: i65_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[0].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i66:b15 runtime:1 {
+   portinst: i66_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[0].in[0])
+   portinst: i66_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[0].in[1])
+   portinst: i66_pi2 idx[2] datatype:arr<int32>[512]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[0].in[2])
+   portinst: i66_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[0].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i67:b16 runtime:1 {
+   portinst: i67_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[1].in[0])
+   portinst: i67_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[1].in[1])
+   portinst: i67_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[1].in[2])
+   portinst: i67_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[1].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i68:b16 runtime:1 {
+   portinst: i68_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[2].in[0])
+   portinst: i68_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[2].in[1])
+   portinst: i68_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[2].in[2])
+   portinst: i68_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[2].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i69:b16 runtime:1 {
+   portinst: i69_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[3].in[0])
+   portinst: i69_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[3].in[1])
+   portinst: i69_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[3].in[2])
+   portinst: i69_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[3].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i70:b16 runtime:1 {
+   portinst: i70_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[4].in[0])
+   portinst: i70_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[4].in[1])
+   portinst: i70_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[4].in[2])
+   portinst: i70_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[4].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i71:b17 runtime:1 {
+   portinst: i71_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[5].in[0])
+   portinst: i71_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[5].in[1])
+   portinst: i71_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[5].in[2])
+   portinst: i71_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[5].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i72:b15 runtime:1 {
+   portinst: i72_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[6].in[0])
+   portinst: i72_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[6].in[1])
+   portinst: i72_pi2 idx[2] datatype:arr<int32>[512]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[6].in[2])
+   portinst: i72_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[6].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i73:b16 runtime:1 {
+   portinst: i73_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[7].in[0])
+   portinst: i73_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[7].in[1])
+   portinst: i73_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[7].in[2])
+   portinst: i73_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[7].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i74:b16 runtime:1 {
+   portinst: i74_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[8].in[0])
+   portinst: i74_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[8].in[1])
+   portinst: i74_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[8].in[2])
+   portinst: i74_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[8].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i75:b16 runtime:1 {
+   portinst: i75_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[9].in[0])
+   portinst: i75_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[9].in[1])
+   portinst: i75_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[9].in[2])
+   portinst: i75_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[9].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i76:b16 runtime:1 {
+   portinst: i76_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[10].in[0])
+   portinst: i76_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[10].in[1])
+   portinst: i76_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[10].in[2])
+   portinst: i76_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[10].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i77:b17 runtime:1 {
+   portinst: i77_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[11].in[0])
+   portinst: i77_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[11].in[1])
+   portinst: i77_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[11].in[2])
+   portinst: i77_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[11].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i78:b15 runtime:1 {
+   portinst: i78_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[12].in[0])
+   portinst: i78_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[12].in[1])
+   portinst: i78_pi2 idx[2] datatype:arr<int32>[512]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[12].in[2])
+   portinst: i78_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[12].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i79:b16 runtime:1 {
+   portinst: i79_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[13].in[0])
+   portinst: i79_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[13].in[1])
+   portinst: i79_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[13].in[2])
+   portinst: i79_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[13].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i80:b16 runtime:1 {
+   portinst: i80_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[14].in[0])
+   portinst: i80_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[14].in[1])
+   portinst: i80_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[14].in[2])
+   portinst: i80_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[14].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i81:b16 runtime:1 {
+   portinst: i81_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[15].in[0])
+   portinst: i81_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[15].in[1])
+   portinst: i81_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[15].in[2])
+   portinst: i81_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[15].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i82:b16 runtime:1 {
+   portinst: i82_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[16].in[0])
+   portinst: i82_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[16].in[1])
+   portinst: i82_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[16].in[2])
+   portinst: i82_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[16].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i83:b17 runtime:1 {
+   portinst: i83_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[17].in[0])
+   portinst: i83_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[17].in[1])
+   portinst: i83_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[17].in[2])
+   portinst: i83_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[17].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i84:b15 runtime:1 {
+   portinst: i84_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[18].in[0])
+   portinst: i84_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[18].in[1])
+   portinst: i84_pi2 idx[2] datatype:arr<int32>[512]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[18].in[2])
+   portinst: i84_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[18].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i85:b16 runtime:1 {
+   portinst: i85_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[19].in[0])
+   portinst: i85_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[19].in[1])
+   portinst: i85_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[19].in[2])
+   portinst: i85_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[19].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i86:b16 runtime:1 {
+   portinst: i86_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[20].in[0])
+   portinst: i86_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[20].in[1])
+   portinst: i86_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[20].in[2])
+   portinst: i86_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[20].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i87:b16 runtime:1 {
+   portinst: i87_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[21].in[0])
+   portinst: i87_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[21].in[1])
+   portinst: i87_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[21].in[2])
+   portinst: i87_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[21].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i88:b16 runtime:1 {
+   portinst: i88_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[22].in[0])
+   portinst: i88_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[22].in[1])
+   portinst: i88_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[22].in[2])
+   portinst: i88_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[22].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i89:b17 runtime:1 {
+   portinst: i89_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[23].in[0])
+   portinst: i89_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[23].in[1])
+   portinst: i89_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[23].in[2])
+   portinst: i89_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[23].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i90:b18 runtime:1 {
+   portinst: i90_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[0].in[0])
+   portinst: i90_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[0].in[1])
+   portinst: i90_pi2 idx[2] datatype:arr<int32>[32]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[0].in[2])
+   portinst: i90_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[0].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i91:b19 runtime:1 {
+   portinst: i91_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[1].in[0])
+   portinst: i91_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[1].in[1])
+   portinst: i91_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[1].in[2])
+   portinst: i91_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[1].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i92:b19 runtime:1 {
+   portinst: i92_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[2].in[0])
+   portinst: i92_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[2].in[1])
+   portinst: i92_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[2].in[2])
+   portinst: i92_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[2].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i93:b20 runtime:1 {
+   portinst: i93_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[3].in[0])
+   portinst: i93_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[3].in[1])
+   portinst: i93_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[3].in[2])
+   portinst: i93_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[3].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i94:b18 runtime:1 {
+   portinst: i94_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[4].in[0])
+   portinst: i94_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[4].in[1])
+   portinst: i94_pi2 idx[2] datatype:arr<int32>[32]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[4].in[2])
+   portinst: i94_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[4].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i95:b19 runtime:1 {
+   portinst: i95_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[5].in[0])
+   portinst: i95_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[5].in[1])
+   portinst: i95_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[5].in[2])
+   portinst: i95_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[5].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i96:b19 runtime:1 {
+   portinst: i96_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[6].in[0])
+   portinst: i96_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[6].in[1])
+   portinst: i96_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[6].in[2])
+   portinst: i96_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[6].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i97:b20 runtime:1 {
+   portinst: i97_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[7].in[0])
+   portinst: i97_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[7].in[1])
+   portinst: i97_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[7].in[2])
+   portinst: i97_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[7].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i98:b18 runtime:1 {
+   portinst: i98_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[8].in[0])
+   portinst: i98_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[8].in[1])
+   portinst: i98_pi2 idx[2] datatype:arr<int32>[32]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[8].in[2])
+   portinst: i98_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[8].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i99:b19 runtime:1 {
+   portinst: i99_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[9].in[0])
+   portinst: i99_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[9].in[1])
+   portinst: i99_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[9].in[2])
+   portinst: i99_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[9].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i100:b19 runtime:1 {
+   portinst: i100_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[10].in[0])
+   portinst: i100_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[10].in[1])
+   portinst: i100_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[10].in[2])
+   portinst: i100_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[10].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i101:b20 runtime:1 {
+   portinst: i101_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[11].in[0])
+   portinst: i101_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[11].in[1])
+   portinst: i101_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[11].in[2])
+   portinst: i101_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[11].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i102:b18 runtime:1 {
+   portinst: i102_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[12].in[0])
+   portinst: i102_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[12].in[1])
+   portinst: i102_pi2 idx[2] datatype:arr<int32>[32]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[12].in[2])
+   portinst: i102_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[12].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i103:b19 runtime:1 {
+   portinst: i103_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[13].in[0])
+   portinst: i103_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[13].in[1])
+   portinst: i103_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[13].in[2])
+   portinst: i103_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[13].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i104:b19 runtime:1 {
+   portinst: i104_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[14].in[0])
+   portinst: i104_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[14].in[1])
+   portinst: i104_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[14].in[2])
+   portinst: i104_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[14].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i105:b20 runtime:1 {
+   portinst: i105_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[15].in[0])
+   portinst: i105_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[15].in[1])
+   portinst: i105_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[15].in[2])
+   portinst: i105_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[15].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i106:b18 runtime:1 {
+   portinst: i106_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[16].in[0])
+   portinst: i106_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[16].in[1])
+   portinst: i106_pi2 idx[2] datatype:arr<int32>[32]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[16].in[2])
+   portinst: i106_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[16].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i107:b19 runtime:1 {
+   portinst: i107_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[17].in[0])
+   portinst: i107_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[17].in[1])
+   portinst: i107_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[17].in[2])
+   portinst: i107_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[17].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i108:b19 runtime:1 {
+   portinst: i108_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[18].in[0])
+   portinst: i108_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[18].in[1])
+   portinst: i108_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[18].in[2])
+   portinst: i108_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[18].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i109:b20 runtime:1 {
+   portinst: i109_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[19].in[0])
+   portinst: i109_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[19].in[1])
+   portinst: i109_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[19].in[2])
+   portinst: i109_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[19].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i110:b18 runtime:1 {
+   portinst: i110_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[20].in[0])
+   portinst: i110_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[20].in[1])
+   portinst: i110_pi2 idx[2] datatype:arr<int32>[32]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[20].in[2])
+   portinst: i110_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[20].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i111:b19 runtime:1 {
+   portinst: i111_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[21].in[0])
+   portinst: i111_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[21].in[1])
+   portinst: i111_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[21].in[2])
+   portinst: i111_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[21].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i112:b19 runtime:1 {
+   portinst: i112_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[22].in[0])
+   portinst: i112_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[22].in[1])
+   portinst: i112_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[22].in[2])
+   portinst: i112_po0 idx[3] datatype:strm<acc32> cascade out bw_utlization = 1 (variable name:  kk[22].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i113:b20 runtime:1 {
+   portinst: i113_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[23].in[0])
+   portinst: i113_pi1 idx[1] datatype:arr<int8>[16384]> rtp in bw_utlization = 1 synctype:async (variable name:  kk[23].in[1])
+   portinst: i113_pi2 idx[2] datatype:strm<acc32> cascade in bw_utlization = 1 (variable name:  kk[23].in[2])
+   portinst: i113_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[23].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: me  i114:b21 runtime:1 {
+   portinst: i114_pi0 idx[0] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[0].in[0])
+   portinst: i114_pi1 idx[1] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[0].in[1])
+   portinst: i114_pi2 idx[2] datatype:buff<int8> mem in bw_utlization = 1 (variable name:  kk[0].in[2])
+   portinst: i114_po0 idx[3] datatype:buff<int8> mem out bw_utlization = 1 (variable name:  kk[0].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: SharedBuffer  i115:b22 { dimensions: (192 4 ) elemType:int8 numBuffers:2
+   portinst: i115_pi0 idx[0] datatype:int8 dma in bw_utlization = 1 (variable name:  buffer_mod_msa_raw.in[0])
+   portinst: i115_po0 idx[1] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_mod_msa_raw.out[0])
+   portinst: i115_po1 idx[2] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_mod_msa_raw.out[1])
+   portinst: i115_po2 idx[3] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_mod_msa_raw.out[2])
+   portinst: i115_po3 idx[4] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_mod_msa_raw.out[3])
+   portinst: i115_po4 idx[5] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_mod_msa_raw.out[4])
+   portinst: i115_po5 idx[6] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_mod_msa_raw.out[5])
+}
+Node Instance processing done.
+Processing Node Instance: SharedBuffer  i116:b23 { dimensions: (3072 4 ) elemType:int8 numBuffers:2
+   portinst: i116_pi0 idx[0] datatype:int8 dma in bw_utlization = 1 (variable name:  buffer_qkv_raw.in[0])
+   portinst: i116_pi1 idx[1] datatype:int8 dma in bw_utlization = 1 (variable name:  buffer_qkv_raw.in[1])
+   portinst: i116_pi2 idx[2] datatype:int8 dma in bw_utlization = 1 (variable name:  buffer_qkv_raw.in[2])
+   portinst: i116_pi3 idx[3] datatype:int8 dma in bw_utlization = 1 (variable name:  buffer_qkv_raw.in[3])
+   portinst: i116_pi4 idx[4] datatype:int8 dma in bw_utlization = 1 (variable name:  buffer_qkv_raw.in[4])
+   portinst: i116_pi5 idx[5] datatype:int8 dma in bw_utlization = 1 (variable name:  buffer_qkv_raw.in[5])
+   portinst: i116_po0 idx[6] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_qkv_raw.out[0])
+}
+Node Instance processing done.
+Processing Node Instance: SharedBuffer  i117:b24 { dimensions: (3072 4 ) elemType:int8 numBuffers:2
+   portinst: i117_pi0 idx[0] datatype:int8 dma in bw_utlization = 1 (variable name:  buffer_qkv_repacked.in[0])
+   portinst: i117_po0 idx[1] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_qkv_repacked.out[0])
+   portinst: i117_po1 idx[2] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_qkv_repacked.out[1])
+   portinst: i117_po2 idx[3] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_qkv_repacked.out[2])
+   portinst: i117_po3 idx[4] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_qkv_repacked.out[3])
+}
+Node Instance processing done.
+Processing Node Instance: SharedBuffer  i118:b25 { dimensions: (3072 4 ) elemType:int8 numBuffers:2
+   portinst: i118_pi0 idx[0] datatype:int8 dma in bw_utlization = 1 (variable name:  buffer_qkv_repacked_2.in[0])
+   portinst: i118_po0 idx[1] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_qkv_repacked_2.out[0])
+   portinst: i118_po1 idx[2] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_qkv_repacked_2.out[1])
+   portinst: i118_po2 idx[3] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_qkv_repacked_2.out[2])
+   portinst: i118_po3 idx[4] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_qkv_repacked_2.out[3])
+}
+Node Instance processing done.
+Processing Node Instance: SharedBuffer  i119:b26 { dimensions: (1024 4 ) elemType:int8 numBuffers:2
+   portinst: i119_pi0 idx[0] datatype:int8 dma in bw_utlization = 1 (variable name:  buffer_cached_value_product_raw.in[0])
+   portinst: i119_pi1 idx[1] datatype:int8 dma in bw_utlization = 1 (variable name:  buffer_cached_value_product_raw.in[1])
+   portinst: i119_pi2 idx[2] datatype:int8 dma in bw_utlization = 1 (variable name:  buffer_cached_value_product_raw.in[2])
+   portinst: i119_pi3 idx[3] datatype:int8 dma in bw_utlization = 1 (variable name:  buffer_cached_value_product_raw.in[3])
+   portinst: i119_po0 idx[4] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_cached_value_product_raw.out[0])
+   portinst: i119_po1 idx[5] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_cached_value_product_raw.out[1])
+   portinst: i119_po2 idx[6] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_cached_value_product_raw.out[2])
+   portinst: i119_po3 idx[7] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_cached_value_product_raw.out[3])
+}
+Node Instance processing done.
+Processing Node Instance: SharedBuffer  i120:b27 { dimensions: (192 4 ) elemType:int8 numBuffers:2
+   portinst: i120_pi0 idx[0] datatype:int8 dma in bw_utlization = 1 (variable name:  buffer_output_projection_raw.in[0])
+   portinst: i120_pi1 idx[1] datatype:int8 dma in bw_utlization = 1 (variable name:  buffer_output_projection_raw.in[1])
+   portinst: i120_pi2 idx[2] datatype:int8 dma in bw_utlization = 1 (variable name:  buffer_output_projection_raw.in[2])
+   portinst: i120_po0 idx[3] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_output_projection_raw.out[0])
+}
+Node Instance processing done.
+Processing Node Instance: SharedBuffer  i121:b28 { dimensions: (192 4 ) elemType:int8 numBuffers:2
+   portinst: i121_pi0 idx[0] datatype:int8 dma in bw_utlization = 1 (variable name:  buffer_residual_msa_raw.in[0])
+   portinst: i121_po0 idx[1] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_residual_msa_raw.out[0])
+}
+Node Instance processing done.
+Processing Node Instance: SharedBuffer  i122:b29 { dimensions: (192 4 ) elemType:int8 numBuffers:2
+   portinst: i122_pi0 idx[0] datatype:int8 dma in bw_utlization = 1 (variable name:  buffer_mod_mlp_raw.in[0])
+   portinst: i122_po0 idx[1] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_mod_mlp_raw.out[0])
+   portinst: i122_po1 idx[2] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_mod_mlp_raw.out[1])
+   portinst: i122_po2 idx[3] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_mod_mlp_raw.out[2])
+   portinst: i122_po3 idx[4] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_mod_mlp_raw.out[3])
+   portinst: i122_po4 idx[5] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_mod_mlp_raw.out[4])
+   portinst: i122_po5 idx[6] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_mod_mlp_raw.out[5])
+}
+Node Instance processing done.
+Processing Node Instance: SharedBuffer  i123:b30 { dimensions: (192 4 ) elemType:int8 numBuffers:2
+   portinst: i123_pi0 idx[0] datatype:int8 dma in bw_utlization = 1 (variable name:  buffer_mlp_fc2_raw.in[0])
+   portinst: i123_pi1 idx[1] datatype:int8 dma in bw_utlization = 1 (variable name:  buffer_mlp_fc2_raw.in[1])
+   portinst: i123_pi2 idx[2] datatype:int8 dma in bw_utlization = 1 (variable name:  buffer_mlp_fc2_raw.in[2])
+   portinst: i123_pi3 idx[3] datatype:int8 dma in bw_utlization = 1 (variable name:  buffer_mlp_fc2_raw.in[3])
+   portinst: i123_pi4 idx[4] datatype:int8 dma in bw_utlization = 1 (variable name:  buffer_mlp_fc2_raw.in[4])
+   portinst: i123_pi5 idx[5] datatype:int8 dma in bw_utlization = 1 (variable name:  buffer_mlp_fc2_raw.in[5])
+   portinst: i123_po0 idx[6] datatype:int8 dma out bw_utlization = 1 (variable name:  buffer_mlp_fc2_raw.out[0])
+}
+Node Instance processing done.
+Processing Node Instance: plio  nodeinst:i124:b31 {
+   portinst: i124_po0 idx[-1] datatype:strm<int8> stream out bw_utlization = 1 (variable name:  plio_data[0].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: plio  nodeinst:i125:b32 {
+   portinst: i125_po0 idx[-1] datatype:strm<int8> stream out bw_utlization = 1 (variable name:  plio_data[1].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: plio  nodeinst:i126:b33 {
+   portinst: i126_po0 idx[-1] datatype:strm<int8> stream out bw_utlization = 1 (variable name:  plio_data[2].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: plio  nodeinst:i127:b34 {
+   portinst: i127_po0 idx[-1] datatype:strm<int32> stream out bw_utlization = 1 (variable name:  plio_data[3].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: plio  nodeinst:i128:b35 {
+   portinst: i128_po0 idx[-1] datatype:strm<int32> stream out bw_utlization = 1 (variable name:  plio_data[4].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: plio  nodeinst:i129:b36 {
+   portinst: i129_po0 idx[-1] datatype:strm<int32> stream out bw_utlization = 1 (variable name:  plio_data[5].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: plio  nodeinst:i130:b37 {
+   portinst: i130_po0 idx[-1] datatype:strm<int32> stream out bw_utlization = 1 (variable name:  plio_data[6].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: plio  nodeinst:i131:b38 {
+   portinst: i131_po0 idx[-1] datatype:strm<int8> stream out bw_utlization = 1 (variable name:  plio_data[7].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: plio  nodeinst:i132:b39 {
+   portinst: i132_po0 idx[-1] datatype:strm<int8> stream out bw_utlization = 1 (variable name:  plio_data[8].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: plio  nodeinst:i133:b40 {
+   portinst: i133_po0 idx[-1] datatype:strm<int8> stream out bw_utlization = 1 (variable name:  plio_data[9].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: plio  nodeinst:i134:b41 {
+   portinst: i134_po0 idx[-1] datatype:strm<int8> stream out bw_utlization = 1 (variable name:  plio_data[10].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: plio  nodeinst:i135:b42 {
+   portinst: i135_po0 idx[-1] datatype:strm<int8> stream out bw_utlization = 1 (variable name:  plio_data[11].out[0])
+}
+Node Instance processing done.
+Processing Node Instance: plio  nodeinst:i136:b43 {
+   portinst: i136_pi0 idx[-1] datatype:strm<int8> stream in bw_utlization = 1 (variable name:  plio_ofm[0].in[0])
+}
+Node Instance processing done.
+Finished processing Node Instances.
+Processing: Channel net0: Single :src:i124_po0 dst:i0_pi0
+Processing: Channel net1: Single :src:i0_po0 dst:i1_pi0
+Processing: Channel net2: Single :src:i125_po0 dst:i1_pi1
+Processing: Channel net3: Single :src:i126_po0 dst:i1_pi2
+Processing: Channel net4: Single :src:i1_po0 dst:i115_pi0
+Processing: Channel net5: Single :src:i115_po0 dst:{broadcast i2_pi0 i8_pi0 i14_pi0 i20_pi0 i26_pi0 i32_pi0 }
+Processing: Channel net11: Single :src:i115_po1 dst:{broadcast i3_pi0 i9_pi0 i15_pi0 i21_pi0 i27_pi0 i33_pi0 }
+Processing: Channel net17: Single :src:i115_po2 dst:{broadcast i4_pi0 i10_pi0 i16_pi0 i22_pi0 i28_pi0 i34_pi0 }
+Processing: Channel net23: Single :src:i115_po3 dst:{broadcast i5_pi0 i11_pi0 i17_pi0 i23_pi0 i29_pi0 i35_pi0 }
+Processing: Channel net29: Single :src:i115_po4 dst:{broadcast i6_pi0 i12_pi0 i18_pi0 i24_pi0 i30_pi0 i36_pi0 }
+Processing: Channel net35: Single :src:i115_po5 dst:{broadcast i7_pi0 i13_pi0 i19_pi0 i25_pi0 i31_pi0 i37_pi0 }
+Processing: Channel net41: Single :src:i7_po0 dst:i116_pi0
+Processing: Channel net42: Single :src:i13_po0 dst:i116_pi1
+Processing: Channel net43: Single :src:i19_po0 dst:i116_pi2
+Processing: Channel net44: Single :src:i25_po0 dst:i116_pi3
+Processing: Channel net45: Single :src:i31_po0 dst:i116_pi4
+Processing: Channel net46: Single :src:i37_po0 dst:i116_pi5
+Processing: Channel net47: Single :src:i2_po0 dst:i3_pi2
+Processing: Channel net48: Single :src:i3_po0 dst:i4_pi2
+Processing: Channel net49: Single :src:i4_po0 dst:i5_pi2
+Processing: Channel net50: Single :src:i5_po0 dst:i6_pi2
+Processing: Channel net51: Single :src:i6_po0 dst:i7_pi2
+Processing: Channel net52: Single :src:i8_po0 dst:i9_pi2
+Processing: Channel net53: Single :src:i9_po0 dst:i10_pi2
+Processing: Channel net54: Single :src:i10_po0 dst:i11_pi2
+Processing: Channel net55: Single :src:i11_po0 dst:i12_pi2
+Processing: Channel net56: Single :src:i12_po0 dst:i13_pi2
+Processing: Channel net57: Single :src:i14_po0 dst:i15_pi2
+Processing: Channel net58: Single :src:i15_po0 dst:i16_pi2
+Processing: Channel net59: Single :src:i16_po0 dst:i17_pi2
+Processing: Channel net60: Single :src:i17_po0 dst:i18_pi2
+Processing: Channel net61: Single :src:i18_po0 dst:i19_pi2
+Processing: Channel net62: Single :src:i20_po0 dst:i21_pi2
+Processing: Channel net63: Single :src:i21_po0 dst:i22_pi2
+Processing: Channel net64: Single :src:i22_po0 dst:i23_pi2
+Processing: Channel net65: Single :src:i23_po0 dst:i24_pi2
+Processing: Channel net66: Single :src:i24_po0 dst:i25_pi2
+Processing: Channel net67: Single :src:i26_po0 dst:i27_pi2
+Processing: Channel net68: Single :src:i27_po0 dst:i28_pi2
+Processing: Channel net69: Single :src:i28_po0 dst:i29_pi2
+Processing: Channel net70: Single :src:i29_po0 dst:i30_pi2
+Processing: Channel net71: Single :src:i30_po0 dst:i31_pi2
+Processing: Channel net72: Single :src:i32_po0 dst:i33_pi2
+Processing: Channel net73: Single :src:i33_po0 dst:i34_pi2
+Processing: Channel net74: Single :src:i34_po0 dst:i35_pi2
+Processing: Channel net75: Single :src:i35_po0 dst:i36_pi2
+Processing: Channel net76: Single :src:i36_po0 dst:i37_pi2
+Processing: Channel net77: Single :src:i116_po0 dst:i38_pi0
+Processing: Channel net78: Single :src:i38_po0 dst:{broadcast i117_pi0 i118_pi0 }
+Processing: Channel net80: Single :src:i117_po0 dst:i39_pi0
+Processing: Channel net81: Single :src:i127_po0 dst:i39_pi1
+Processing: Channel net82: Single :src:i39_po0 dst:i43_pi0
+Processing: Channel net83: Single :src:i39_po1 dst:{broadcast i43_pi1 i47_pi2 }
+Processing: Channel net85: Single :src:i117_po1 dst:i40_pi0
+Processing: Channel net86: Single :src:i128_po0 dst:i40_pi1
+Processing: Channel net87: Single :src:i40_po0 dst:i44_pi0
+Processing: Channel net88: Single :src:i40_po1 dst:{broadcast i44_pi1 i48_pi2 }
+Processing: Channel net90: Single :src:i117_po2 dst:i41_pi0
+Processing: Channel net91: Single :src:i129_po0 dst:i41_pi1
+Processing: Channel net92: Single :src:i41_po0 dst:i45_pi0
+Processing: Channel net93: Single :src:i41_po1 dst:{broadcast i45_pi1 i49_pi2 }
+Processing: Channel net95: Single :src:i117_po3 dst:i42_pi0
+Processing: Channel net96: Single :src:i130_po0 dst:i42_pi1
+Processing: Channel net97: Single :src:i42_po0 dst:i46_pi0
+Processing: Channel net98: Single :src:i42_po1 dst:{broadcast i46_pi1 i50_pi2 }
+Processing: Channel net100: Single :src:i43_po0 dst:i47_pi1
+Processing: Channel net101: Single :src:i44_po0 dst:i48_pi1
+Processing: Channel net102: Single :src:i45_po0 dst:i49_pi1
+Processing: Channel net103: Single :src:i46_po0 dst:i50_pi1
+Processing: Channel net104: Single :src:i118_po0 dst:i47_pi0
+Processing: Channel net105: Single :src:i47_po0 dst:i119_pi0
+Processing: Channel net106: Single :src:i118_po1 dst:i48_pi0
+Processing: Channel net107: Single :src:i48_po0 dst:i119_pi1
+Processing: Channel net108: Single :src:i118_po2 dst:i49_pi0
+Processing: Channel net109: Single :src:i49_po0 dst:i119_pi2
+Processing: Channel net110: Single :src:i118_po3 dst:i50_pi0
+Processing: Channel net111: Single :src:i50_po0 dst:i119_pi3
+Processing: Channel net112: Single :src:i119_po0 dst:{broadcast i51_pi0 i55_pi0 i59_pi0 }
+Processing: Channel net115: Single :src:i119_po1 dst:{broadcast i52_pi0 i56_pi0 i60_pi0 }
+Processing: Channel net118: Single :src:i119_po2 dst:{broadcast i53_pi0 i57_pi0 i61_pi0 }
+Processing: Channel net121: Single :src:i119_po3 dst:{broadcast i54_pi0 i58_pi0 i62_pi0 }
+Processing: Channel net124: Single :src:i54_po0 dst:i120_pi0
+Processing: Channel net125: Single :src:i58_po0 dst:i120_pi1
+Processing: Channel net126: Single :src:i62_po0 dst:i120_pi2
+Processing: Channel net127: Single :src:i51_po0 dst:i52_pi2
+Processing: Channel net128: Single :src:i52_po0 dst:i53_pi2
+Processing: Channel net129: Single :src:i53_po0 dst:i54_pi2
+Processing: Channel net130: Single :src:i55_po0 dst:i56_pi2
+Processing: Channel net131: Single :src:i56_po0 dst:i57_pi2
+Processing: Channel net132: Single :src:i57_po0 dst:i58_pi2
+Processing: Channel net133: Single :src:i59_po0 dst:i60_pi2
+Processing: Channel net134: Single :src:i60_po0 dst:i61_pi2
+Processing: Channel net135: Single :src:i61_po0 dst:i62_pi2
+Processing: Channel net136: Single :src:i120_po0 dst:i63_pi0
+Processing: Channel net137: Single :src:i131_po0 dst:i63_pi1
+Processing: Channel net138: Single :src:i132_po0 dst:i63_pi2
+Processing: Channel net139: Single :src:i63_po0 dst:{broadcast i121_pi0 i114_pi2 }
+Processing: Channel net141: Single :src:i121_po0 dst:i64_pi0
+Processing: Channel net142: Single :src:i64_po0 dst:i65_pi0
+Processing: Channel net143: Single :src:i133_po0 dst:i65_pi1
+Processing: Channel net144: Single :src:i134_po0 dst:i65_pi2
+Processing: Channel net145: Single :src:i65_po0 dst:i122_pi0
+Processing: Channel net146: Single :src:i122_po0 dst:{broadcast i66_pi0 i72_pi0 i78_pi0 i84_pi0 }
+Processing: Channel net150: Single :src:i122_po1 dst:{broadcast i67_pi0 i73_pi0 i79_pi0 i85_pi0 }
+Processing: Channel net154: Single :src:i122_po2 dst:{broadcast i68_pi0 i74_pi0 i80_pi0 i86_pi0 }
+Processing: Channel net158: Single :src:i122_po3 dst:{broadcast i69_pi0 i75_pi0 i81_pi0 i87_pi0 }
+Processing: Channel net162: Single :src:i122_po4 dst:{broadcast i70_pi0 i76_pi0 i82_pi0 i88_pi0 }
+Processing: Channel net166: Single :src:i122_po5 dst:{broadcast i71_pi0 i77_pi0 i83_pi0 i89_pi0 }
+Processing: Channel net170: Single :src:i71_po0 dst:{broadcast i90_pi0 i94_pi0 i98_pi0 i102_pi0 i106_pi0 i110_pi0 }
+Processing: Channel net176: Single :src:i77_po0 dst:{broadcast i91_pi0 i95_pi0 i99_pi0 i103_pi0 i107_pi0 i111_pi0 }
+Processing: Channel net182: Single :src:i83_po0 dst:{broadcast i92_pi0 i96_pi0 i100_pi0 i104_pi0 i108_pi0 i112_pi0 }
+Processing: Channel net188: Single :src:i89_po0 dst:{broadcast i93_pi0 i97_pi0 i101_pi0 i105_pi0 i109_pi0 i113_pi0 }
+Processing: Channel net194: Single :src:i66_po0 dst:i67_pi2
+Processing: Channel net195: Single :src:i67_po0 dst:i68_pi2
+Processing: Channel net196: Single :src:i68_po0 dst:i69_pi2
+Processing: Channel net197: Single :src:i69_po0 dst:i70_pi2
+Processing: Channel net198: Single :src:i70_po0 dst:i71_pi2
+Processing: Channel net199: Single :src:i72_po0 dst:i73_pi2
+Processing: Channel net200: Single :src:i73_po0 dst:i74_pi2
+Processing: Channel net201: Single :src:i74_po0 dst:i75_pi2
+Processing: Channel net202: Single :src:i75_po0 dst:i76_pi2
+Processing: Channel net203: Single :src:i76_po0 dst:i77_pi2
+Processing: Channel net204: Single :src:i78_po0 dst:i79_pi2
+Processing: Channel net205: Single :src:i79_po0 dst:i80_pi2
+Processing: Channel net206: Single :src:i80_po0 dst:i81_pi2
+Processing: Channel net207: Single :src:i81_po0 dst:i82_pi2
+Processing: Channel net208: Single :src:i82_po0 dst:i83_pi2
+Processing: Channel net209: Single :src:i84_po0 dst:i85_pi2
+Processing: Channel net210: Single :src:i85_po0 dst:i86_pi2
+Processing: Channel net211: Single :src:i86_po0 dst:i87_pi2
+Processing: Channel net212: Single :src:i87_po0 dst:i88_pi2
+Processing: Channel net213: Single :src:i88_po0 dst:i89_pi2
+Processing: Channel net214: Single :src:i93_po0 dst:i123_pi0
+Processing: Channel net215: Single :src:i97_po0 dst:i123_pi1
+Processing: Channel net216: Single :src:i101_po0 dst:i123_pi2
+Processing: Channel net217: Single :src:i105_po0 dst:i123_pi3
+Processing: Channel net218: Single :src:i109_po0 dst:i123_pi4
+Processing: Channel net219: Single :src:i113_po0 dst:i123_pi5
+Processing: Channel net220: Single :src:i90_po0 dst:i91_pi2
+Processing: Channel net221: Single :src:i91_po0 dst:i92_pi2
+Processing: Channel net222: Single :src:i92_po0 dst:i93_pi2
+Processing: Channel net223: Single :src:i94_po0 dst:i95_pi2
+Processing: Channel net224: Single :src:i95_po0 dst:i96_pi2
+Processing: Channel net225: Single :src:i96_po0 dst:i97_pi2
+Processing: Channel net226: Single :src:i98_po0 dst:i99_pi2
+Processing: Channel net227: Single :src:i99_po0 dst:i100_pi2
+Processing: Channel net228: Single :src:i100_po0 dst:i101_pi2
+Processing: Channel net229: Single :src:i102_po0 dst:i103_pi2
+Processing: Channel net230: Single :src:i103_po0 dst:i104_pi2
+Processing: Channel net231: Single :src:i104_po0 dst:i105_pi2
+Processing: Channel net232: Single :src:i106_po0 dst:i107_pi2
+Processing: Channel net233: Single :src:i107_po0 dst:i108_pi2
+Processing: Channel net234: Single :src:i108_po0 dst:i109_pi2
+Processing: Channel net235: Single :src:i110_po0 dst:i111_pi2
+Processing: Channel net236: Single :src:i111_po0 dst:i112_pi2
+Processing: Channel net237: Single :src:i112_po0 dst:i113_pi2
+Processing: Channel net238: Single :src:i123_po0 dst:i114_pi0
+Processing: Channel net239: Single :src:i135_po0 dst:i114_pi1
+Processing: Channel net240: Single :src:i114_po0 dst:i136_pi0
+### Channel processing Done. ####
+INFO: [aiecompiler 77-600] Emitting x86Sim Code
+INFO: [aiecompiler 77-608] New x86Sim Code Generation Complete
+INFO: [aiecompiler 77-599] Building simulation executable
+INFO: [aiecompiler 77-404] Executing Cmd: make -j4 -C /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/pthread -f makefile -O --no-print-directory all 
+debug=no
+debug_lib_x86sim=no
+address_sanitizer=no
+clang_static_analyzer=no
+clang++: warning: argument unused during compilation: '-c' [-Wunused-command-line-argument]
+In file included from <built-in>:1:
+In file included from /workspace/eda/AMD/2026.1.1/Vitis/aietools/include/adf/x86sim/aieNative.h:8:
+In file included from /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/aie_core.h:358:
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/me_vmult_cfloat_emulated.h:399:1: warning: '/*' within block comment [-Wcomment]
+  399 | /** @name Emulated element-wise multiplication of complex float and complex float */
+      | ^
+1 warning generated.
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/clang++ -S -emit-llvm -fPIC -c -o wrap_dynamic_affine.cpp.ll -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/runtime_cxx/libs/libcxx-16/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/x86_chess_headers/aie_ml/chessdir -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/include  -include /workspace/eda/AMD/2026.1.1/Vitis/aietools/include/adf/x86sim/aieNative.h -D__X86SIM__ -D__PTHREAD_API__ -fvisibility=hidden -D__AIE_ARCH__=20  -D__LOCK_FENCE_MODE__=2 -DAIE_OPTION_SCALAR_FLOAT_ON_VECTOR -DAIE2_FP32_EMULATION_ACCURACY_FAST -D__AIE_DEVICE_MEM_TILE_ROWS__=2 -D__AIE_DEVICE_SHIM_ROWS__=1 -I ../.. -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/osci_systemc/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/boost_1_72_0 -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/elementwise_add -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qk_scores -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_qk -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/masked_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/attention_common -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/causal_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qkv_repack -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/conv2d -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dense_bias_relu -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_attention -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/layer_norm -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dynamic_affine -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/matmul -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/rollout_controller -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/weights -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/runtime_cxx/libcxx-lite/include -fconstexpr-steps=2000000 -Wno-vla-cxx-extension -D_X86SIM_LIBCPP_16 -D__AIENGINE__ -D__AIE_ARCH__=20 -g -std=c++2a -stdlib=libc++ -gdwarf-4 -Wno-error=missing-template-arg-list-after-template-kw -Wno-missing-template-arg-list-after-template-kw \
+-MT wrap_dynamic_affine.cpp.ll -MMD -MP -MF wrap_dynamic_affine.cpp.Td   wrap_dynamic_affine.cpp
+clang++: warning: argument unused during compilation: '-c' [-Wunused-command-line-argument]
+In file included from <built-in>:1:
+In file included from /workspace/eda/AMD/2026.1.1/Vitis/aietools/include/adf/x86sim/aieNative.h:8:
+In file included from /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/aie_core.h:358:
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/me_vmult_cfloat_emulated.h:399:1: warning: '/*' within block comment [-Wcomment]
+  399 | /** @name Emulated element-wise multiplication of complex float and complex float */
+      | ^
+1 warning generated.
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/clang++ -S -emit-llvm -fPIC -c -o wrap_qkv_repack.cpp.ll -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/runtime_cxx/libs/libcxx-16/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/x86_chess_headers/aie_ml/chessdir -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/include  -include /workspace/eda/AMD/2026.1.1/Vitis/aietools/include/adf/x86sim/aieNative.h -D__X86SIM__ -D__PTHREAD_API__ -fvisibility=hidden -D__AIE_ARCH__=20  -D__LOCK_FENCE_MODE__=2 -DAIE_OPTION_SCALAR_FLOAT_ON_VECTOR -DAIE2_FP32_EMULATION_ACCURACY_FAST -D__AIE_DEVICE_MEM_TILE_ROWS__=2 -D__AIE_DEVICE_SHIM_ROWS__=1 -I ../.. -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/osci_systemc/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/boost_1_72_0 -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/elementwise_add -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qk_scores -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_qk -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/masked_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/attention_common -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/causal_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qkv_repack -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/conv2d -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dense_bias_relu -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_attention -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/layer_norm -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dynamic_affine -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/matmul -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/rollout_controller -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/weights -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/runtime_cxx/libcxx-lite/include -fconstexpr-steps=2000000 -Wno-vla-cxx-extension -D_X86SIM_LIBCPP_16 -D__AIENGINE__ -D__AIE_ARCH__=20 -g -std=c++2a -stdlib=libc++ -gdwarf-4 -Wno-error=missing-template-arg-list-after-template-kw -Wno-missing-template-arg-list-after-template-kw \
+-MT wrap_qkv_repack.cpp.ll -MMD -MP -MF wrap_qkv_repack.cpp.Td   wrap_qkv_repack.cpp
+clang++: warning: argument unused during compilation: '-c' [-Wunused-command-line-argument]
+In file included from <built-in>:1:
+In file included from /workspace/eda/AMD/2026.1.1/Vitis/aietools/include/adf/x86sim/aieNative.h:8:
+In file included from /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/aie_core.h:358:
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/me_vmult_cfloat_emulated.h:399:1: warning: '/*' within block comment [-Wcomment]
+  399 | /** @name Emulated element-wise multiplication of complex float and complex float */
+      | ^
+1 warning generated.
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/clang++ -S -emit-llvm -fPIC -c -o wrap_dense_vector.cpp.ll -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/runtime_cxx/libs/libcxx-16/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/x86_chess_headers/aie_ml/chessdir -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/include  -include /workspace/eda/AMD/2026.1.1/Vitis/aietools/include/adf/x86sim/aieNative.h -D__X86SIM__ -D__PTHREAD_API__ -fvisibility=hidden -D__AIE_ARCH__=20  -D__LOCK_FENCE_MODE__=2 -DAIE_OPTION_SCALAR_FLOAT_ON_VECTOR -DAIE2_FP32_EMULATION_ACCURACY_FAST -D__AIE_DEVICE_MEM_TILE_ROWS__=2 -D__AIE_DEVICE_SHIM_ROWS__=1 -I ../.. -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/osci_systemc/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/boost_1_72_0 -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/elementwise_add -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qk_scores -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_qk -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/masked_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/attention_common -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/causal_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qkv_repack -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/conv2d -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dense_bias_relu -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_attention -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/layer_norm -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dynamic_affine -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/matmul -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/rollout_controller -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/weights -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/runtime_cxx/libcxx-lite/include -fconstexpr-steps=2000000 -Wno-vla-cxx-extension -D_X86SIM_LIBCPP_16 -D__AIENGINE__ -D__AIE_ARCH__=20 -g -std=c++2a -stdlib=libc++ -gdwarf-4 -Wno-error=missing-template-arg-list-after-template-kw -Wno-missing-template-arg-list-after-template-kw \
+-MT wrap_dense_vector.cpp.ll -MMD -MP -MF wrap_dense_vector.cpp.Td   wrap_dense_vector.cpp
+clang++: warning: argument unused during compilation: '-c' [-Wunused-command-line-argument]
+In file included from <built-in>:1:
+In file included from /workspace/eda/AMD/2026.1.1/Vitis/aietools/include/adf/x86sim/aieNative.h:8:
+In file included from /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/aie_core.h:358:
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/me_vmult_cfloat_emulated.h:399:1: warning: '/*' within block comment [-Wcomment]
+  399 | /** @name Emulated element-wise multiplication of complex float and complex float */
+      | ^
+1 warning generated.
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/clang++ -S -emit-llvm -fPIC -c -o wrap_layer_norm.cpp.ll -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/runtime_cxx/libs/libcxx-16/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/x86_chess_headers/aie_ml/chessdir -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/include  -include /workspace/eda/AMD/2026.1.1/Vitis/aietools/include/adf/x86sim/aieNative.h -D__X86SIM__ -D__PTHREAD_API__ -fvisibility=hidden -D__AIE_ARCH__=20  -D__LOCK_FENCE_MODE__=2 -DAIE_OPTION_SCALAR_FLOAT_ON_VECTOR -DAIE2_FP32_EMULATION_ACCURACY_FAST -D__AIE_DEVICE_MEM_TILE_ROWS__=2 -D__AIE_DEVICE_SHIM_ROWS__=1 -I ../.. -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/osci_systemc/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/boost_1_72_0 -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/elementwise_add -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qk_scores -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_qk -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/masked_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/attention_common -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/causal_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qkv_repack -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/conv2d -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dense_bias_relu -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_attention -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/layer_norm -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dynamic_affine -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/matmul -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/rollout_controller -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/weights -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/runtime_cxx/libcxx-lite/include -fconstexpr-steps=2000000 -Wno-vla-cxx-extension -D_X86SIM_LIBCPP_16 -D__AIENGINE__ -D__AIE_ARCH__=20 -g -std=c++2a -stdlib=libc++ -gdwarf-4 -Wno-error=missing-template-arg-list-after-template-kw -Wno-missing-template-arg-list-after-template-kw \
+-MT wrap_layer_norm.cpp.ll -MMD -MP -MF wrap_layer_norm.cpp.Td   wrap_layer_norm.cpp
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/clang -fPIC -c -o PthreadSimBasic.cpp.o -MT PthreadSimBasic.cpp.o -MMD -MP -MF PthreadSimBasic.cpp.Td -D__X86SIM__ -D__PTHREAD_API__ -fvisibility=hidden -D__AIE_ARCH__=20  -D__LOCK_FENCE_MODE__=2 -DAIE_OPTION_SCALAR_FLOAT_ON_VECTOR -DAIE2_FP32_EMULATION_ACCURACY_FAST -D__AIE_DEVICE_MEM_TILE_ROWS__=2 -D__AIE_DEVICE_SHIM_ROWS__=1 -I ../.. -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/osci_systemc/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/boost_1_72_0 -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/elementwise_add -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qk_scores -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_qk -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/masked_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/attention_common -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/causal_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qkv_repack -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/conv2d -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dense_bias_relu -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_attention -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/layer_norm -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dynamic_affine -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/matmul -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/rollout_controller -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/weights -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/runtime_cxx/libcxx-lite/include -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/include/c++/8.3.0 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/include/c++/8.3.0/x86_64-pc-linux-gnu -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/include  -Wno-error=reserved-user-defined-literal -Wno-inconsistent-missing-override -Wno-switch -std=c++17 PthreadSimBasic.cpp
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/clang -fPIC -c -o PthreadSim.cpp.o -MT PthreadSim.cpp.o -MMD -MP -MF PthreadSim.cpp.Td -D__X86SIM__ -D__PTHREAD_API__ -fvisibility=hidden -D__AIE_ARCH__=20  -D__LOCK_FENCE_MODE__=2 -DAIE_OPTION_SCALAR_FLOAT_ON_VECTOR -DAIE2_FP32_EMULATION_ACCURACY_FAST -D__AIE_DEVICE_MEM_TILE_ROWS__=2 -D__AIE_DEVICE_SHIM_ROWS__=1 -I ../.. -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/osci_systemc/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/boost_1_72_0 -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/elementwise_add -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qk_scores -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_qk -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/masked_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/attention_common -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/causal_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qkv_repack -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/conv2d -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dense_bias_relu -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_attention -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/layer_norm -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dynamic_affine -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/matmul -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/rollout_controller -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/weights -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/runtime_cxx/libcxx-lite/include -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/include/c++/8.3.0 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/include/c++/8.3.0/x86_64-pc-linux-gnu -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/include  -Wno-error=reserved-user-defined-literal -Wno-inconsistent-missing-override -Wno-switch -std=c++17 PthreadSim.cpp
+clang: warning: argument unused during compilation: '-S' [-Wunused-command-line-argument]
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/clang -S -emit-llvm -fPIC -E -MT -M -MM -MP -MF wrap_app.cpp.d -D__X86SIM__ -D__PTHREAD_API__ -fvisibility=hidden -D__AIE_ARCH__=20  -D__LOCK_FENCE_MODE__=2 -DAIE_OPTION_SCALAR_FLOAT_ON_VECTOR -DAIE2_FP32_EMULATION_ACCURACY_FAST -D__AIE_DEVICE_MEM_TILE_ROWS__=2 -D__AIE_DEVICE_SHIM_ROWS__=1 -I ../.. -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/osci_systemc/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/boost_1_72_0 -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/elementwise_add -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qk_scores -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_qk -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/masked_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/attention_common -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/causal_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qkv_repack -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/conv2d -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dense_bias_relu -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_attention -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/layer_norm -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dynamic_affine -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/matmul -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/rollout_controller -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/weights -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/runtime_cxx/libcxx-lite/include -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/include/c++/8.3.0 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/include/c++/8.3.0/x86_64-pc-linux-gnu -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/include  -Wno-error=reserved-user-defined-literal -Wno-inconsistent-missing-override -Wno-switch -std=c++17  wrap_app.cpp
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/bin/g++ -fPIC -c -o PthreadSimSwemu.cpp.o -I /workspace/eda/AMD/2026.1.1/Vitis/include -MT PthreadSimSwemu.cpp.o -MMD -MP -MF PthreadSimSwemu.cpp.Td -D__X86SIM__ -D__PTHREAD_API__ -fvisibility=hidden -D__AIE_ARCH__=20  -D__LOCK_FENCE_MODE__=2 -DAIE_OPTION_SCALAR_FLOAT_ON_VECTOR -DAIE2_FP32_EMULATION_ACCURACY_FAST -D__AIE_DEVICE_MEM_TILE_ROWS__=2 -D__AIE_DEVICE_SHIM_ROWS__=1 -I ../.. -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/osci_systemc/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/boost_1_72_0 -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/elementwise_add -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qk_scores -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_qk -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/masked_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/attention_common -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/causal_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qkv_repack -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/conv2d -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dense_bias_relu -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_attention -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/layer_norm -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dynamic_affine -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/matmul -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/rollout_controller -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/weights -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/runtime_cxx/libcxx-lite/include -std=c++17 PthreadSimSwemu.cpp
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/bin/g++ -fPIC -c -o PthreadSimXmc.cpp.o -MT PthreadSimXmc.cpp.o -MMD -MP -MF PthreadSimXmc.cpp.Td -D__X86SIM__ -D__PTHREAD_API__ -fvisibility=hidden -D__AIE_ARCH__=20  -D__LOCK_FENCE_MODE__=2 -DAIE_OPTION_SCALAR_FLOAT_ON_VECTOR -DAIE2_FP32_EMULATION_ACCURACY_FAST -D__AIE_DEVICE_MEM_TILE_ROWS__=2 -D__AIE_DEVICE_SHIM_ROWS__=1 -I ../.. -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/osci_systemc/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/boost_1_72_0 -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/elementwise_add -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qk_scores -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_qk -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/masked_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/attention_common -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/causal_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qkv_repack -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/conv2d -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dense_bias_relu -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_attention -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/layer_norm -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dynamic_affine -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/matmul -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/rollout_controller -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/weights -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/runtime_cxx/libcxx-lite/include -std=c++17 PthreadSimXmc.cpp
+set -o pipefail; \
+export XILINX_VITIS_AIETOOLS_X86SIM_OPT_OPTIONS="--thread-local-globals=1 --align-globals=1 --internalize-global-vars=1 --internalize-funcs=1 --truncate-vector-load-store-addresses=1 --max-required-vector-alignment=32"; /workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/opt -S -load-pass-plugin=/workspace/eda/AMD/2026.1.1/Vitis/aietools/lib/lnx64.o/libLLVMX86SimOpt.so -passes=x86simopt --x86simopt-log wrap_layer_norm.cpp.opt.ll.log --verbose=0 wrap_layer_norm.cpp.ll -o wrap_layer_norm.cpp.opt.ll 2> >(tee -a wrap_layer_norm.cpp.opt.ll.log >&2)
+Add module pass X86SimThreadLocalGlobalsPass
+Add module pass X86SimExternalToInternalLinkagePass
+Add module pass X86SimExternalToInternalFunPass
+Add module pass X86SimAlignGlobalsPass
+Add module pass X86SimTruncVecLdStAddrPass
+truncate-vector-load-store-addresses: Truncated the LSBs from the address of 1310 'MemCpyInst' instructions
+See /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/Work_x86/pthread/wrap_layer_norm.cpp.opt.ll.log for details.
+set -o pipefail; \
+export XILINX_VITIS_AIETOOLS_X86SIM_OPT_OPTIONS="--thread-local-globals=1 --align-globals=1 --internalize-global-vars=1 --internalize-funcs=1 --truncate-vector-load-store-addresses=1 --max-required-vector-alignment=32"; /workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/opt -S -load-pass-plugin=/workspace/eda/AMD/2026.1.1/Vitis/aietools/lib/lnx64.o/libLLVMX86SimOpt.so -passes=x86simopt --x86simopt-log wrap_dynamic_affine.cpp.opt.ll.log --verbose=0 wrap_dynamic_affine.cpp.ll -o wrap_dynamic_affine.cpp.opt.ll 2> >(tee -a wrap_dynamic_affine.cpp.opt.ll.log >&2)
+Add module pass X86SimThreadLocalGlobalsPass
+Add module pass X86SimExternalToInternalLinkagePass
+Add module pass X86SimExternalToInternalFunPass
+Add module pass X86SimAlignGlobalsPass
+Add module pass X86SimTruncVecLdStAddrPass
+truncate-vector-load-store-addresses: Truncated the LSBs from the address of 442 'MemCpyInst' instructions
+See /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/Work_x86/pthread/wrap_dynamic_affine.cpp.opt.ll.log for details.
+set -o pipefail; \
+export XILINX_VITIS_AIETOOLS_X86SIM_OPT_OPTIONS="--thread-local-globals=1 --align-globals=1 --internalize-global-vars=1 --internalize-funcs=1 --truncate-vector-load-store-addresses=1 --max-required-vector-alignment=32"; /workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/opt -S -load-pass-plugin=/workspace/eda/AMD/2026.1.1/Vitis/aietools/lib/lnx64.o/libLLVMX86SimOpt.so -passes=x86simopt --x86simopt-log wrap_dense_vector.cpp.opt.ll.log --verbose=0 wrap_dense_vector.cpp.ll -o wrap_dense_vector.cpp.opt.ll 2> >(tee -a wrap_dense_vector.cpp.opt.ll.log >&2)
+Add module pass X86SimThreadLocalGlobalsPass
+Add module pass X86SimExternalToInternalLinkagePass
+Add module pass X86SimExternalToInternalFunPass
+Add module pass X86SimAlignGlobalsPass
+Add module pass X86SimTruncVecLdStAddrPass
+truncate-vector-load-store-addresses: Truncated the LSBs from the address of 1359 'MemCpyInst' instructions
+See /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/Work_x86/pthread/wrap_dense_vector.cpp.opt.ll.log for details.
+set -o pipefail; \
+export XILINX_VITIS_AIETOOLS_X86SIM_OPT_OPTIONS="--thread-local-globals=1 --align-globals=1 --internalize-global-vars=1 --internalize-funcs=1 --truncate-vector-load-store-addresses=1 --max-required-vector-alignment=32"; /workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/opt -S -load-pass-plugin=/workspace/eda/AMD/2026.1.1/Vitis/aietools/lib/lnx64.o/libLLVMX86SimOpt.so -passes=x86simopt --x86simopt-log wrap_qkv_repack.cpp.opt.ll.log --verbose=0 wrap_qkv_repack.cpp.ll -o wrap_qkv_repack.cpp.opt.ll 2> >(tee -a wrap_qkv_repack.cpp.opt.ll.log >&2)
+Add module pass X86SimThreadLocalGlobalsPass
+Add module pass X86SimExternalToInternalLinkagePass
+Add module pass X86SimExternalToInternalFunPass
+Add module pass X86SimAlignGlobalsPass
+Add module pass X86SimTruncVecLdStAddrPass
+truncate-vector-load-store-addresses: Truncated the LSBs from the address of 72 'MemCpyInst' instructions
+See /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/Work_x86/pthread/wrap_qkv_repack.cpp.opt.ll.log for details.
+clang: warning: argument unused during compilation: '-c' [-Wunused-command-line-argument]
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/clang -S -emit-llvm -fPIC -c -o wrap_app.cpp.ll -D__X86SIM__ -D__PTHREAD_API__ -fvisibility=hidden -D__AIE_ARCH__=20  -D__LOCK_FENCE_MODE__=2 -DAIE_OPTION_SCALAR_FLOAT_ON_VECTOR -DAIE2_FP32_EMULATION_ACCURACY_FAST -D__AIE_DEVICE_MEM_TILE_ROWS__=2 -D__AIE_DEVICE_SHIM_ROWS__=1 -I ../.. -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/osci_systemc/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/boost_1_72_0 -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/elementwise_add -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qk_scores -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_qk -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/masked_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/attention_common -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/causal_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qkv_repack -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/conv2d -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dense_bias_relu -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_attention -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/layer_norm -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dynamic_affine -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/matmul -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/rollout_controller -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/weights -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/runtime_cxx/libcxx-lite/include -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/include/c++/8.3.0 -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/include/c++/8.3.0/x86_64-pc-linux-gnu -I/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/include  -Wno-error=reserved-user-defined-literal -Wno-inconsistent-missing-override -Wno-switch -std=c++17  -MT wrap_app.cpp.ll -MMD -MP -MF wrap_app.cpp.Td  wrap_app.cpp
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/clang -fpic -fvisibility=hidden -c -o wrap_layer_norm.cpp.o  wrap_layer_norm.cpp.opt.ll
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/clang -fpic -fvisibility=hidden -c -o wrap_dynamic_affine.cpp.o  wrap_dynamic_affine.cpp.opt.ll
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/clang -fpic -fvisibility=hidden -c -o wrap_dense_vector.cpp.o  wrap_dense_vector.cpp.opt.ll
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/clang -fpic -fvisibility=hidden -c -o wrap_qkv_repack.cpp.o  wrap_qkv_repack.cpp.opt.ll
+clang++: warning: argument unused during compilation: '-c' [-Wunused-command-line-argument]
+In file included from <built-in>:1:
+In file included from /workspace/eda/AMD/2026.1.1/Vitis/aietools/include/adf/x86sim/aieNative.h:8:
+In file included from /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/aie_core.h:358:
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/me_vmult_cfloat_emulated.h:399:1: warning: '/*' within block comment [-Wcomment]
+  399 | /** @name Emulated element-wise multiplication of complex float and complex float */
+      | ^
+1 warning generated.
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/clang++ -S -emit-llvm -fPIC -c -o wrap_masked_softmax.cpp.ll -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/runtime_cxx/libs/libcxx-16/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/x86_chess_headers/aie_ml/chessdir -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/include  -include /workspace/eda/AMD/2026.1.1/Vitis/aietools/include/adf/x86sim/aieNative.h -D__X86SIM__ -D__PTHREAD_API__ -fvisibility=hidden -D__AIE_ARCH__=20  -D__LOCK_FENCE_MODE__=2 -DAIE_OPTION_SCALAR_FLOAT_ON_VECTOR -DAIE2_FP32_EMULATION_ACCURACY_FAST -D__AIE_DEVICE_MEM_TILE_ROWS__=2 -D__AIE_DEVICE_SHIM_ROWS__=1 -I ../.. -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/osci_systemc/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/boost_1_72_0 -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/elementwise_add -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qk_scores -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_qk -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/masked_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/attention_common -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/causal_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qkv_repack -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/conv2d -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dense_bias_relu -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_attention -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/layer_norm -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dynamic_affine -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/matmul -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/rollout_controller -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/weights -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/runtime_cxx/libcxx-lite/include -fconstexpr-steps=2000000 -Wno-vla-cxx-extension -D_X86SIM_LIBCPP_16 -D__AIENGINE__ -D__AIE_ARCH__=20 -g -std=c++2a -stdlib=libc++ -gdwarf-4 -Wno-error=missing-template-arg-list-after-template-kw -Wno-missing-template-arg-list-after-template-kw \
+-MT wrap_masked_softmax.cpp.ll -MMD -MP -MF wrap_masked_softmax.cpp.Td   wrap_masked_softmax.cpp
+clang++: warning: argument unused during compilation: '-c' [-Wunused-command-line-argument]
+In file included from <built-in>:1:
+In file included from /workspace/eda/AMD/2026.1.1/Vitis/aietools/include/adf/x86sim/aieNative.h:8:
+In file included from /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/aie_core.h:358:
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/me_vmult_cfloat_emulated.h:399:1: warning: '/*' within block comment [-Wcomment]
+  399 | /** @name Emulated element-wise multiplication of complex float and complex float */
+      | ^
+1 warning generated.
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/clang++ -S -emit-llvm -fPIC -c -o wrap_cached_qk.cpp.ll -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/runtime_cxx/libs/libcxx-16/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/x86_chess_headers/aie_ml/chessdir -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/include  -include /workspace/eda/AMD/2026.1.1/Vitis/aietools/include/adf/x86sim/aieNative.h -D__X86SIM__ -D__PTHREAD_API__ -fvisibility=hidden -D__AIE_ARCH__=20  -D__LOCK_FENCE_MODE__=2 -DAIE_OPTION_SCALAR_FLOAT_ON_VECTOR -DAIE2_FP32_EMULATION_ACCURACY_FAST -D__AIE_DEVICE_MEM_TILE_ROWS__=2 -D__AIE_DEVICE_SHIM_ROWS__=1 -I ../.. -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/osci_systemc/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/boost_1_72_0 -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/elementwise_add -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qk_scores -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_qk -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/masked_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/attention_common -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/causal_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qkv_repack -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/conv2d -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dense_bias_relu -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_attention -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/layer_norm -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dynamic_affine -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/matmul -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/rollout_controller -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/weights -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/runtime_cxx/libcxx-lite/include -fconstexpr-steps=2000000 -Wno-vla-cxx-extension -D_X86SIM_LIBCPP_16 -D__AIENGINE__ -D__AIE_ARCH__=20 -g -std=c++2a -stdlib=libc++ -gdwarf-4 -Wno-error=missing-template-arg-list-after-template-kw -Wno-missing-template-arg-list-after-template-kw \
+-MT wrap_cached_qk.cpp.ll -MMD -MP -MF wrap_cached_qk.cpp.Td   wrap_cached_qk.cpp
+set -o pipefail; \
+export XILINX_VITIS_AIETOOLS_X86SIM_OPT_OPTIONS="--thread-local-globals=0 --internalize-global-vars=0 --internalize-funcs=0 --align-globals=0 --max-required-vector-alignment=32 --define-undefined-luts=0 --define-kernel-stubs=1"; /workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/opt -S -load-pass-plugin=/workspace/eda/AMD/2026.1.1/Vitis/aietools/lib/lnx64.o/libLLVMX86SimOpt.so -passes=x86simopt --x86simopt-log wrap_app.cpp.opt.ll.log --verbose=0 wrap_app.cpp.ll -o wrap_app.cpp.opt.ll 2> >(tee -a wrap_app.cpp.opt.ll.log >&2)
+Add module pass X86SimKernelStubsPass
+define-kernel-stubs: Created empty definition for 22 functions
+See /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/Work_x86/pthread/wrap_app.cpp.opt.ll.log for details.
+clang++: warning: argument unused during compilation: '-c' [-Wunused-command-line-argument]
+In file included from <built-in>:1:
+In file included from /workspace/eda/AMD/2026.1.1/Vitis/aietools/include/adf/x86sim/aieNative.h:8:
+In file included from /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/aie_core.h:358:
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/me_vmult_cfloat_emulated.h:399:1: warning: '/*' within block comment [-Wcomment]
+  399 | /** @name Emulated element-wise multiplication of complex float and complex float */
+      | ^
+1 warning generated.
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/clang++ -S -emit-llvm -fPIC -c -o wrap_cached_value_product.cpp.ll -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/runtime_cxx/libs/libcxx-16/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/x86_chess_headers/aie_ml/chessdir -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/include  -include /workspace/eda/AMD/2026.1.1/Vitis/aietools/include/adf/x86sim/aieNative.h -D__X86SIM__ -D__PTHREAD_API__ -fvisibility=hidden -D__AIE_ARCH__=20  -D__LOCK_FENCE_MODE__=2 -DAIE_OPTION_SCALAR_FLOAT_ON_VECTOR -DAIE2_FP32_EMULATION_ACCURACY_FAST -D__AIE_DEVICE_MEM_TILE_ROWS__=2 -D__AIE_DEVICE_SHIM_ROWS__=1 -I ../.. -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/osci_systemc/include -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/boost_1_72_0 -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/elementwise_add -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qk_scores -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_qk -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/masked_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/attention_common -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/causal_softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/qkv_repack -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/conv2d -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dense_bias_relu -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/cached_attention -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/softmax -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/layer_norm -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/dynamic_affine -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/matmul -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/rollout_controller -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/kernels/value_product -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src/weights -I /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/src -I /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib/runtime_cxx/libcxx-lite/include -fconstexpr-steps=2000000 -Wno-vla-cxx-extension -D_X86SIM_LIBCPP_16 -D__AIENGINE__ -D__AIE_ARCH__=20 -g -std=c++2a -stdlib=libc++ -gdwarf-4 -Wno-error=missing-template-arg-list-after-template-kw -Wno-missing-template-arg-list-after-template-kw \
+-MT wrap_cached_value_product.cpp.ll -MMD -MP -MF wrap_cached_value_product.cpp.Td   wrap_cached_value_product.cpp
+set -o pipefail; \
+export XILINX_VITIS_AIETOOLS_X86SIM_OPT_OPTIONS="--thread-local-globals=1 --align-globals=1 --internalize-global-vars=1 --internalize-funcs=1 --truncate-vector-load-store-addresses=1 --max-required-vector-alignment=32"; /workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/opt -S -load-pass-plugin=/workspace/eda/AMD/2026.1.1/Vitis/aietools/lib/lnx64.o/libLLVMX86SimOpt.so -passes=x86simopt --x86simopt-log wrap_masked_softmax.cpp.opt.ll.log --verbose=0 wrap_masked_softmax.cpp.ll -o wrap_masked_softmax.cpp.opt.ll 2> >(tee -a wrap_masked_softmax.cpp.opt.ll.log >&2)
+Add module pass X86SimThreadLocalGlobalsPass
+Add module pass X86SimExternalToInternalLinkagePass
+Add module pass X86SimExternalToInternalFunPass
+Add module pass X86SimAlignGlobalsPass
+Add module pass X86SimTruncVecLdStAddrPass
+truncate-vector-load-store-addresses: Truncated the LSBs from the address of 70 'MemCpyInst' instructions
+See /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/Work_x86/pthread/wrap_masked_softmax.cpp.opt.ll.log for details.
+set -o pipefail; \
+export XILINX_VITIS_AIETOOLS_X86SIM_OPT_OPTIONS="--thread-local-globals=1 --align-globals=1 --internalize-global-vars=1 --internalize-funcs=1 --truncate-vector-load-store-addresses=1 --max-required-vector-alignment=32"; /workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/opt -S -load-pass-plugin=/workspace/eda/AMD/2026.1.1/Vitis/aietools/lib/lnx64.o/libLLVMX86SimOpt.so -passes=x86simopt --x86simopt-log wrap_cached_qk.cpp.opt.ll.log --verbose=0 wrap_cached_qk.cpp.ll -o wrap_cached_qk.cpp.opt.ll 2> >(tee -a wrap_cached_qk.cpp.opt.ll.log >&2)
+Add module pass X86SimThreadLocalGlobalsPass
+Add module pass X86SimExternalToInternalLinkagePass
+Add module pass X86SimExternalToInternalFunPass
+Add module pass X86SimAlignGlobalsPass
+Add module pass X86SimTruncVecLdStAddrPass
+truncate-vector-load-store-addresses: Truncated the LSBs from the address of 349 'MemCpyInst' instructions
+See /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/Work_x86/pthread/wrap_cached_qk.cpp.opt.ll.log for details.
+set -o pipefail; \
+export XILINX_VITIS_AIETOOLS_X86SIM_OPT_OPTIONS="--thread-local-globals=1 --align-globals=1 --internalize-global-vars=1 --internalize-funcs=1 --truncate-vector-load-store-addresses=1 --max-required-vector-alignment=32"; /workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/opt -S -load-pass-plugin=/workspace/eda/AMD/2026.1.1/Vitis/aietools/lib/lnx64.o/libLLVMX86SimOpt.so -passes=x86simopt --x86simopt-log wrap_cached_value_product.cpp.opt.ll.log --verbose=0 wrap_cached_value_product.cpp.ll -o wrap_cached_value_product.cpp.opt.ll 2> >(tee -a wrap_cached_value_product.cpp.opt.ll.log >&2)
+Add module pass X86SimThreadLocalGlobalsPass
+Add module pass X86SimExternalToInternalLinkagePass
+Add module pass X86SimExternalToInternalFunPass
+Add module pass X86SimAlignGlobalsPass
+Add module pass X86SimTruncVecLdStAddrPass
+truncate-vector-load-store-addresses: Truncated the LSBs from the address of 249 'MemCpyInst' instructions
+See /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/Work_x86/pthread/wrap_cached_value_product.cpp.opt.ll.log for details.
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/clang -O1 -fpic -fvisibility=hidden -c -o wrap_app.cpp.o  wrap_app.cpp.opt.ll
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/clang -fpic -fvisibility=hidden -c -o wrap_masked_softmax.cpp.o  wrap_masked_softmax.cpp.opt.ll
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/clang -fpic -fvisibility=hidden -c -o wrap_cached_qk.cpp.o  wrap_cached_qk.cpp.opt.ll
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/lnx64.o/tools/clang/bin/clang -fpic -fvisibility=hidden -c -o wrap_cached_value_product.cpp.o  wrap_cached_value_product.cpp.opt.ll
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/bin/ld -o aie_kernels_obj.o -r wrap_layer_norm.cpp.o wrap_dynamic_affine.cpp.o wrap_dense_vector.cpp.o wrap_qkv_repack.cpp.o wrap_cached_qk.cpp.o wrap_masked_softmax.cpp.o wrap_cached_value_product.cpp.o -L/workspace/eda/AMD/2026.1.1/Vitis/aietools/lib/lnx64.o -lc++ -lc++abi  
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/bin/g++ -shared -o libxmcsim.so aie_kernels_obj.o  PthreadSimXmc.cpp.o PthreadSim.cpp.o -lc++ -lpthread -ladf_api_x86sim -lx86simDummySocketUtil -lsystemc -lx86simStreamApiAIE20 -lx86sim -L/workspace/eda/AMD/2026.1.1/Vitis/aietools/lib/lnx64.o -Wl,-R/workspace/eda/AMD/2026.1.1/Vitis/aietools/lib/lnx64.o -Wl,-R/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/lib64 -L /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib  -lnative
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/bin/g++ -B /workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/bin -o sim.out aie_kernels_obj.o  PthreadSimBasic.cpp.o PthreadSim.cpp.o wrap_app.cpp.o -lpthread -ladf_api_x86sim -lx86simSocketUtil -lsystemc -lx86simStreamApiAIE20 -lx86sim -L/workspace/eda/AMD/2026.1.1/Vitis/aietools/lib/lnx64.o -Wl,-R/workspace/eda/AMD/2026.1.1/Vitis/aietools/lib/lnx64.o -Wl,-R/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/lib64 -L /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib  -lnative
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/bin/g++ -shared -o libsim.so aie_kernels_obj.o  PthreadSimSwemu.cpp.o PthreadSim.cpp.o -lc++ -lpthread -ladf_api_x86sim -lx86simDummySocketUtil -lsystemc -lx86simStreamApiAIE20 -lx86sim -L/workspace/eda/AMD/2026.1.1/Vitis/aietools/lib/lnx64.o -Wl,-R/workspace/eda/AMD/2026.1.1/Vitis/aietools/lib/lnx64.o -Wl,-R/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/lib64 -L /workspace/eda/AMD/2026.1.1/Vitis/aietools/data/aie_ml/lib  -lnative
+DEBUG:X86SimControlProgramData:### Entering Control Program Data Generation pass
+DEBUG:X86SimControlProgramData:### Completing Control Program Data Generation pass for x86sim.
+INFO: [aiecompiler 77-6228] ### Entering Packager pass
+INFO: [aiecompiler 77-4236] Adding hardware components under: /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/hw.o 
+INFO: [aiecompiler 77-4237] Adding software components under: /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/sw.o 
+INFO: [aiecompiler 77-4235] Adding emulation and config components under: /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/temp/cfg.o 
+INFO: [aiecompiler 77-1086] Generating hand-off archive: libadf_x86.a
+/workspace/eda/AMD/2026.1.1/Vitis/aietools/tps/lnx64/gcc/bin/ar: creating libadf_x86.a
+INFO: [aiecompiler 77-6227] ### Done with Packager pass
+INFO: [aiecompiler 77-6439] Run completed. Find additional information in:
+	Guidance: /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/reports/guidance.html
+INFO: [aiecompiler 77-6440] Use the vitis_analyzer tool to visualize and navigate the relevant reports. Run: 
+	vitis_analyzer /workspace/eda/aie4ml/experiments/shared_prefix/build/block_prefix_equivalence_x86_1795980647449194687/independent/./Work_x86/app.aiecompile_summary
+
+Compilation Complete
+(WARNING:1, CRITICAL-WARNING:0, ERROR:0)
+INFO: [v++ 82-31] Launching aie baremetal script for: compile
+INFO: [v++ 60-791] Total elapsed time: 0h 1m 11s
+INFO: Reading options file './Work_x86/options/x86sim.options'.
+Simulation completed successfully returning zero

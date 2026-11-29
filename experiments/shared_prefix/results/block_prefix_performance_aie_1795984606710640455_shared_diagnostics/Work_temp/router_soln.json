@@ -1,0 +1,1628 @@
+{
+  "net98":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C10_R7", "M_WEST_ch3_C10_R7"],
+      ["M_WEST_ch3_C10_R7", "S_EAST_ch3_C9_R7"],
+      ["S_EAST_ch3_C9_R7", "M_WEST_ch3_C9_R7"],
+      ["M_WEST_ch3_C9_R7", "S_EAST_ch3_C8_R7"],
+      ["S_EAST_ch3_C8_R7", "M_SOUTH_ch3_C8_R7"],
+      ["M_SOUTH_ch3_C8_R7", "S_NORTH_ch3_C8_R6"],
+      ["S_NORTH_ch3_C8_R6", "M_S2MM_DMA_ch0_C8_R6"],
+      ["S_MM2S_DMA_ch0_C10_R7", "M_EAST_ch3_C10_R7"],
+      ["M_EAST_ch3_C10_R7", "S_WEST_ch3_C11_R7"],
+      ["S_WEST_ch3_C11_R7", "M_S2MM_DMA_ch0_C11_R7"]
+    ]
+  },
+  "net96":
+  {
+    "tree":
+    [
+      ["S_SHIM_SOUTH_ch4_C10", "M_SHIM_NORTH_ch5_C10"],
+      ["M_SHIM_NORTH_ch5_C10", "S_MEMTILE_SOUTH_ch5_C10_R0"],
+      ["S_MEMTILE_SOUTH_ch5_C10_R0", "M_MEMTILE_NORTH_ch5_C10_R0"],
+      ["M_MEMTILE_NORTH_ch5_C10_R0", "S_MEMTILE_SOUTH_ch5_C10_R1"],
+      ["S_MEMTILE_SOUTH_ch5_C10_R1", "M_MEMTILE_NORTH_ch5_C10_R1"],
+      ["M_MEMTILE_NORTH_ch5_C10_R1", "S_SOUTH_ch5_C10_R0"],
+      ["S_SOUTH_ch5_C10_R0", "M_NORTH_ch5_C10_R0"],
+      ["M_NORTH_ch5_C10_R0", "S_SOUTH_ch5_C10_R1"],
+      ["S_SOUTH_ch5_C10_R1", "M_NORTH_ch5_C10_R1"],
+      ["M_NORTH_ch5_C10_R1", "S_SOUTH_ch5_C10_R2"],
+      ["S_SOUTH_ch5_C10_R2", "M_NORTH_ch5_C10_R2"],
+      ["M_NORTH_ch5_C10_R2", "S_SOUTH_ch5_C10_R3"],
+      ["S_SOUTH_ch5_C10_R3", "M_NORTH_ch5_C10_R3"],
+      ["M_NORTH_ch5_C10_R3", "S_SOUTH_ch5_C10_R4"],
+      ["S_SOUTH_ch5_C10_R4", "M_NORTH_ch5_C10_R4"],
+      ["M_NORTH_ch5_C10_R4", "S_SOUTH_ch5_C10_R5"],
+      ["S_SOUTH_ch5_C10_R5", "M_NORTH_ch5_C10_R5"],
+      ["M_NORTH_ch5_C10_R5", "S_SOUTH_ch5_C10_R6"],
+      ["S_SOUTH_ch5_C10_R6", "M_NORTH_ch5_C10_R6"],
+      ["M_NORTH_ch5_C10_R6", "S_SOUTH_ch5_C10_R7"],
+      ["S_SOUTH_ch5_C10_R7", "M_S2MM_DMA_ch0_C10_R7"]
+    ]
+  },
+  "net95":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch3_C10_R0", "M_MEMTILE_NORTH_ch4_C10_R0"],
+      ["M_MEMTILE_NORTH_ch4_C10_R0", "S_MEMTILE_SOUTH_ch4_C10_R1"],
+      ["S_MEMTILE_SOUTH_ch4_C10_R1", "M_MEMTILE_NORTH_ch4_C10_R1"],
+      ["M_MEMTILE_NORTH_ch4_C10_R1", "S_SOUTH_ch4_C10_R0"],
+      ["S_SOUTH_ch4_C10_R0", "M_WEST_ch3_C10_R0"],
+      ["M_WEST_ch3_C10_R0", "S_EAST_ch3_C9_R0"],
+      ["S_EAST_ch3_C9_R0", "M_NORTH_ch5_C9_R0"],
+      ["M_NORTH_ch5_C9_R0", "S_SOUTH_ch5_C9_R1"],
+      ["S_SOUTH_ch5_C9_R1", "M_NORTH_ch5_C9_R1"],
+      ["M_NORTH_ch5_C9_R1", "S_SOUTH_ch5_C9_R2"],
+      ["S_SOUTH_ch5_C9_R2", "M_NORTH_ch5_C9_R2"],
+      ["M_NORTH_ch5_C9_R2", "S_SOUTH_ch5_C9_R3"],
+      ["S_SOUTH_ch5_C9_R3", "M_NORTH_ch5_C9_R3"],
+      ["M_NORTH_ch5_C9_R3", "S_SOUTH_ch5_C9_R4"],
+      ["S_SOUTH_ch5_C9_R4", "M_NORTH_ch5_C9_R4"],
+      ["M_NORTH_ch5_C9_R4", "S_SOUTH_ch5_C9_R5"],
+      ["S_SOUTH_ch5_C9_R5", "M_NORTH_ch5_C9_R5"],
+      ["M_NORTH_ch5_C9_R5", "S_SOUTH_ch5_C9_R6"],
+      ["S_SOUTH_ch5_C9_R6", "M_NORTH_ch5_C9_R6"],
+      ["M_NORTH_ch5_C9_R6", "S_SOUTH_ch5_C9_R7"],
+      ["S_SOUTH_ch5_C9_R7", "M_S2MM_DMA_ch0_C9_R7"]
+    ]
+  },
+  "net93":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C10_R6", "M_WEST_ch3_C10_R6"],
+      ["M_WEST_ch3_C10_R6", "S_EAST_ch3_C9_R6"],
+      ["S_EAST_ch3_C9_R6", "M_WEST_ch3_C9_R6"],
+      ["M_WEST_ch3_C9_R6", "S_EAST_ch3_C8_R6"],
+      ["S_EAST_ch3_C8_R6", "M_SOUTH_ch3_C8_R6"],
+      ["M_SOUTH_ch3_C8_R6", "S_NORTH_ch3_C8_R5"],
+      ["S_NORTH_ch3_C8_R5", "M_S2MM_DMA_ch0_C8_R5"],
+      ["S_MM2S_DMA_ch0_C10_R6", "M_EAST_ch3_C10_R6"],
+      ["M_EAST_ch3_C10_R6", "S_WEST_ch3_C11_R6"],
+      ["S_WEST_ch3_C11_R6", "M_S2MM_DMA_ch0_C11_R6"]
+    ]
+  },
+  "net91":
+  {
+    "tree":
+    [
+      ["S_SHIM_SOUTH_ch4_C11", "M_SHIM_WEST_ch3_C11"],
+      ["M_SHIM_WEST_ch3_C11", "S_SHIM_EAST_ch3_C10"],
+      ["S_SHIM_EAST_ch3_C10", "M_SHIM_NORTH_ch3_C10"],
+      ["M_SHIM_NORTH_ch3_C10", "S_MEMTILE_SOUTH_ch3_C10_R0"],
+      ["S_MEMTILE_SOUTH_ch3_C10_R0", "M_MEMTILE_NORTH_ch3_C10_R0"],
+      ["M_MEMTILE_NORTH_ch3_C10_R0", "S_MEMTILE_SOUTH_ch3_C10_R1"],
+      ["S_MEMTILE_SOUTH_ch3_C10_R1", "M_MEMTILE_NORTH_ch3_C10_R1"],
+      ["M_MEMTILE_NORTH_ch3_C10_R1", "S_SOUTH_ch3_C10_R0"],
+      ["S_SOUTH_ch3_C10_R0", "M_NORTH_ch4_C10_R0"],
+      ["M_NORTH_ch4_C10_R0", "S_SOUTH_ch4_C10_R1"],
+      ["S_SOUTH_ch4_C10_R1", "M_NORTH_ch4_C10_R1"],
+      ["M_NORTH_ch4_C10_R1", "S_SOUTH_ch4_C10_R2"],
+      ["S_SOUTH_ch4_C10_R2", "M_NORTH_ch4_C10_R2"],
+      ["M_NORTH_ch4_C10_R2", "S_SOUTH_ch4_C10_R3"],
+      ["S_SOUTH_ch4_C10_R3", "M_NORTH_ch4_C10_R3"],
+      ["M_NORTH_ch4_C10_R3", "S_SOUTH_ch4_C10_R4"],
+      ["S_SOUTH_ch4_C10_R4", "M_NORTH_ch4_C10_R4"],
+      ["M_NORTH_ch4_C10_R4", "S_SOUTH_ch4_C10_R5"],
+      ["S_SOUTH_ch4_C10_R5", "M_NORTH_ch4_C10_R5"],
+      ["M_NORTH_ch4_C10_R5", "S_SOUTH_ch4_C10_R6"],
+      ["S_SOUTH_ch4_C10_R6", "M_S2MM_DMA_ch0_C10_R6"]
+    ]
+  },
+  "net90":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch2_C10_R0", "M_MEMTILE_SOUTH_ch0_C10_R0"],
+      ["M_MEMTILE_SOUTH_ch0_C10_R0", "S_SHIM_NORTH_ch0_C10"],
+      ["S_SHIM_NORTH_ch0_C10", "M_SHIM_WEST_ch3_C10"],
+      ["M_SHIM_WEST_ch3_C10", "S_SHIM_EAST_ch3_C9"],
+      ["S_SHIM_EAST_ch3_C9", "M_SHIM_NORTH_ch1_C9"],
+      ["M_SHIM_NORTH_ch1_C9", "S_MEMTILE_SOUTH_ch1_C9_R0"],
+      ["S_MEMTILE_SOUTH_ch1_C9_R0", "M_MEMTILE_NORTH_ch1_C9_R0"],
+      ["M_MEMTILE_NORTH_ch1_C9_R0", "S_MEMTILE_SOUTH_ch1_C9_R1"],
+      ["S_MEMTILE_SOUTH_ch1_C9_R1", "M_MEMTILE_NORTH_ch1_C9_R1"],
+      ["M_MEMTILE_NORTH_ch1_C9_R1", "S_SOUTH_ch1_C9_R0"],
+      ["S_SOUTH_ch1_C9_R0", "M_NORTH_ch4_C9_R0"],
+      ["M_NORTH_ch4_C9_R0", "S_SOUTH_ch4_C9_R1"],
+      ["S_SOUTH_ch4_C9_R1", "M_NORTH_ch4_C9_R1"],
+      ["M_NORTH_ch4_C9_R1", "S_SOUTH_ch4_C9_R2"],
+      ["S_SOUTH_ch4_C9_R2", "M_NORTH_ch4_C9_R2"],
+      ["M_NORTH_ch4_C9_R2", "S_SOUTH_ch4_C9_R3"],
+      ["S_SOUTH_ch4_C9_R3", "M_NORTH_ch4_C9_R3"],
+      ["M_NORTH_ch4_C9_R3", "S_SOUTH_ch4_C9_R4"],
+      ["S_SOUTH_ch4_C9_R4", "M_NORTH_ch4_C9_R4"],
+      ["M_NORTH_ch4_C9_R4", "S_SOUTH_ch4_C9_R5"],
+      ["S_SOUTH_ch4_C9_R5", "M_NORTH_ch4_C9_R5"],
+      ["M_NORTH_ch4_C9_R5", "S_SOUTH_ch4_C9_R6"],
+      ["S_SOUTH_ch4_C9_R6", "M_S2MM_DMA_ch0_C9_R6"]
+    ]
+  },
+  "net88":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C10_R5", "M_WEST_ch3_C10_R5"],
+      ["M_WEST_ch3_C10_R5", "S_EAST_ch3_C9_R5"],
+      ["S_EAST_ch3_C9_R5", "M_WEST_ch3_C9_R5"],
+      ["M_WEST_ch3_C9_R5", "S_EAST_ch3_C8_R5"],
+      ["S_EAST_ch3_C8_R5", "M_SOUTH_ch3_C8_R5"],
+      ["M_SOUTH_ch3_C8_R5", "S_NORTH_ch3_C8_R4"],
+      ["S_NORTH_ch3_C8_R4", "M_S2MM_DMA_ch0_C8_R4"],
+      ["S_MM2S_DMA_ch0_C10_R5", "M_EAST_ch3_C10_R5"],
+      ["M_EAST_ch3_C10_R5", "S_WEST_ch3_C11_R5"],
+      ["S_WEST_ch3_C11_R5", "M_S2MM_DMA_ch0_C11_R5"]
+    ]
+  },
+  "net86":
+  {
+    "tree":
+    [
+      ["S_SHIM_SOUTH_ch0_C10", "M_SHIM_NORTH_ch1_C10"],
+      ["M_SHIM_NORTH_ch1_C10", "S_MEMTILE_SOUTH_ch1_C10_R0"],
+      ["S_MEMTILE_SOUTH_ch1_C10_R0", "M_MEMTILE_NORTH_ch1_C10_R0"],
+      ["M_MEMTILE_NORTH_ch1_C10_R0", "S_MEMTILE_SOUTH_ch1_C10_R1"],
+      ["S_MEMTILE_SOUTH_ch1_C10_R1", "M_MEMTILE_NORTH_ch1_C10_R1"],
+      ["M_MEMTILE_NORTH_ch1_C10_R1", "S_SOUTH_ch1_C10_R0"],
+      ["S_SOUTH_ch1_C10_R0", "M_NORTH_ch3_C10_R0"],
+      ["M_NORTH_ch3_C10_R0", "S_SOUTH_ch3_C10_R1"],
+      ["S_SOUTH_ch3_C10_R1", "M_NORTH_ch3_C10_R1"],
+      ["M_NORTH_ch3_C10_R1", "S_SOUTH_ch3_C10_R2"],
+      ["S_SOUTH_ch3_C10_R2", "M_NORTH_ch3_C10_R2"],
+      ["M_NORTH_ch3_C10_R2", "S_SOUTH_ch3_C10_R3"],
+      ["S_SOUTH_ch3_C10_R3", "M_NORTH_ch3_C10_R3"],
+      ["M_NORTH_ch3_C10_R3", "S_SOUTH_ch3_C10_R4"],
+      ["S_SOUTH_ch3_C10_R4", "M_NORTH_ch3_C10_R4"],
+      ["M_NORTH_ch3_C10_R4", "S_SOUTH_ch3_C10_R5"],
+      ["S_SOUTH_ch3_C10_R5", "M_S2MM_DMA_ch0_C10_R5"]
+    ]
+  },
+  "net85":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch1_C10_R0", "M_MEMTILE_NORTH_ch2_C10_R0"],
+      ["M_MEMTILE_NORTH_ch2_C10_R0", "S_MEMTILE_SOUTH_ch2_C10_R1"],
+      ["S_MEMTILE_SOUTH_ch2_C10_R1", "M_MEMTILE_NORTH_ch2_C10_R1"],
+      ["M_MEMTILE_NORTH_ch2_C10_R1", "S_SOUTH_ch2_C10_R0"],
+      ["S_SOUTH_ch2_C10_R0", "M_WEST_ch1_C10_R0"],
+      ["M_WEST_ch1_C10_R0", "S_EAST_ch1_C9_R0"],
+      ["S_EAST_ch1_C9_R0", "M_NORTH_ch3_C9_R0"],
+      ["M_NORTH_ch3_C9_R0", "S_SOUTH_ch3_C9_R1"],
+      ["S_SOUTH_ch3_C9_R1", "M_NORTH_ch3_C9_R1"],
+      ["M_NORTH_ch3_C9_R1", "S_SOUTH_ch3_C9_R2"],
+      ["S_SOUTH_ch3_C9_R2", "M_NORTH_ch3_C9_R2"],
+      ["M_NORTH_ch3_C9_R2", "S_SOUTH_ch3_C9_R3"],
+      ["S_SOUTH_ch3_C9_R3", "M_NORTH_ch3_C9_R3"],
+      ["M_NORTH_ch3_C9_R3", "S_SOUTH_ch3_C9_R4"],
+      ["S_SOUTH_ch3_C9_R4", "M_NORTH_ch3_C9_R4"],
+      ["M_NORTH_ch3_C9_R4", "S_SOUTH_ch3_C9_R5"],
+      ["S_SOUTH_ch3_C9_R5", "M_S2MM_DMA_ch0_C9_R5"]
+    ]
+  },
+  "net83":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C10_R4", "M_WEST_ch3_C10_R4"],
+      ["M_WEST_ch3_C10_R4", "S_EAST_ch3_C9_R4"],
+      ["S_EAST_ch3_C9_R4", "M_WEST_ch3_C9_R4"],
+      ["M_WEST_ch3_C9_R4", "S_EAST_ch3_C8_R4"],
+      ["S_EAST_ch3_C8_R4", "M_SOUTH_ch3_C8_R4"],
+      ["M_SOUTH_ch3_C8_R4", "S_NORTH_ch3_C8_R3"],
+      ["S_NORTH_ch3_C8_R3", "M_S2MM_DMA_ch0_C8_R3"],
+      ["S_MM2S_DMA_ch0_C10_R4", "M_EAST_ch3_C10_R4"],
+      ["M_EAST_ch3_C10_R4", "S_WEST_ch3_C11_R4"],
+      ["S_WEST_ch3_C11_R4", "M_S2MM_DMA_ch0_C11_R4"]
+    ]
+  },
+  "net81":
+  {
+    "tree":
+    [
+      ["S_SHIM_SOUTH_ch0_C11", "M_SHIM_NORTH_ch5_C11"],
+      ["M_SHIM_NORTH_ch5_C11", "S_MEMTILE_SOUTH_ch5_C11_R0"],
+      ["S_MEMTILE_SOUTH_ch5_C11_R0", "M_MEMTILE_NORTH_ch5_C11_R0"],
+      ["M_MEMTILE_NORTH_ch5_C11_R0", "S_MEMTILE_SOUTH_ch5_C11_R1"],
+      ["S_MEMTILE_SOUTH_ch5_C11_R1", "M_MEMTILE_NORTH_ch5_C11_R1"],
+      ["M_MEMTILE_NORTH_ch5_C11_R1", "S_SOUTH_ch5_C11_R0"],
+      ["S_SOUTH_ch5_C11_R0", "M_WEST_ch3_C11_R0"],
+      ["M_WEST_ch3_C11_R0", "S_EAST_ch3_C10_R0"],
+      ["S_EAST_ch3_C10_R0", "M_NORTH_ch2_C10_R0"],
+      ["M_NORTH_ch2_C10_R0", "S_SOUTH_ch2_C10_R1"],
+      ["S_SOUTH_ch2_C10_R1", "M_NORTH_ch2_C10_R1"],
+      ["M_NORTH_ch2_C10_R1", "S_SOUTH_ch2_C10_R2"],
+      ["S_SOUTH_ch2_C10_R2", "M_NORTH_ch2_C10_R2"],
+      ["M_NORTH_ch2_C10_R2", "S_SOUTH_ch2_C10_R3"],
+      ["S_SOUTH_ch2_C10_R3", "M_NORTH_ch2_C10_R3"],
+      ["M_NORTH_ch2_C10_R3", "S_SOUTH_ch2_C10_R4"],
+      ["S_SOUTH_ch2_C10_R4", "M_S2MM_DMA_ch0_C10_R4"]
+    ]
+  },
+  "net80":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch0_C10_R0", "M_MEMTILE_NORTH_ch0_C10_R0"],
+      ["M_MEMTILE_NORTH_ch0_C10_R0", "S_MEMTILE_SOUTH_ch0_C10_R1"],
+      ["S_MEMTILE_SOUTH_ch0_C10_R1", "M_MEMTILE_NORTH_ch0_C10_R1"],
+      ["M_MEMTILE_NORTH_ch0_C10_R1", "S_SOUTH_ch0_C10_R0"],
+      ["S_SOUTH_ch0_C10_R0", "M_WEST_ch0_C10_R0"],
+      ["M_WEST_ch0_C10_R0", "S_EAST_ch0_C9_R0"],
+      ["S_EAST_ch0_C9_R0", "M_NORTH_ch2_C9_R0"],
+      ["M_NORTH_ch2_C9_R0", "S_SOUTH_ch2_C9_R1"],
+      ["S_SOUTH_ch2_C9_R1", "M_NORTH_ch2_C9_R1"],
+      ["M_NORTH_ch2_C9_R1", "S_SOUTH_ch2_C9_R2"],
+      ["S_SOUTH_ch2_C9_R2", "M_NORTH_ch2_C9_R2"],
+      ["M_NORTH_ch2_C9_R2", "S_SOUTH_ch2_C9_R3"],
+      ["S_SOUTH_ch2_C9_R3", "M_NORTH_ch2_C9_R3"],
+      ["M_NORTH_ch2_C9_R3", "S_SOUTH_ch2_C9_R4"],
+      ["S_SOUTH_ch2_C9_R4", "M_S2MM_DMA_ch0_C9_R4"]
+    ]
+  },
+  "net78":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C8_R7", "M_SOUTH_ch2_C8_R7"],
+      ["M_SOUTH_ch2_C8_R7", "S_NORTH_ch2_C8_R6"],
+      ["S_NORTH_ch2_C8_R6", "M_SOUTH_ch2_C8_R6"],
+      ["M_SOUTH_ch2_C8_R6", "S_NORTH_ch2_C8_R5"],
+      ["S_NORTH_ch2_C8_R5", "M_SOUTH_ch2_C8_R5"],
+      ["M_SOUTH_ch2_C8_R5", "S_NORTH_ch2_C8_R4"],
+      ["S_NORTH_ch2_C8_R4", "M_SOUTH_ch2_C8_R4"],
+      ["M_SOUTH_ch2_C8_R4", "S_NORTH_ch2_C8_R3"],
+      ["S_NORTH_ch2_C8_R3", "M_SOUTH_ch3_C8_R3"],
+      ["M_SOUTH_ch3_C8_R3", "S_NORTH_ch3_C8_R2"],
+      ["S_NORTH_ch3_C8_R2", "M_SOUTH_ch3_C8_R2"],
+      ["M_SOUTH_ch3_C8_R2", "S_NORTH_ch3_C8_R1"],
+      ["S_NORTH_ch3_C8_R1", "M_SOUTH_ch3_C8_R1"],
+      ["M_SOUTH_ch3_C8_R1", "S_NORTH_ch3_C8_R0"],
+      ["S_NORTH_ch3_C8_R0", "M_EAST_ch3_C8_R0"],
+      ["M_EAST_ch3_C8_R0", "S_WEST_ch3_C9_R0"],
+      ["S_WEST_ch3_C9_R0", "M_EAST_ch3_C9_R0"],
+      ["M_EAST_ch3_C9_R0", "S_WEST_ch3_C10_R0"],
+      ["S_WEST_ch3_C10_R0", "M_SOUTH_ch3_C10_R0"],
+      ["M_SOUTH_ch3_C10_R0", "S_MEMTILE_NORTH_ch3_C10_R1"],
+      ["S_MEMTILE_NORTH_ch3_C10_R1", "M_MEMTILE_SOUTH_ch3_C10_R1"],
+      ["M_MEMTILE_SOUTH_ch3_C10_R1", "S_MEMTILE_NORTH_ch3_C10_R0"],
+      ["S_MEMTILE_NORTH_ch3_C10_R0", "M_MEMTILE_S2MM_DMA_ch0_C10_R0"],
+      ["S_NORTH_ch3_C8_R0", "M_SOUTH_ch3_C8_R0"],
+      ["M_SOUTH_ch3_C8_R0", "S_MEMTILE_NORTH_ch3_C8_R1"],
+      ["S_MEMTILE_NORTH_ch3_C8_R1", "M_MEMTILE_S2MM_DMA_ch0_C8_R1"]
+    ]
+  },
+  "net77":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch0_C6_R1", "M_MEMTILE_NORTH_ch5_C6_R1"],
+      ["M_MEMTILE_NORTH_ch5_C6_R1", "S_SOUTH_ch5_C6_R0"],
+      ["S_SOUTH_ch5_C6_R0", "M_NORTH_ch5_C6_R0"],
+      ["M_NORTH_ch5_C6_R0", "S_SOUTH_ch5_C6_R1"],
+      ["S_SOUTH_ch5_C6_R1", "M_NORTH_ch5_C6_R1"],
+      ["M_NORTH_ch5_C6_R1", "S_SOUTH_ch5_C6_R2"],
+      ["S_SOUTH_ch5_C6_R2", "M_NORTH_ch5_C6_R2"],
+      ["M_NORTH_ch5_C6_R2", "S_SOUTH_ch5_C6_R3"],
+      ["S_SOUTH_ch5_C6_R3", "M_NORTH_ch5_C6_R3"],
+      ["M_NORTH_ch5_C6_R3", "S_SOUTH_ch5_C6_R4"],
+      ["S_SOUTH_ch5_C6_R4", "M_NORTH_ch5_C6_R4"],
+      ["M_NORTH_ch5_C6_R4", "S_SOUTH_ch5_C6_R5"],
+      ["S_SOUTH_ch5_C6_R5", "M_NORTH_ch5_C6_R5"],
+      ["M_NORTH_ch5_C6_R5", "S_SOUTH_ch5_C6_R6"],
+      ["S_SOUTH_ch5_C6_R6", "M_NORTH_ch5_C6_R6"],
+      ["M_NORTH_ch5_C6_R6", "S_SOUTH_ch5_C6_R7"],
+      ["S_SOUTH_ch5_C6_R7", "M_EAST_ch3_C6_R7"],
+      ["M_EAST_ch3_C6_R7", "S_WEST_ch3_C7_R7"],
+      ["S_WEST_ch3_C7_R7", "M_S2MM_DMA_ch0_C7_R7"]
+    ]
+  },
+  "net5":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch0_C3_R1", "M_MEMTILE_NORTH_ch5_C3_R1"],
+      ["M_MEMTILE_NORTH_ch5_C3_R1", "S_SOUTH_ch5_C3_R0"],
+      ["S_SOUTH_ch5_C3_R0", "M_WEST_ch3_C3_R0"],
+      ["M_WEST_ch3_C3_R0", "S_EAST_ch3_C2_R0"],
+      ["S_EAST_ch3_C2_R0", "M_WEST_ch3_C2_R0"],
+      ["M_WEST_ch3_C2_R0", "S_EAST_ch3_C1_R0"],
+      ["S_EAST_ch3_C1_R0", "M_WEST_ch3_C1_R0"],
+      ["M_WEST_ch3_C1_R0", "S_EAST_ch3_C0_R0"],
+      ["S_EAST_ch3_C0_R0", "M_NORTH_ch5_C0_R0"],
+      ["M_NORTH_ch5_C0_R0", "S_SOUTH_ch5_C0_R1"],
+      ["S_SOUTH_ch5_C0_R1", "M_NORTH_ch5_C0_R1"],
+      ["M_NORTH_ch5_C0_R1", "S_SOUTH_ch5_C0_R2"],
+      ["S_SOUTH_ch5_C0_R2", "M_NORTH_ch5_C0_R2"],
+      ["M_NORTH_ch5_C0_R2", "S_SOUTH_ch5_C0_R3"],
+      ["S_SOUTH_ch5_C0_R3", "M_NORTH_ch5_C0_R3"],
+      ["M_NORTH_ch5_C0_R3", "S_SOUTH_ch5_C0_R4"],
+      ["S_SOUTH_ch5_C0_R4", "M_NORTH_ch5_C0_R4"],
+      ["M_NORTH_ch5_C0_R4", "S_SOUTH_ch5_C0_R5"],
+      ["S_SOUTH_ch5_C0_R5", "M_NORTH_ch5_C0_R5"],
+      ["M_NORTH_ch5_C0_R5", "S_SOUTH_ch5_C0_R6"],
+      ["S_SOUTH_ch5_C0_R6", "M_NORTH_ch5_C0_R6"],
+      ["M_NORTH_ch5_C0_R6", "S_SOUTH_ch5_C0_R7"],
+      ["S_SOUTH_ch5_C0_R7", "M_S2MM_DMA_ch0_C0_R7"],
+      ["S_SOUTH_ch5_C0_R6", "M_S2MM_DMA_ch0_C0_R6"],
+      ["S_SOUTH_ch5_C0_R5", "M_S2MM_DMA_ch0_C0_R5"],
+      ["S_SOUTH_ch5_C0_R4", "M_S2MM_DMA_ch0_C0_R4"],
+      ["S_SOUTH_ch5_C0_R3", "M_S2MM_DMA_ch0_C0_R3"],
+      ["S_SOUTH_ch5_C0_R2", "M_S2MM_DMA_ch0_C0_R2"]
+    ]
+  },
+  "net46":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C6_R7", "M_SOUTH_ch3_C6_R7"],
+      ["M_SOUTH_ch3_C6_R7", "S_NORTH_ch3_C6_R6"],
+      ["S_NORTH_ch3_C6_R6", "M_SOUTH_ch3_C6_R6"],
+      ["M_SOUTH_ch3_C6_R6", "S_NORTH_ch3_C6_R5"],
+      ["S_NORTH_ch3_C6_R5", "M_SOUTH_ch3_C6_R5"],
+      ["M_SOUTH_ch3_C6_R5", "S_NORTH_ch3_C6_R4"],
+      ["S_NORTH_ch3_C6_R4", "M_SOUTH_ch3_C6_R4"],
+      ["M_SOUTH_ch3_C6_R4", "S_NORTH_ch3_C6_R3"],
+      ["S_NORTH_ch3_C6_R3", "M_SOUTH_ch3_C6_R3"],
+      ["M_SOUTH_ch3_C6_R3", "S_NORTH_ch3_C6_R2"],
+      ["S_NORTH_ch3_C6_R2", "M_SOUTH_ch2_C6_R2"],
+      ["M_SOUTH_ch2_C6_R2", "S_NORTH_ch2_C6_R1"],
+      ["S_NORTH_ch2_C6_R1", "M_SOUTH_ch2_C6_R1"],
+      ["M_SOUTH_ch2_C6_R1", "S_NORTH_ch2_C6_R0"],
+      ["S_NORTH_ch2_C6_R0", "M_SOUTH_ch1_C6_R0"],
+      ["M_SOUTH_ch1_C6_R0", "S_MEMTILE_NORTH_ch1_C6_R1"],
+      ["S_MEMTILE_NORTH_ch1_C6_R1", "M_MEMTILE_S2MM_DMA_ch5_C6_R1"]
+    ]
+  },
+  "net45":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C6_R6", "M_EAST_ch0_C6_R6"],
+      ["M_EAST_ch0_C6_R6", "S_WEST_ch0_C7_R6"],
+      ["S_WEST_ch0_C7_R6", "M_SOUTH_ch2_C7_R6"],
+      ["M_SOUTH_ch2_C7_R6", "S_NORTH_ch2_C7_R5"],
+      ["S_NORTH_ch2_C7_R5", "M_SOUTH_ch2_C7_R5"],
+      ["M_SOUTH_ch2_C7_R5", "S_NORTH_ch2_C7_R4"],
+      ["S_NORTH_ch2_C7_R4", "M_SOUTH_ch2_C7_R4"],
+      ["M_SOUTH_ch2_C7_R4", "S_NORTH_ch2_C7_R3"],
+      ["S_NORTH_ch2_C7_R3", "M_SOUTH_ch2_C7_R3"],
+      ["M_SOUTH_ch2_C7_R3", "S_NORTH_ch2_C7_R2"],
+      ["S_NORTH_ch2_C7_R2", "M_SOUTH_ch2_C7_R2"],
+      ["M_SOUTH_ch2_C7_R2", "S_NORTH_ch2_C7_R1"],
+      ["S_NORTH_ch2_C7_R1", "M_SOUTH_ch2_C7_R1"],
+      ["M_SOUTH_ch2_C7_R1", "S_NORTH_ch2_C7_R0"],
+      ["S_NORTH_ch2_C7_R0", "M_WEST_ch2_C7_R0"],
+      ["M_WEST_ch2_C7_R0", "S_EAST_ch2_C6_R0"],
+      ["S_EAST_ch2_C6_R0", "M_SOUTH_ch0_C6_R0"],
+      ["M_SOUTH_ch0_C6_R0", "S_MEMTILE_NORTH_ch0_C6_R1"],
+      ["S_MEMTILE_NORTH_ch0_C6_R1", "M_MEMTILE_S2MM_DMA_ch4_C6_R1"]
+    ]
+  },
+  "net44":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C6_R5", "M_EAST_ch0_C6_R5"],
+      ["M_EAST_ch0_C6_R5", "S_WEST_ch0_C7_R5"],
+      ["S_WEST_ch0_C7_R5", "M_SOUTH_ch1_C7_R5"],
+      ["M_SOUTH_ch1_C7_R5", "S_NORTH_ch1_C7_R4"],
+      ["S_NORTH_ch1_C7_R4", "M_SOUTH_ch1_C7_R4"],
+      ["M_SOUTH_ch1_C7_R4", "S_NORTH_ch1_C7_R3"],
+      ["S_NORTH_ch1_C7_R3", "M_SOUTH_ch1_C7_R3"],
+      ["M_SOUTH_ch1_C7_R3", "S_NORTH_ch1_C7_R2"],
+      ["S_NORTH_ch1_C7_R2", "M_SOUTH_ch1_C7_R2"],
+      ["M_SOUTH_ch1_C7_R2", "S_NORTH_ch1_C7_R1"],
+      ["S_NORTH_ch1_C7_R1", "M_SOUTH_ch1_C7_R1"],
+      ["M_SOUTH_ch1_C7_R1", "S_NORTH_ch1_C7_R0"],
+      ["S_NORTH_ch1_C7_R0", "M_SOUTH_ch3_C7_R0"],
+      ["M_SOUTH_ch3_C7_R0", "S_MEMTILE_NORTH_ch3_C7_R1"],
+      ["S_MEMTILE_NORTH_ch3_C7_R1", "M_MEMTILE_SOUTH_ch3_C7_R1"],
+      ["M_MEMTILE_SOUTH_ch3_C7_R1", "S_MEMTILE_NORTH_ch3_C7_R0"],
+      ["S_MEMTILE_NORTH_ch3_C7_R0", "M_MEMTILE_SOUTH_ch3_C7_R0"],
+      ["M_MEMTILE_SOUTH_ch3_C7_R0", "S_SHIM_NORTH_ch3_C7"],
+      ["S_SHIM_NORTH_ch3_C7", "M_SHIM_WEST_ch3_C7"],
+      ["M_SHIM_WEST_ch3_C7", "S_SHIM_EAST_ch3_C6"],
+      ["S_SHIM_EAST_ch3_C6", "M_SHIM_NORTH_ch5_C6"],
+      ["M_SHIM_NORTH_ch5_C6", "S_MEMTILE_SOUTH_ch5_C6_R0"],
+      ["S_MEMTILE_SOUTH_ch5_C6_R0", "M_MEMTILE_NORTH_ch5_C6_R0"],
+      ["M_MEMTILE_NORTH_ch5_C6_R0", "S_MEMTILE_SOUTH_ch5_C6_R1"],
+      ["S_MEMTILE_SOUTH_ch5_C6_R1", "M_MEMTILE_S2MM_DMA_ch3_C6_R1"]
+    ]
+  },
+  "net43":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C6_R4", "M_EAST_ch0_C6_R4"],
+      ["M_EAST_ch0_C6_R4", "S_WEST_ch0_C7_R4"],
+      ["S_WEST_ch0_C7_R4", "M_SOUTH_ch0_C7_R4"],
+      ["M_SOUTH_ch0_C7_R4", "S_NORTH_ch0_C7_R3"],
+      ["S_NORTH_ch0_C7_R3", "M_SOUTH_ch0_C7_R3"],
+      ["M_SOUTH_ch0_C7_R3", "S_NORTH_ch0_C7_R2"],
+      ["S_NORTH_ch0_C7_R2", "M_SOUTH_ch0_C7_R2"],
+      ["M_SOUTH_ch0_C7_R2", "S_NORTH_ch0_C7_R1"],
+      ["S_NORTH_ch0_C7_R1", "M_SOUTH_ch0_C7_R1"],
+      ["M_SOUTH_ch0_C7_R1", "S_NORTH_ch0_C7_R0"],
+      ["S_NORTH_ch0_C7_R0", "M_SOUTH_ch2_C7_R0"],
+      ["M_SOUTH_ch2_C7_R0", "S_MEMTILE_NORTH_ch2_C7_R1"],
+      ["S_MEMTILE_NORTH_ch2_C7_R1", "M_MEMTILE_SOUTH_ch2_C7_R1"],
+      ["M_MEMTILE_SOUTH_ch2_C7_R1", "S_MEMTILE_NORTH_ch2_C7_R0"],
+      ["S_MEMTILE_NORTH_ch2_C7_R0", "M_MEMTILE_SOUTH_ch2_C7_R0"],
+      ["M_MEMTILE_SOUTH_ch2_C7_R0", "S_SHIM_NORTH_ch2_C7"],
+      ["S_SHIM_NORTH_ch2_C7", "M_SHIM_WEST_ch2_C7"],
+      ["M_SHIM_WEST_ch2_C7", "S_SHIM_EAST_ch2_C6"],
+      ["S_SHIM_EAST_ch2_C6", "M_SHIM_NORTH_ch4_C6"],
+      ["M_SHIM_NORTH_ch4_C6", "S_MEMTILE_SOUTH_ch4_C6_R0"],
+      ["S_MEMTILE_SOUTH_ch4_C6_R0", "M_MEMTILE_NORTH_ch4_C6_R0"],
+      ["M_MEMTILE_NORTH_ch4_C6_R0", "S_MEMTILE_SOUTH_ch4_C6_R1"],
+      ["S_MEMTILE_SOUTH_ch4_C6_R1", "M_MEMTILE_S2MM_DMA_ch2_C6_R1"]
+    ]
+  },
+  "net42":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C6_R3", "M_EAST_ch0_C6_R3"],
+      ["M_EAST_ch0_C6_R3", "S_WEST_ch0_C7_R3"],
+      ["S_WEST_ch0_C7_R3", "M_SOUTH_ch3_C7_R3"],
+      ["M_SOUTH_ch3_C7_R3", "S_NORTH_ch3_C7_R2"],
+      ["S_NORTH_ch3_C7_R2", "M_SOUTH_ch3_C7_R2"],
+      ["M_SOUTH_ch3_C7_R2", "S_NORTH_ch3_C7_R1"],
+      ["S_NORTH_ch3_C7_R1", "M_SOUTH_ch3_C7_R1"],
+      ["M_SOUTH_ch3_C7_R1", "S_NORTH_ch3_C7_R0"],
+      ["S_NORTH_ch3_C7_R0", "M_WEST_ch3_C7_R0"],
+      ["M_WEST_ch3_C7_R0", "S_EAST_ch3_C6_R0"],
+      ["S_EAST_ch3_C6_R0", "M_SOUTH_ch2_C6_R0"],
+      ["M_SOUTH_ch2_C6_R0", "S_MEMTILE_NORTH_ch2_C6_R1"],
+      ["S_MEMTILE_NORTH_ch2_C6_R1", "M_MEMTILE_S2MM_DMA_ch1_C6_R1"]
+    ]
+  },
+  "net41":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C6_R2", "M_SOUTH_ch3_C6_R2"],
+      ["M_SOUTH_ch3_C6_R2", "S_NORTH_ch3_C6_R1"],
+      ["S_NORTH_ch3_C6_R1", "M_SOUTH_ch3_C6_R1"],
+      ["M_SOUTH_ch3_C6_R1", "S_NORTH_ch3_C6_R0"],
+      ["S_NORTH_ch3_C6_R0", "M_SOUTH_ch3_C6_R0"],
+      ["M_SOUTH_ch3_C6_R0", "S_MEMTILE_NORTH_ch3_C6_R1"],
+      ["S_MEMTILE_NORTH_ch3_C6_R1", "M_MEMTILE_S2MM_DMA_ch0_C6_R1"]
+    ]
+  },
+  "net4":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C1_R1", "M_SOUTH_ch3_C1_R1"],
+      ["M_SOUTH_ch3_C1_R1", "S_NORTH_ch3_C1_R0"],
+      ["S_NORTH_ch3_C1_R0", "M_EAST_ch3_C1_R0"],
+      ["M_EAST_ch3_C1_R0", "S_WEST_ch3_C2_R0"],
+      ["S_WEST_ch3_C2_R0", "M_EAST_ch3_C2_R0"],
+      ["M_EAST_ch3_C2_R0", "S_WEST_ch3_C3_R0"],
+      ["S_WEST_ch3_C3_R0", "M_SOUTH_ch3_C3_R0"],
+      ["M_SOUTH_ch3_C3_R0", "S_MEMTILE_NORTH_ch3_C3_R1"],
+      ["S_MEMTILE_NORTH_ch3_C3_R1", "M_MEMTILE_S2MM_DMA_ch0_C3_R1"]
+    ]
+  },
+  "net35":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch5_C3_R1", "M_MEMTILE_NORTH_ch4_C3_R1"],
+      ["M_MEMTILE_NORTH_ch4_C3_R1", "S_SOUTH_ch4_C3_R0"],
+      ["S_SOUTH_ch4_C3_R0", "M_NORTH_ch5_C3_R0"],
+      ["M_NORTH_ch5_C3_R0", "S_SOUTH_ch5_C3_R1"],
+      ["S_SOUTH_ch5_C3_R1", "M_NORTH_ch5_C3_R1"],
+      ["M_NORTH_ch5_C3_R1", "S_SOUTH_ch5_C3_R2"],
+      ["S_SOUTH_ch5_C3_R2", "M_EAST_ch3_C3_R2"],
+      ["M_EAST_ch3_C3_R2", "S_WEST_ch3_C4_R2"],
+      ["S_WEST_ch3_C4_R2", "M_EAST_ch3_C4_R2"],
+      ["M_EAST_ch3_C4_R2", "S_WEST_ch3_C5_R2"],
+      ["S_WEST_ch3_C5_R2", "M_NORTH_ch5_C5_R2"],
+      ["M_NORTH_ch5_C5_R2", "S_SOUTH_ch5_C5_R3"],
+      ["S_SOUTH_ch5_C5_R3", "M_NORTH_ch5_C5_R3"],
+      ["M_NORTH_ch5_C5_R3", "S_SOUTH_ch5_C5_R4"],
+      ["S_SOUTH_ch5_C5_R4", "M_NORTH_ch5_C5_R4"],
+      ["M_NORTH_ch5_C5_R4", "S_SOUTH_ch5_C5_R5"],
+      ["S_SOUTH_ch5_C5_R5", "M_NORTH_ch5_C5_R5"],
+      ["M_NORTH_ch5_C5_R5", "S_SOUTH_ch5_C5_R6"],
+      ["S_SOUTH_ch5_C5_R6", "M_NORTH_ch5_C5_R6"],
+      ["M_NORTH_ch5_C5_R6", "S_SOUTH_ch5_C5_R7"],
+      ["S_SOUTH_ch5_C5_R7", "M_S2MM_DMA_ch0_C5_R7"],
+      ["S_SOUTH_ch5_C5_R6", "M_S2MM_DMA_ch0_C5_R6"],
+      ["S_SOUTH_ch5_C5_R5", "M_S2MM_DMA_ch0_C5_R5"],
+      ["S_SOUTH_ch5_C5_R4", "M_S2MM_DMA_ch0_C5_R4"],
+      ["S_SOUTH_ch5_C5_R3", "M_S2MM_DMA_ch0_C5_R3"],
+      ["S_WEST_ch3_C5_R2", "M_S2MM_DMA_ch0_C5_R2"]
+    ]
+  },
+  "net3":
+  {
+    "tree":
+    [
+      ["S_SHIM_SOUTH_ch0_C5", "M_SHIM_WEST_ch3_C5"],
+      ["M_SHIM_WEST_ch3_C5", "S_SHIM_EAST_ch3_C4"],
+      ["S_SHIM_EAST_ch3_C4", "M_SHIM_WEST_ch3_C4"],
+      ["M_SHIM_WEST_ch3_C4", "S_SHIM_EAST_ch3_C3"],
+      ["S_SHIM_EAST_ch3_C3", "M_SHIM_WEST_ch3_C3"],
+      ["M_SHIM_WEST_ch3_C3", "S_SHIM_EAST_ch3_C2"],
+      ["S_SHIM_EAST_ch3_C2", "M_SHIM_WEST_ch3_C2"],
+      ["M_SHIM_WEST_ch3_C2", "S_SHIM_EAST_ch3_C1"],
+      ["S_SHIM_EAST_ch3_C1", "M_SHIM_NORTH_ch5_C1"],
+      ["M_SHIM_NORTH_ch5_C1", "S_MEMTILE_SOUTH_ch5_C1_R0"],
+      ["S_MEMTILE_SOUTH_ch5_C1_R0", "M_MEMTILE_NORTH_ch5_C1_R0"],
+      ["M_MEMTILE_NORTH_ch5_C1_R0", "S_MEMTILE_SOUTH_ch5_C1_R1"],
+      ["S_MEMTILE_SOUTH_ch5_C1_R1", "M_MEMTILE_NORTH_ch5_C1_R1"],
+      ["M_MEMTILE_NORTH_ch5_C1_R1", "S_SOUTH_ch5_C1_R0"],
+      ["S_SOUTH_ch5_C1_R0", "M_NORTH_ch5_C1_R0"],
+      ["M_NORTH_ch5_C1_R0", "S_SOUTH_ch5_C1_R1"],
+      ["S_SOUTH_ch5_C1_R1", "M_S2MM_DMA_ch1_C1_R1"]
+    ]
+  },
+  "net29":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch4_C3_R1", "M_MEMTILE_NORTH_ch3_C3_R1"],
+      ["M_MEMTILE_NORTH_ch3_C3_R1", "S_SOUTH_ch3_C3_R0"],
+      ["S_SOUTH_ch3_C3_R0", "M_NORTH_ch4_C3_R0"],
+      ["M_NORTH_ch4_C3_R0", "S_SOUTH_ch4_C3_R1"],
+      ["S_SOUTH_ch4_C3_R1", "M_NORTH_ch4_C3_R1"],
+      ["M_NORTH_ch4_C3_R1", "S_SOUTH_ch4_C3_R2"],
+      ["S_SOUTH_ch4_C3_R2", "M_EAST_ch2_C3_R2"],
+      ["M_EAST_ch2_C3_R2", "S_WEST_ch2_C4_R2"],
+      ["S_WEST_ch2_C4_R2", "M_NORTH_ch5_C4_R2"],
+      ["M_NORTH_ch5_C4_R2", "S_SOUTH_ch5_C4_R3"],
+      ["S_SOUTH_ch5_C4_R3", "M_NORTH_ch5_C4_R3"],
+      ["M_NORTH_ch5_C4_R3", "S_SOUTH_ch5_C4_R4"],
+      ["S_SOUTH_ch5_C4_R4", "M_NORTH_ch5_C4_R4"],
+      ["M_NORTH_ch5_C4_R4", "S_SOUTH_ch5_C4_R5"],
+      ["S_SOUTH_ch5_C4_R5", "M_NORTH_ch5_C4_R5"],
+      ["M_NORTH_ch5_C4_R5", "S_SOUTH_ch5_C4_R6"],
+      ["S_SOUTH_ch5_C4_R6", "M_NORTH_ch5_C4_R6"],
+      ["M_NORTH_ch5_C4_R6", "S_SOUTH_ch5_C4_R7"],
+      ["S_SOUTH_ch5_C4_R7", "M_S2MM_DMA_ch0_C4_R7"],
+      ["S_SOUTH_ch5_C4_R6", "M_S2MM_DMA_ch0_C4_R6"],
+      ["S_SOUTH_ch5_C4_R5", "M_S2MM_DMA_ch0_C4_R5"],
+      ["S_SOUTH_ch5_C4_R4", "M_S2MM_DMA_ch0_C4_R4"],
+      ["S_SOUTH_ch5_C4_R3", "M_S2MM_DMA_ch0_C4_R3"],
+      ["S_WEST_ch2_C4_R2", "M_S2MM_DMA_ch0_C4_R2"]
+    ]
+  },
+  "net240":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C15_R0", "M_SOUTH_ch3_C15_R0"],
+      ["M_SOUTH_ch3_C15_R0", "S_MEMTILE_NORTH_ch3_C15_R1"],
+      ["S_MEMTILE_NORTH_ch3_C15_R1", "M_MEMTILE_SOUTH_ch3_C15_R1"],
+      ["M_MEMTILE_SOUTH_ch3_C15_R1", "S_MEMTILE_NORTH_ch3_C15_R0"],
+      ["S_MEMTILE_NORTH_ch3_C15_R0", "M_MEMTILE_SOUTH_ch3_C15_R0"],
+      ["M_MEMTILE_SOUTH_ch3_C15_R0", "S_SHIM_NORTH_ch3_C15"],
+      ["S_SHIM_NORTH_ch3_C15", "M_SHIM_SOUTH_ch0_C15"]
+    ]
+  },
+  "net239":
+  {
+    "tree":
+    [
+      ["S_SHIM_SOUTH_ch0_C15", "M_SHIM_EAST_ch0_C15"],
+      ["M_SHIM_EAST_ch0_C15", "S_SHIM_WEST_ch0_C16"],
+      ["S_SHIM_WEST_ch0_C16", "M_SHIM_NORTH_ch5_C16"],
+      ["M_SHIM_NORTH_ch5_C16", "S_MEMTILE_SOUTH_ch5_C16_R0"],
+      ["S_MEMTILE_SOUTH_ch5_C16_R0", "M_MEMTILE_NORTH_ch5_C16_R0"],
+      ["M_MEMTILE_NORTH_ch5_C16_R0", "S_MEMTILE_SOUTH_ch5_C16_R1"],
+      ["S_MEMTILE_SOUTH_ch5_C16_R1", "M_MEMTILE_NORTH_ch5_C16_R1"],
+      ["M_MEMTILE_NORTH_ch5_C16_R1", "S_SOUTH_ch5_C16_R0"],
+      ["S_SOUTH_ch5_C16_R0", "M_WEST_ch2_C16_R0"],
+      ["M_WEST_ch2_C16_R0", "S_EAST_ch2_C15_R0"],
+      ["S_EAST_ch2_C15_R0", "M_S2MM_DMA_ch1_C15_R0"]
+    ]
+  },
+  "net238":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch0_C23_R0", "M_MEMTILE_NORTH_ch5_C23_R0"],
+      ["M_MEMTILE_NORTH_ch5_C23_R0", "S_MEMTILE_SOUTH_ch5_C23_R1"],
+      ["S_MEMTILE_SOUTH_ch5_C23_R1", "M_MEMTILE_NORTH_ch5_C23_R1"],
+      ["M_MEMTILE_NORTH_ch5_C23_R1", "S_SOUTH_ch5_C23_R0"],
+      ["S_SOUTH_ch5_C23_R0", "M_WEST_ch3_C23_R0"],
+      ["M_WEST_ch3_C23_R0", "S_EAST_ch3_C22_R0"],
+      ["S_EAST_ch3_C22_R0", "M_WEST_ch3_C22_R0"],
+      ["M_WEST_ch3_C22_R0", "S_EAST_ch3_C21_R0"],
+      ["S_EAST_ch3_C21_R0", "M_WEST_ch3_C21_R0"],
+      ["M_WEST_ch3_C21_R0", "S_EAST_ch3_C20_R0"],
+      ["S_EAST_ch3_C20_R0", "M_WEST_ch3_C20_R0"],
+      ["M_WEST_ch3_C20_R0", "S_EAST_ch3_C19_R0"],
+      ["S_EAST_ch3_C19_R0", "M_WEST_ch3_C19_R0"],
+      ["M_WEST_ch3_C19_R0", "S_EAST_ch3_C18_R0"],
+      ["S_EAST_ch3_C18_R0", "M_WEST_ch3_C18_R0"],
+      ["M_WEST_ch3_C18_R0", "S_EAST_ch3_C17_R0"],
+      ["S_EAST_ch3_C17_R0", "M_WEST_ch3_C17_R0"],
+      ["M_WEST_ch3_C17_R0", "S_EAST_ch3_C16_R0"],
+      ["S_EAST_ch3_C16_R0", "M_WEST_ch3_C16_R0"],
+      ["M_WEST_ch3_C16_R0", "S_EAST_ch3_C15_R0"],
+      ["S_EAST_ch3_C15_R0", "M_WEST_ch3_C15_R0"],
+      ["M_WEST_ch3_C15_R0", "S_EAST_ch3_C14_R0"],
+      ["S_EAST_ch3_C14_R0", "M_S2MM_DMA_ch0_C14_R0"]
+    ]
+  },
+  "net23":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch3_C3_R1", "M_MEMTILE_NORTH_ch2_C3_R1"],
+      ["M_MEMTILE_NORTH_ch2_C3_R1", "S_SOUTH_ch2_C3_R0"],
+      ["S_SOUTH_ch2_C3_R0", "M_NORTH_ch3_C3_R0"],
+      ["M_NORTH_ch3_C3_R0", "S_SOUTH_ch3_C3_R1"],
+      ["S_SOUTH_ch3_C3_R1", "M_NORTH_ch3_C3_R1"],
+      ["M_NORTH_ch3_C3_R1", "S_SOUTH_ch3_C3_R2"],
+      ["S_SOUTH_ch3_C3_R2", "M_NORTH_ch5_C3_R2"],
+      ["M_NORTH_ch5_C3_R2", "S_SOUTH_ch5_C3_R3"],
+      ["S_SOUTH_ch5_C3_R3", "M_NORTH_ch5_C3_R3"],
+      ["M_NORTH_ch5_C3_R3", "S_SOUTH_ch5_C3_R4"],
+      ["S_SOUTH_ch5_C3_R4", "M_NORTH_ch5_C3_R4"],
+      ["M_NORTH_ch5_C3_R4", "S_SOUTH_ch5_C3_R5"],
+      ["S_SOUTH_ch5_C3_R5", "M_NORTH_ch5_C3_R5"],
+      ["M_NORTH_ch5_C3_R5", "S_SOUTH_ch5_C3_R6"],
+      ["S_SOUTH_ch5_C3_R6", "M_NORTH_ch5_C3_R6"],
+      ["M_NORTH_ch5_C3_R6", "S_SOUTH_ch5_C3_R7"],
+      ["S_SOUTH_ch5_C3_R7", "M_S2MM_DMA_ch0_C3_R7"],
+      ["S_SOUTH_ch5_C3_R6", "M_S2MM_DMA_ch0_C3_R6"],
+      ["S_SOUTH_ch5_C3_R5", "M_S2MM_DMA_ch0_C3_R5"],
+      ["S_SOUTH_ch5_C3_R4", "M_S2MM_DMA_ch0_C3_R4"],
+      ["S_SOUTH_ch5_C3_R3", "M_S2MM_DMA_ch0_C3_R3"],
+      ["S_SOUTH_ch3_C3_R2", "M_S2MM_DMA_ch0_C3_R2"]
+    ]
+  },
+  "net219":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C23_R5", "M_SOUTH_ch3_C23_R5"],
+      ["M_SOUTH_ch3_C23_R5", "S_NORTH_ch3_C23_R4"],
+      ["S_NORTH_ch3_C23_R4", "M_SOUTH_ch3_C23_R4"],
+      ["M_SOUTH_ch3_C23_R4", "S_NORTH_ch3_C23_R3"],
+      ["S_NORTH_ch3_C23_R3", "M_SOUTH_ch3_C23_R3"],
+      ["M_SOUTH_ch3_C23_R3", "S_NORTH_ch3_C23_R2"],
+      ["S_NORTH_ch3_C23_R2", "M_SOUTH_ch3_C23_R2"],
+      ["M_SOUTH_ch3_C23_R2", "S_NORTH_ch3_C23_R1"],
+      ["S_NORTH_ch3_C23_R1", "M_SOUTH_ch2_C23_R1"],
+      ["M_SOUTH_ch2_C23_R1", "S_NORTH_ch2_C23_R0"],
+      ["S_NORTH_ch2_C23_R0", "M_SOUTH_ch3_C23_R0"],
+      ["M_SOUTH_ch3_C23_R0", "S_MEMTILE_NORTH_ch3_C23_R1"],
+      ["S_MEMTILE_NORTH_ch3_C23_R1", "M_MEMTILE_SOUTH_ch3_C23_R1"],
+      ["M_MEMTILE_SOUTH_ch3_C23_R1", "S_MEMTILE_NORTH_ch3_C23_R0"],
+      ["S_MEMTILE_NORTH_ch3_C23_R0", "M_MEMTILE_S2MM_DMA_ch5_C23_R0"]
+    ]
+  },
+  "net218":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C23_R4", "M_SOUTH_ch2_C23_R4"],
+      ["M_SOUTH_ch2_C23_R4", "S_NORTH_ch2_C23_R3"],
+      ["S_NORTH_ch2_C23_R3", "M_SOUTH_ch2_C23_R3"],
+      ["M_SOUTH_ch2_C23_R3", "S_NORTH_ch2_C23_R2"],
+      ["S_NORTH_ch2_C23_R2", "M_SOUTH_ch2_C23_R2"],
+      ["M_SOUTH_ch2_C23_R2", "S_NORTH_ch2_C23_R1"],
+      ["S_NORTH_ch2_C23_R1", "M_SOUTH_ch0_C23_R1"],
+      ["M_SOUTH_ch0_C23_R1", "S_NORTH_ch0_C23_R0"],
+      ["S_NORTH_ch0_C23_R0", "M_SOUTH_ch2_C23_R0"],
+      ["M_SOUTH_ch2_C23_R0", "S_MEMTILE_NORTH_ch2_C23_R1"],
+      ["S_MEMTILE_NORTH_ch2_C23_R1", "M_MEMTILE_SOUTH_ch2_C23_R1"],
+      ["M_MEMTILE_SOUTH_ch2_C23_R1", "S_MEMTILE_NORTH_ch2_C23_R0"],
+      ["S_MEMTILE_NORTH_ch2_C23_R0", "M_MEMTILE_S2MM_DMA_ch4_C23_R0"]
+    ]
+  },
+  "net217":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C23_R3", "M_SOUTH_ch1_C23_R3"],
+      ["M_SOUTH_ch1_C23_R3", "S_NORTH_ch1_C23_R2"],
+      ["S_NORTH_ch1_C23_R2", "M_SOUTH_ch1_C23_R2"],
+      ["M_SOUTH_ch1_C23_R2", "S_NORTH_ch1_C23_R1"],
+      ["S_NORTH_ch1_C23_R1", "M_WEST_ch1_C23_R1"],
+      ["M_WEST_ch1_C23_R1", "S_EAST_ch1_C22_R1"],
+      ["S_EAST_ch1_C22_R1", "M_SOUTH_ch1_C22_R1"],
+      ["M_SOUTH_ch1_C22_R1", "S_NORTH_ch1_C22_R0"],
+      ["S_NORTH_ch1_C22_R0", "M_SOUTH_ch1_C22_R0"],
+      ["M_SOUTH_ch1_C22_R0", "S_MEMTILE_NORTH_ch1_C22_R1"],
+      ["S_MEMTILE_NORTH_ch1_C22_R1", "M_MEMTILE_SOUTH_ch1_C22_R1"],
+      ["M_MEMTILE_SOUTH_ch1_C22_R1", "S_MEMTILE_NORTH_ch1_C22_R0"],
+      ["S_MEMTILE_NORTH_ch1_C22_R0", "M_MEMTILE_SOUTH_ch1_C22_R0"],
+      ["M_MEMTILE_SOUTH_ch1_C22_R0", "S_SHIM_NORTH_ch1_C22"],
+      ["S_SHIM_NORTH_ch1_C22", "M_SHIM_EAST_ch2_C22"],
+      ["M_SHIM_EAST_ch2_C22", "S_SHIM_WEST_ch2_C23"],
+      ["S_SHIM_WEST_ch2_C23", "M_SHIM_NORTH_ch4_C23"],
+      ["M_SHIM_NORTH_ch4_C23", "S_MEMTILE_SOUTH_ch4_C23_R0"],
+      ["S_MEMTILE_SOUTH_ch4_C23_R0", "M_MEMTILE_S2MM_DMA_ch3_C23_R0"]
+    ]
+  },
+  "net216":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C23_R2", "M_SOUTH_ch0_C23_R2"],
+      ["M_SOUTH_ch0_C23_R2", "S_NORTH_ch0_C23_R1"],
+      ["S_NORTH_ch0_C23_R1", "M_WEST_ch0_C23_R1"],
+      ["M_WEST_ch0_C23_R1", "S_EAST_ch0_C22_R1"],
+      ["S_EAST_ch0_C22_R1", "M_SOUTH_ch2_C22_R1"],
+      ["M_SOUTH_ch2_C22_R1", "S_NORTH_ch2_C22_R0"],
+      ["S_NORTH_ch2_C22_R0", "M_SOUTH_ch0_C22_R0"],
+      ["M_SOUTH_ch0_C22_R0", "S_MEMTILE_NORTH_ch0_C22_R1"],
+      ["S_MEMTILE_NORTH_ch0_C22_R1", "M_MEMTILE_SOUTH_ch0_C22_R1"],
+      ["M_MEMTILE_SOUTH_ch0_C22_R1", "S_MEMTILE_NORTH_ch0_C22_R0"],
+      ["S_MEMTILE_NORTH_ch0_C22_R0", "M_MEMTILE_SOUTH_ch0_C22_R0"],
+      ["M_MEMTILE_SOUTH_ch0_C22_R0", "S_SHIM_NORTH_ch0_C22"],
+      ["S_SHIM_NORTH_ch0_C22", "M_SHIM_EAST_ch3_C22"],
+      ["M_SHIM_EAST_ch3_C22", "S_SHIM_WEST_ch3_C23"],
+      ["S_SHIM_WEST_ch3_C23", "M_SHIM_NORTH_ch5_C23"],
+      ["M_SHIM_NORTH_ch5_C23", "S_MEMTILE_SOUTH_ch5_C23_R0"],
+      ["S_MEMTILE_SOUTH_ch5_C23_R0", "M_MEMTILE_S2MM_DMA_ch2_C23_R0"]
+    ]
+  },
+  "net215":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C23_R1", "M_SOUTH_ch3_C23_R1"],
+      ["M_SOUTH_ch3_C23_R1", "S_NORTH_ch3_C23_R0"],
+      ["S_NORTH_ch3_C23_R0", "M_SOUTH_ch0_C23_R0"],
+      ["M_SOUTH_ch0_C23_R0", "S_MEMTILE_NORTH_ch0_C23_R1"],
+      ["S_MEMTILE_NORTH_ch0_C23_R1", "M_MEMTILE_SOUTH_ch0_C23_R1"],
+      ["M_MEMTILE_SOUTH_ch0_C23_R1", "S_MEMTILE_NORTH_ch0_C23_R0"],
+      ["S_MEMTILE_NORTH_ch0_C23_R0", "M_MEMTILE_S2MM_DMA_ch1_C23_R0"]
+    ]
+  },
+  "net214":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C23_R0", "M_SOUTH_ch1_C23_R0"],
+      ["M_SOUTH_ch1_C23_R0", "S_MEMTILE_NORTH_ch1_C23_R1"],
+      ["S_MEMTILE_NORTH_ch1_C23_R1", "M_MEMTILE_SOUTH_ch1_C23_R1"],
+      ["M_MEMTILE_SOUTH_ch1_C23_R1", "S_MEMTILE_NORTH_ch1_C23_R0"],
+      ["S_MEMTILE_NORTH_ch1_C23_R0", "M_MEMTILE_S2MM_DMA_ch0_C23_R0"]
+    ]
+  },
+  "net2":
+  {
+    "tree":
+    [
+      ["S_SHIM_SOUTH_ch4_C5", "M_SHIM_WEST_ch2_C5"],
+      ["M_SHIM_WEST_ch2_C5", "S_SHIM_EAST_ch2_C4"],
+      ["S_SHIM_EAST_ch2_C4", "M_SHIM_WEST_ch2_C4"],
+      ["M_SHIM_WEST_ch2_C4", "S_SHIM_EAST_ch2_C3"],
+      ["S_SHIM_EAST_ch2_C3", "M_SHIM_WEST_ch2_C3"],
+      ["M_SHIM_WEST_ch2_C3", "S_SHIM_EAST_ch2_C2"],
+      ["S_SHIM_EAST_ch2_C2", "M_SHIM_WEST_ch2_C2"],
+      ["M_SHIM_WEST_ch2_C2", "S_SHIM_EAST_ch2_C1"],
+      ["S_SHIM_EAST_ch2_C1", "M_SHIM_NORTH_ch4_C1"],
+      ["M_SHIM_NORTH_ch4_C1", "S_MEMTILE_SOUTH_ch4_C1_R0"],
+      ["S_MEMTILE_SOUTH_ch4_C1_R0", "M_MEMTILE_NORTH_ch4_C1_R0"],
+      ["M_MEMTILE_NORTH_ch4_C1_R0", "S_MEMTILE_SOUTH_ch4_C1_R1"],
+      ["S_MEMTILE_SOUTH_ch4_C1_R1", "M_MEMTILE_NORTH_ch4_C1_R1"],
+      ["M_MEMTILE_NORTH_ch4_C1_R1", "S_SOUTH_ch4_C1_R0"],
+      ["S_SOUTH_ch4_C1_R0", "M_NORTH_ch4_C1_R0"],
+      ["M_NORTH_ch4_C1_R0", "S_SOUTH_ch4_C1_R1"],
+      ["S_SOUTH_ch4_C1_R1", "M_S2MM_DMA_ch0_C1_R1"]
+    ]
+  },
+  "net188":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C18_R6", "M_SOUTH_ch3_C18_R6"],
+      ["M_SOUTH_ch3_C18_R6", "S_NORTH_ch3_C18_R5"],
+      ["S_NORTH_ch3_C18_R5", "M_EAST_ch3_C18_R5"],
+      ["M_EAST_ch3_C18_R5", "S_WEST_ch3_C19_R5"],
+      ["S_WEST_ch3_C19_R5", "M_EAST_ch3_C19_R5"],
+      ["M_EAST_ch3_C19_R5", "S_WEST_ch3_C20_R5"],
+      ["S_WEST_ch3_C20_R5", "M_EAST_ch3_C20_R5"],
+      ["M_EAST_ch3_C20_R5", "S_WEST_ch3_C21_R5"],
+      ["S_WEST_ch3_C21_R5", "M_EAST_ch3_C21_R5"],
+      ["M_EAST_ch3_C21_R5", "S_WEST_ch3_C22_R5"],
+      ["S_WEST_ch3_C22_R5", "M_SOUTH_ch3_C22_R5"],
+      ["M_SOUTH_ch3_C22_R5", "S_NORTH_ch3_C22_R4"],
+      ["S_NORTH_ch3_C22_R4", "M_SOUTH_ch3_C22_R4"],
+      ["M_SOUTH_ch3_C22_R4", "S_NORTH_ch3_C22_R3"],
+      ["S_NORTH_ch3_C22_R3", "M_SOUTH_ch3_C22_R3"],
+      ["M_SOUTH_ch3_C22_R3", "S_NORTH_ch3_C22_R2"],
+      ["S_NORTH_ch3_C22_R2", "M_SOUTH_ch3_C22_R2"],
+      ["M_SOUTH_ch3_C22_R2", "S_NORTH_ch3_C22_R1"],
+      ["S_NORTH_ch3_C22_R1", "M_SOUTH_ch3_C22_R1"],
+      ["M_SOUTH_ch3_C22_R1", "S_NORTH_ch3_C22_R0"],
+      ["S_NORTH_ch3_C22_R0", "M_S2MM_DMA_ch0_C22_R0"],
+      ["S_NORTH_ch3_C22_R1", "M_S2MM_DMA_ch0_C22_R1"],
+      ["S_NORTH_ch3_C22_R2", "M_S2MM_DMA_ch0_C22_R2"],
+      ["S_NORTH_ch3_C22_R3", "M_S2MM_DMA_ch0_C22_R3"],
+      ["S_NORTH_ch3_C22_R4", "M_S2MM_DMA_ch0_C22_R4"],
+      ["S_WEST_ch3_C22_R5", "M_S2MM_DMA_ch0_C22_R5"]
+    ]
+  },
+  "net182":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C18_R5", "M_EAST_ch2_C18_R5"],
+      ["M_EAST_ch2_C18_R5", "S_WEST_ch2_C19_R5"],
+      ["S_WEST_ch2_C19_R5", "M_EAST_ch2_C19_R5"],
+      ["M_EAST_ch2_C19_R5", "S_WEST_ch2_C20_R5"],
+      ["S_WEST_ch2_C20_R5", "M_EAST_ch2_C20_R5"],
+      ["M_EAST_ch2_C20_R5", "S_WEST_ch2_C21_R5"],
+      ["S_WEST_ch2_C21_R5", "M_SOUTH_ch3_C21_R5"],
+      ["M_SOUTH_ch3_C21_R5", "S_NORTH_ch3_C21_R4"],
+      ["S_NORTH_ch3_C21_R4", "M_SOUTH_ch3_C21_R4"],
+      ["M_SOUTH_ch3_C21_R4", "S_NORTH_ch3_C21_R3"],
+      ["S_NORTH_ch3_C21_R3", "M_SOUTH_ch3_C21_R3"],
+      ["M_SOUTH_ch3_C21_R3", "S_NORTH_ch3_C21_R2"],
+      ["S_NORTH_ch3_C21_R2", "M_SOUTH_ch3_C21_R2"],
+      ["M_SOUTH_ch3_C21_R2", "S_NORTH_ch3_C21_R1"],
+      ["S_NORTH_ch3_C21_R1", "M_SOUTH_ch3_C21_R1"],
+      ["M_SOUTH_ch3_C21_R1", "S_NORTH_ch3_C21_R0"],
+      ["S_NORTH_ch3_C21_R0", "M_S2MM_DMA_ch0_C21_R0"],
+      ["S_NORTH_ch3_C21_R1", "M_S2MM_DMA_ch0_C21_R1"],
+      ["S_NORTH_ch3_C21_R2", "M_S2MM_DMA_ch0_C21_R2"],
+      ["S_NORTH_ch3_C21_R3", "M_S2MM_DMA_ch0_C21_R3"],
+      ["S_NORTH_ch3_C21_R4", "M_S2MM_DMA_ch0_C21_R4"],
+      ["S_WEST_ch2_C21_R5", "M_S2MM_DMA_ch0_C21_R5"]
+    ]
+  },
+  "net176":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C18_R4", "M_EAST_ch3_C18_R4"],
+      ["M_EAST_ch3_C18_R4", "S_WEST_ch3_C19_R4"],
+      ["S_WEST_ch3_C19_R4", "M_EAST_ch3_C19_R4"],
+      ["M_EAST_ch3_C19_R4", "S_WEST_ch3_C20_R4"],
+      ["S_WEST_ch3_C20_R4", "M_SOUTH_ch3_C20_R4"],
+      ["M_SOUTH_ch3_C20_R4", "S_NORTH_ch3_C20_R3"],
+      ["S_NORTH_ch3_C20_R3", "M_SOUTH_ch3_C20_R3"],
+      ["M_SOUTH_ch3_C20_R3", "S_NORTH_ch3_C20_R2"],
+      ["S_NORTH_ch3_C20_R2", "M_SOUTH_ch3_C20_R2"],
+      ["M_SOUTH_ch3_C20_R2", "S_NORTH_ch3_C20_R1"],
+      ["S_NORTH_ch3_C20_R1", "M_SOUTH_ch3_C20_R1"],
+      ["M_SOUTH_ch3_C20_R1", "S_NORTH_ch3_C20_R0"],
+      ["S_NORTH_ch3_C20_R0", "M_S2MM_DMA_ch0_C20_R0"],
+      ["S_NORTH_ch3_C20_R1", "M_S2MM_DMA_ch0_C20_R1"],
+      ["S_NORTH_ch3_C20_R2", "M_S2MM_DMA_ch0_C20_R2"],
+      ["S_NORTH_ch3_C20_R3", "M_S2MM_DMA_ch0_C20_R3"],
+      ["S_WEST_ch3_C20_R4", "M_NORTH_ch5_C20_R4"],
+      ["M_NORTH_ch5_C20_R4", "S_SOUTH_ch5_C20_R5"],
+      ["S_SOUTH_ch5_C20_R5", "M_S2MM_DMA_ch0_C20_R5"],
+      ["S_WEST_ch3_C20_R4", "M_S2MM_DMA_ch0_C20_R4"]
+    ]
+  },
+  "net170":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C18_R3", "M_EAST_ch3_C18_R3"],
+      ["M_EAST_ch3_C18_R3", "S_WEST_ch3_C19_R3"],
+      ["S_WEST_ch3_C19_R3", "M_SOUTH_ch3_C19_R3"],
+      ["M_SOUTH_ch3_C19_R3", "S_NORTH_ch3_C19_R2"],
+      ["S_NORTH_ch3_C19_R2", "M_SOUTH_ch3_C19_R2"],
+      ["M_SOUTH_ch3_C19_R2", "S_NORTH_ch3_C19_R1"],
+      ["S_NORTH_ch3_C19_R1", "M_SOUTH_ch3_C19_R1"],
+      ["M_SOUTH_ch3_C19_R1", "S_NORTH_ch3_C19_R0"],
+      ["S_NORTH_ch3_C19_R0", "M_S2MM_DMA_ch0_C19_R0"],
+      ["S_NORTH_ch3_C19_R1", "M_S2MM_DMA_ch0_C19_R1"],
+      ["S_NORTH_ch3_C19_R2", "M_S2MM_DMA_ch0_C19_R2"],
+      ["S_WEST_ch3_C19_R3", "M_NORTH_ch5_C19_R3"],
+      ["M_NORTH_ch5_C19_R3", "S_SOUTH_ch5_C19_R4"],
+      ["S_SOUTH_ch5_C19_R4", "M_NORTH_ch5_C19_R4"],
+      ["M_NORTH_ch5_C19_R4", "S_SOUTH_ch5_C19_R5"],
+      ["S_SOUTH_ch5_C19_R5", "M_S2MM_DMA_ch0_C19_R5"],
+      ["S_SOUTH_ch5_C19_R4", "M_S2MM_DMA_ch0_C19_R4"],
+      ["S_WEST_ch3_C19_R3", "M_S2MM_DMA_ch0_C19_R3"]
+    ]
+  },
+  "net17":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch2_C3_R1", "M_MEMTILE_NORTH_ch1_C3_R1"],
+      ["M_MEMTILE_NORTH_ch1_C3_R1", "S_SOUTH_ch1_C3_R0"],
+      ["S_SOUTH_ch1_C3_R0", "M_WEST_ch2_C3_R0"],
+      ["M_WEST_ch2_C3_R0", "S_EAST_ch2_C2_R0"],
+      ["S_EAST_ch2_C2_R0", "M_NORTH_ch5_C2_R0"],
+      ["M_NORTH_ch5_C2_R0", "S_SOUTH_ch5_C2_R1"],
+      ["S_SOUTH_ch5_C2_R1", "M_NORTH_ch5_C2_R1"],
+      ["M_NORTH_ch5_C2_R1", "S_SOUTH_ch5_C2_R2"],
+      ["S_SOUTH_ch5_C2_R2", "M_NORTH_ch5_C2_R2"],
+      ["M_NORTH_ch5_C2_R2", "S_SOUTH_ch5_C2_R3"],
+      ["S_SOUTH_ch5_C2_R3", "M_NORTH_ch5_C2_R3"],
+      ["M_NORTH_ch5_C2_R3", "S_SOUTH_ch5_C2_R4"],
+      ["S_SOUTH_ch5_C2_R4", "M_NORTH_ch5_C2_R4"],
+      ["M_NORTH_ch5_C2_R4", "S_SOUTH_ch5_C2_R5"],
+      ["S_SOUTH_ch5_C2_R5", "M_NORTH_ch5_C2_R5"],
+      ["M_NORTH_ch5_C2_R5", "S_SOUTH_ch5_C2_R6"],
+      ["S_SOUTH_ch5_C2_R6", "M_NORTH_ch5_C2_R6"],
+      ["M_NORTH_ch5_C2_R6", "S_SOUTH_ch5_C2_R7"],
+      ["S_SOUTH_ch5_C2_R7", "M_S2MM_DMA_ch0_C2_R7"],
+      ["S_SOUTH_ch5_C2_R6", "M_S2MM_DMA_ch0_C2_R6"],
+      ["S_SOUTH_ch5_C2_R5", "M_S2MM_DMA_ch0_C2_R5"],
+      ["S_SOUTH_ch5_C2_R4", "M_S2MM_DMA_ch0_C2_R4"],
+      ["S_SOUTH_ch5_C2_R3", "M_S2MM_DMA_ch0_C2_R3"],
+      ["S_SOUTH_ch5_C2_R2", "M_S2MM_DMA_ch0_C2_R2"]
+    ]
+  },
+  "net166":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch5_C15_R1", "M_MEMTILE_NORTH_ch2_C15_R1"],
+      ["M_MEMTILE_NORTH_ch2_C15_R1", "S_SOUTH_ch2_C15_R0"],
+      ["S_SOUTH_ch2_C15_R0", "M_NORTH_ch5_C15_R0"],
+      ["M_NORTH_ch5_C15_R0", "S_SOUTH_ch5_C15_R1"],
+      ["S_SOUTH_ch5_C15_R1", "M_NORTH_ch5_C15_R1"],
+      ["M_NORTH_ch5_C15_R1", "S_SOUTH_ch5_C15_R2"],
+      ["S_SOUTH_ch5_C15_R2", "M_NORTH_ch5_C15_R2"],
+      ["M_NORTH_ch5_C15_R2", "S_SOUTH_ch5_C15_R3"],
+      ["S_SOUTH_ch5_C15_R3", "M_EAST_ch3_C15_R3"],
+      ["M_EAST_ch3_C15_R3", "S_WEST_ch3_C16_R3"],
+      ["S_WEST_ch3_C16_R3", "M_EAST_ch3_C16_R3"],
+      ["M_EAST_ch3_C16_R3", "S_WEST_ch3_C17_R3"],
+      ["S_WEST_ch3_C17_R3", "M_NORTH_ch5_C17_R3"],
+      ["M_NORTH_ch5_C17_R3", "S_SOUTH_ch5_C17_R4"],
+      ["S_SOUTH_ch5_C17_R4", "M_NORTH_ch5_C17_R4"],
+      ["M_NORTH_ch5_C17_R4", "S_SOUTH_ch5_C17_R5"],
+      ["S_SOUTH_ch5_C17_R5", "M_NORTH_ch5_C17_R5"],
+      ["M_NORTH_ch5_C17_R5", "S_SOUTH_ch5_C17_R6"],
+      ["S_SOUTH_ch5_C17_R6", "M_S2MM_DMA_ch0_C17_R6"],
+      ["S_SOUTH_ch5_C17_R5", "M_S2MM_DMA_ch0_C17_R5"],
+      ["S_SOUTH_ch5_C17_R4", "M_S2MM_DMA_ch0_C17_R4"],
+      ["S_WEST_ch3_C17_R3", "M_S2MM_DMA_ch0_C17_R3"]
+    ]
+  },
+  "net162":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch4_C15_R1", "M_MEMTILE_NORTH_ch4_C15_R1"],
+      ["M_MEMTILE_NORTH_ch4_C15_R1", "S_SOUTH_ch4_C15_R0"],
+      ["S_SOUTH_ch4_C15_R0", "M_NORTH_ch4_C15_R0"],
+      ["M_NORTH_ch4_C15_R0", "S_SOUTH_ch4_C15_R1"],
+      ["S_SOUTH_ch4_C15_R1", "M_NORTH_ch4_C15_R1"],
+      ["M_NORTH_ch4_C15_R1", "S_SOUTH_ch4_C15_R2"],
+      ["S_SOUTH_ch4_C15_R2", "M_NORTH_ch4_C15_R2"],
+      ["M_NORTH_ch4_C15_R2", "S_SOUTH_ch4_C15_R3"],
+      ["S_SOUTH_ch4_C15_R3", "M_EAST_ch2_C15_R3"],
+      ["M_EAST_ch2_C15_R3", "S_WEST_ch2_C16_R3"],
+      ["S_WEST_ch2_C16_R3", "M_NORTH_ch5_C16_R3"],
+      ["M_NORTH_ch5_C16_R3", "S_SOUTH_ch5_C16_R4"],
+      ["S_SOUTH_ch5_C16_R4", "M_NORTH_ch5_C16_R4"],
+      ["M_NORTH_ch5_C16_R4", "S_SOUTH_ch5_C16_R5"],
+      ["S_SOUTH_ch5_C16_R5", "M_NORTH_ch5_C16_R5"],
+      ["M_NORTH_ch5_C16_R5", "S_SOUTH_ch5_C16_R6"],
+      ["S_SOUTH_ch5_C16_R6", "M_S2MM_DMA_ch0_C16_R6"],
+      ["S_SOUTH_ch5_C16_R5", "M_S2MM_DMA_ch0_C16_R5"],
+      ["S_SOUTH_ch5_C16_R4", "M_S2MM_DMA_ch0_C16_R4"],
+      ["S_WEST_ch2_C16_R3", "M_S2MM_DMA_ch0_C16_R3"]
+    ]
+  },
+  "net158":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch3_C15_R1", "M_MEMTILE_NORTH_ch1_C15_R1"],
+      ["M_MEMTILE_NORTH_ch1_C15_R1", "S_SOUTH_ch1_C15_R0"],
+      ["S_SOUTH_ch1_C15_R0", "M_NORTH_ch3_C15_R0"],
+      ["M_NORTH_ch3_C15_R0", "S_SOUTH_ch3_C15_R1"],
+      ["S_SOUTH_ch3_C15_R1", "M_NORTH_ch3_C15_R1"],
+      ["M_NORTH_ch3_C15_R1", "S_SOUTH_ch3_C15_R2"],
+      ["S_SOUTH_ch3_C15_R2", "M_NORTH_ch3_C15_R2"],
+      ["M_NORTH_ch3_C15_R2", "S_SOUTH_ch3_C15_R3"],
+      ["S_SOUTH_ch3_C15_R3", "M_NORTH_ch5_C15_R3"],
+      ["M_NORTH_ch5_C15_R3", "S_SOUTH_ch5_C15_R4"],
+      ["S_SOUTH_ch5_C15_R4", "M_NORTH_ch5_C15_R4"],
+      ["M_NORTH_ch5_C15_R4", "S_SOUTH_ch5_C15_R5"],
+      ["S_SOUTH_ch5_C15_R5", "M_NORTH_ch5_C15_R5"],
+      ["M_NORTH_ch5_C15_R5", "S_SOUTH_ch5_C15_R6"],
+      ["S_SOUTH_ch5_C15_R6", "M_S2MM_DMA_ch0_C15_R6"],
+      ["S_SOUTH_ch5_C15_R5", "M_S2MM_DMA_ch0_C15_R5"],
+      ["S_SOUTH_ch5_C15_R4", "M_S2MM_DMA_ch0_C15_R4"],
+      ["S_SOUTH_ch3_C15_R3", "M_S2MM_DMA_ch0_C15_R3"]
+    ]
+  },
+  "net154":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch2_C15_R1", "M_MEMTILE_NORTH_ch5_C15_R1"],
+      ["M_MEMTILE_NORTH_ch5_C15_R1", "S_SOUTH_ch5_C15_R0"],
+      ["S_SOUTH_ch5_C15_R0", "M_WEST_ch2_C15_R0"],
+      ["M_WEST_ch2_C15_R0", "S_EAST_ch2_C14_R0"],
+      ["S_EAST_ch2_C14_R0", "M_NORTH_ch5_C14_R0"],
+      ["M_NORTH_ch5_C14_R0", "S_SOUTH_ch5_C14_R1"],
+      ["S_SOUTH_ch5_C14_R1", "M_NORTH_ch5_C14_R1"],
+      ["M_NORTH_ch5_C14_R1", "S_SOUTH_ch5_C14_R2"],
+      ["S_SOUTH_ch5_C14_R2", "M_NORTH_ch5_C14_R2"],
+      ["M_NORTH_ch5_C14_R2", "S_SOUTH_ch5_C14_R3"],
+      ["S_SOUTH_ch5_C14_R3", "M_NORTH_ch5_C14_R3"],
+      ["M_NORTH_ch5_C14_R3", "S_SOUTH_ch5_C14_R4"],
+      ["S_SOUTH_ch5_C14_R4", "M_NORTH_ch5_C14_R4"],
+      ["M_NORTH_ch5_C14_R4", "S_SOUTH_ch5_C14_R5"],
+      ["S_SOUTH_ch5_C14_R5", "M_NORTH_ch5_C14_R5"],
+      ["M_NORTH_ch5_C14_R5", "S_SOUTH_ch5_C14_R6"],
+      ["S_SOUTH_ch5_C14_R6", "M_S2MM_DMA_ch0_C14_R6"],
+      ["S_SOUTH_ch5_C14_R5", "M_S2MM_DMA_ch0_C14_R5"],
+      ["S_SOUTH_ch5_C14_R4", "M_S2MM_DMA_ch0_C14_R4"],
+      ["S_SOUTH_ch5_C14_R3", "M_S2MM_DMA_ch0_C14_R3"]
+    ]
+  },
+  "net150":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch1_C15_R1", "M_MEMTILE_NORTH_ch0_C15_R1"],
+      ["M_MEMTILE_NORTH_ch0_C15_R1", "S_SOUTH_ch0_C15_R0"],
+      ["S_SOUTH_ch0_C15_R0", "M_WEST_ch1_C15_R0"],
+      ["M_WEST_ch1_C15_R0", "S_EAST_ch1_C14_R0"],
+      ["S_EAST_ch1_C14_R0", "M_WEST_ch3_C14_R0"],
+      ["M_WEST_ch3_C14_R0", "S_EAST_ch3_C13_R0"],
+      ["S_EAST_ch3_C13_R0", "M_NORTH_ch5_C13_R0"],
+      ["M_NORTH_ch5_C13_R0", "S_SOUTH_ch5_C13_R1"],
+      ["S_SOUTH_ch5_C13_R1", "M_NORTH_ch5_C13_R1"],
+      ["M_NORTH_ch5_C13_R1", "S_SOUTH_ch5_C13_R2"],
+      ["S_SOUTH_ch5_C13_R2", "M_NORTH_ch5_C13_R2"],
+      ["M_NORTH_ch5_C13_R2", "S_SOUTH_ch5_C13_R3"],
+      ["S_SOUTH_ch5_C13_R3", "M_NORTH_ch5_C13_R3"],
+      ["M_NORTH_ch5_C13_R3", "S_SOUTH_ch5_C13_R4"],
+      ["S_SOUTH_ch5_C13_R4", "M_NORTH_ch5_C13_R4"],
+      ["M_NORTH_ch5_C13_R4", "S_SOUTH_ch5_C13_R5"],
+      ["S_SOUTH_ch5_C13_R5", "M_NORTH_ch5_C13_R5"],
+      ["M_NORTH_ch5_C13_R5", "S_SOUTH_ch5_C13_R6"],
+      ["S_SOUTH_ch5_C13_R6", "M_S2MM_DMA_ch0_C13_R6"],
+      ["S_SOUTH_ch5_C13_R5", "M_S2MM_DMA_ch0_C13_R5"],
+      ["S_SOUTH_ch5_C13_R4", "M_S2MM_DMA_ch0_C13_R4"],
+      ["S_SOUTH_ch5_C13_R3", "M_S2MM_DMA_ch0_C13_R3"]
+    ]
+  },
+  "net146":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch0_C15_R1", "M_MEMTILE_NORTH_ch3_C15_R1"],
+      ["M_MEMTILE_NORTH_ch3_C15_R1", "S_SOUTH_ch3_C15_R0"],
+      ["S_SOUTH_ch3_C15_R0", "M_WEST_ch0_C15_R0"],
+      ["M_WEST_ch0_C15_R0", "S_EAST_ch0_C14_R0"],
+      ["S_EAST_ch0_C14_R0", "M_WEST_ch2_C14_R0"],
+      ["M_WEST_ch2_C14_R0", "S_EAST_ch2_C13_R0"],
+      ["S_EAST_ch2_C13_R0", "M_WEST_ch3_C13_R0"],
+      ["M_WEST_ch3_C13_R0", "S_EAST_ch3_C12_R0"],
+      ["S_EAST_ch3_C12_R0", "M_NORTH_ch5_C12_R0"],
+      ["M_NORTH_ch5_C12_R0", "S_SOUTH_ch5_C12_R1"],
+      ["S_SOUTH_ch5_C12_R1", "M_NORTH_ch5_C12_R1"],
+      ["M_NORTH_ch5_C12_R1", "S_SOUTH_ch5_C12_R2"],
+      ["S_SOUTH_ch5_C12_R2", "M_NORTH_ch5_C12_R2"],
+      ["M_NORTH_ch5_C12_R2", "S_SOUTH_ch5_C12_R3"],
+      ["S_SOUTH_ch5_C12_R3", "M_NORTH_ch5_C12_R3"],
+      ["M_NORTH_ch5_C12_R3", "S_SOUTH_ch5_C12_R4"],
+      ["S_SOUTH_ch5_C12_R4", "M_NORTH_ch5_C12_R4"],
+      ["M_NORTH_ch5_C12_R4", "S_SOUTH_ch5_C12_R5"],
+      ["S_SOUTH_ch5_C12_R5", "M_NORTH_ch5_C12_R5"],
+      ["M_NORTH_ch5_C12_R5", "S_SOUTH_ch5_C12_R6"],
+      ["S_SOUTH_ch5_C12_R6", "M_S2MM_DMA_ch0_C12_R6"],
+      ["S_SOUTH_ch5_C12_R5", "M_S2MM_DMA_ch0_C12_R5"],
+      ["S_SOUTH_ch5_C12_R4", "M_S2MM_DMA_ch0_C12_R4"],
+      ["S_SOUTH_ch5_C12_R3", "M_S2MM_DMA_ch0_C12_R3"]
+    ]
+  },
+  "net145":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C13_R2", "M_SOUTH_ch3_C13_R2"],
+      ["M_SOUTH_ch3_C13_R2", "S_NORTH_ch3_C13_R1"],
+      ["S_NORTH_ch3_C13_R1", "M_SOUTH_ch3_C13_R1"],
+      ["M_SOUTH_ch3_C13_R1", "S_NORTH_ch3_C13_R0"],
+      ["S_NORTH_ch3_C13_R0", "M_EAST_ch3_C13_R0"],
+      ["M_EAST_ch3_C13_R0", "S_WEST_ch3_C14_R0"],
+      ["S_WEST_ch3_C14_R0", "M_EAST_ch3_C14_R0"],
+      ["M_EAST_ch3_C14_R0", "S_WEST_ch3_C15_R0"],
+      ["S_WEST_ch3_C15_R0", "M_SOUTH_ch2_C15_R0"],
+      ["M_SOUTH_ch2_C15_R0", "S_MEMTILE_NORTH_ch2_C15_R1"],
+      ["S_MEMTILE_NORTH_ch2_C15_R1", "M_MEMTILE_S2MM_DMA_ch0_C15_R1"]
+    ]
+  },
+  "net144":
+  {
+    "tree":
+    [
+      ["S_SHIM_SOUTH_ch4_C13", "M_SHIM_NORTH_ch5_C13"],
+      ["M_SHIM_NORTH_ch5_C13", "S_MEMTILE_SOUTH_ch5_C13_R0"],
+      ["S_MEMTILE_SOUTH_ch5_C13_R0", "M_MEMTILE_NORTH_ch5_C13_R0"],
+      ["M_MEMTILE_NORTH_ch5_C13_R0", "S_MEMTILE_SOUTH_ch5_C13_R1"],
+      ["S_MEMTILE_SOUTH_ch5_C13_R1", "M_MEMTILE_NORTH_ch5_C13_R1"],
+      ["M_MEMTILE_NORTH_ch5_C13_R1", "S_SOUTH_ch5_C13_R0"],
+      ["S_SOUTH_ch5_C13_R0", "M_NORTH_ch4_C13_R0"],
+      ["M_NORTH_ch4_C13_R0", "S_SOUTH_ch4_C13_R1"],
+      ["S_SOUTH_ch4_C13_R1", "M_NORTH_ch4_C13_R1"],
+      ["M_NORTH_ch4_C13_R1", "S_SOUTH_ch4_C13_R2"],
+      ["S_SOUTH_ch4_C13_R2", "M_S2MM_DMA_ch1_C13_R2"]
+    ]
+  },
+  "net143":
+  {
+    "tree":
+    [
+      ["S_SHIM_SOUTH_ch0_C14", "M_SHIM_WEST_ch3_C14"],
+      ["M_SHIM_WEST_ch3_C14", "S_SHIM_EAST_ch3_C13"],
+      ["S_SHIM_EAST_ch3_C13", "M_SHIM_NORTH_ch4_C13"],
+      ["M_SHIM_NORTH_ch4_C13", "S_MEMTILE_SOUTH_ch4_C13_R0"],
+      ["S_MEMTILE_SOUTH_ch4_C13_R0", "M_MEMTILE_NORTH_ch4_C13_R0"],
+      ["M_MEMTILE_NORTH_ch4_C13_R0", "S_MEMTILE_SOUTH_ch4_C13_R1"],
+      ["S_MEMTILE_SOUTH_ch4_C13_R1", "M_MEMTILE_NORTH_ch4_C13_R1"],
+      ["M_MEMTILE_NORTH_ch4_C13_R1", "S_SOUTH_ch4_C13_R0"],
+      ["S_SOUTH_ch4_C13_R0", "M_NORTH_ch3_C13_R0"],
+      ["M_NORTH_ch3_C13_R0", "S_SOUTH_ch3_C13_R1"],
+      ["S_SOUTH_ch3_C13_R1", "M_NORTH_ch3_C13_R1"],
+      ["M_NORTH_ch3_C13_R1", "S_SOUTH_ch3_C13_R2"],
+      ["S_SOUTH_ch3_C13_R2", "M_S2MM_DMA_ch0_C13_R2"]
+    ]
+  },
+  "net141":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch0_C13_R1", "M_MEMTILE_NORTH_ch3_C13_R1"],
+      ["M_MEMTILE_NORTH_ch3_C13_R1", "S_SOUTH_ch3_C13_R0"],
+      ["S_SOUTH_ch3_C13_R0", "M_WEST_ch2_C13_R0"],
+      ["M_WEST_ch2_C13_R0", "S_EAST_ch2_C12_R0"],
+      ["S_EAST_ch2_C12_R0", "M_NORTH_ch4_C12_R0"],
+      ["M_NORTH_ch4_C12_R0", "S_SOUTH_ch4_C12_R1"],
+      ["S_SOUTH_ch4_C12_R1", "M_S2MM_DMA_ch0_C12_R1"]
+    ]
+  },
+  "net139":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C13_R0", "M_EAST_ch2_C13_R0"],
+      ["M_EAST_ch2_C13_R0", "S_WEST_ch2_C14_R0"],
+      ["S_WEST_ch2_C14_R0", "M_EAST_ch2_C14_R0"],
+      ["M_EAST_ch2_C14_R0", "S_WEST_ch2_C15_R0"],
+      ["S_WEST_ch2_C15_R0", "M_S2MM_DMA_ch0_C15_R0"],
+      ["S_MM2S_DMA_ch0_C13_R0", "M_SOUTH_ch3_C13_R0"],
+      ["M_SOUTH_ch3_C13_R0", "S_MEMTILE_NORTH_ch3_C13_R1"],
+      ["S_MEMTILE_NORTH_ch3_C13_R1", "M_MEMTILE_S2MM_DMA_ch0_C13_R1"]
+    ]
+  },
+  "net138":
+  {
+    "tree":
+    [
+      ["S_SHIM_SOUTH_ch0_C13", "M_SHIM_NORTH_ch2_C13"],
+      ["M_SHIM_NORTH_ch2_C13", "S_MEMTILE_SOUTH_ch2_C13_R0"],
+      ["S_MEMTILE_SOUTH_ch2_C13_R0", "M_MEMTILE_NORTH_ch2_C13_R0"],
+      ["M_MEMTILE_NORTH_ch2_C13_R0", "S_MEMTILE_SOUTH_ch2_C13_R1"],
+      ["S_MEMTILE_SOUTH_ch2_C13_R1", "M_MEMTILE_NORTH_ch2_C13_R1"],
+      ["M_MEMTILE_NORTH_ch2_C13_R1", "S_SOUTH_ch2_C13_R0"],
+      ["S_SOUTH_ch2_C13_R0", "M_S2MM_DMA_ch1_C13_R0"]
+    ]
+  },
+  "net137":
+  {
+    "tree":
+    [
+      ["S_SHIM_SOUTH_ch4_C14", "M_SHIM_WEST_ch2_C14"],
+      ["M_SHIM_WEST_ch2_C14", "S_SHIM_EAST_ch2_C13"],
+      ["S_SHIM_EAST_ch2_C13", "M_SHIM_NORTH_ch1_C13"],
+      ["M_SHIM_NORTH_ch1_C13", "S_MEMTILE_SOUTH_ch1_C13_R0"],
+      ["S_MEMTILE_SOUTH_ch1_C13_R0", "M_MEMTILE_NORTH_ch1_C13_R0"],
+      ["M_MEMTILE_NORTH_ch1_C13_R0", "S_MEMTILE_SOUTH_ch1_C13_R1"],
+      ["S_MEMTILE_SOUTH_ch1_C13_R1", "M_MEMTILE_NORTH_ch1_C13_R1"],
+      ["M_MEMTILE_NORTH_ch1_C13_R1", "S_SOUTH_ch1_C13_R0"],
+      ["S_SOUTH_ch1_C13_R0", "M_S2MM_DMA_ch0_C13_R0"]
+    ]
+  },
+  "net136":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch0_C11_R1", "M_MEMTILE_NORTH_ch4_C11_R1"],
+      ["M_MEMTILE_NORTH_ch4_C11_R1", "S_SOUTH_ch4_C11_R0"],
+      ["S_SOUTH_ch4_C11_R0", "M_EAST_ch3_C11_R0"],
+      ["M_EAST_ch3_C11_R0", "S_WEST_ch3_C12_R0"],
+      ["S_WEST_ch3_C12_R0", "M_S2MM_DMA_ch0_C12_R0"]
+    ]
+  },
+  "net126":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C11_R2", "M_SOUTH_ch3_C11_R2"],
+      ["M_SOUTH_ch3_C11_R2", "S_NORTH_ch3_C11_R1"],
+      ["S_NORTH_ch3_C11_R1", "M_SOUTH_ch3_C11_R1"],
+      ["M_SOUTH_ch3_C11_R1", "S_NORTH_ch3_C11_R0"],
+      ["S_NORTH_ch3_C11_R0", "M_SOUTH_ch3_C11_R0"],
+      ["M_SOUTH_ch3_C11_R0", "S_MEMTILE_NORTH_ch3_C11_R1"],
+      ["S_MEMTILE_NORTH_ch3_C11_R1", "M_MEMTILE_S2MM_DMA_ch2_C11_R1"]
+    ]
+  },
+  "net125":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C11_R1", "M_SOUTH_ch2_C11_R1"],
+      ["M_SOUTH_ch2_C11_R1", "S_NORTH_ch2_C11_R0"],
+      ["S_NORTH_ch2_C11_R0", "M_SOUTH_ch2_C11_R0"],
+      ["M_SOUTH_ch2_C11_R0", "S_MEMTILE_NORTH_ch2_C11_R1"],
+      ["S_MEMTILE_NORTH_ch2_C11_R1", "M_MEMTILE_S2MM_DMA_ch1_C11_R1"]
+    ]
+  },
+  "net124":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C11_R0", "M_SOUTH_ch1_C11_R0"],
+      ["M_SOUTH_ch1_C11_R0", "S_MEMTILE_NORTH_ch1_C11_R1"],
+      ["S_MEMTILE_NORTH_ch1_C11_R1", "M_MEMTILE_S2MM_DMA_ch0_C11_R1"]
+    ]
+  },
+  "net121":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch3_C9_R1", "M_MEMTILE_NORTH_ch5_C9_R1"],
+      ["M_MEMTILE_NORTH_ch5_C9_R1", "S_SOUTH_ch5_C9_R0"],
+      ["S_SOUTH_ch5_C9_R0", "M_EAST_ch2_C9_R0"],
+      ["M_EAST_ch2_C9_R0", "S_WEST_ch2_C10_R0"],
+      ["S_WEST_ch2_C10_R0", "M_NORTH_ch1_C10_R0"],
+      ["M_NORTH_ch1_C10_R0", "S_SOUTH_ch1_C10_R1"],
+      ["S_SOUTH_ch1_C10_R1", "M_NORTH_ch1_C10_R1"],
+      ["M_NORTH_ch1_C10_R1", "S_SOUTH_ch1_C10_R2"],
+      ["S_SOUTH_ch1_C10_R2", "M_S2MM_DMA_ch0_C10_R2"],
+      ["S_SOUTH_ch1_C10_R1", "M_S2MM_DMA_ch0_C10_R1"],
+      ["S_WEST_ch2_C10_R0", "M_S2MM_DMA_ch0_C10_R0"]
+    ]
+  },
+  "net118":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch2_C9_R1", "M_MEMTILE_NORTH_ch4_C9_R1"],
+      ["M_MEMTILE_NORTH_ch4_C9_R1", "S_SOUTH_ch4_C9_R0"],
+      ["S_SOUTH_ch4_C9_R0", "M_NORTH_ch1_C9_R0"],
+      ["M_NORTH_ch1_C9_R0", "S_SOUTH_ch1_C9_R1"],
+      ["S_SOUTH_ch1_C9_R1", "M_NORTH_ch1_C9_R1"],
+      ["M_NORTH_ch1_C9_R1", "S_SOUTH_ch1_C9_R2"],
+      ["S_SOUTH_ch1_C9_R2", "M_S2MM_DMA_ch0_C9_R2"],
+      ["S_SOUTH_ch1_C9_R1", "M_S2MM_DMA_ch0_C9_R1"],
+      ["S_SOUTH_ch4_C9_R0", "M_S2MM_DMA_ch0_C9_R0"]
+    ]
+  },
+  "net115":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch1_C9_R1", "M_MEMTILE_NORTH_ch3_C9_R1"],
+      ["M_MEMTILE_NORTH_ch3_C9_R1", "S_SOUTH_ch3_C9_R0"],
+      ["S_SOUTH_ch3_C9_R0", "M_WEST_ch3_C9_R0"],
+      ["M_WEST_ch3_C9_R0", "S_EAST_ch3_C8_R0"],
+      ["S_EAST_ch3_C8_R0", "M_NORTH_ch5_C8_R0"],
+      ["M_NORTH_ch5_C8_R0", "S_SOUTH_ch5_C8_R1"],
+      ["S_SOUTH_ch5_C8_R1", "M_NORTH_ch5_C8_R1"],
+      ["M_NORTH_ch5_C8_R1", "S_SOUTH_ch5_C8_R2"],
+      ["S_SOUTH_ch5_C8_R2", "M_S2MM_DMA_ch0_C8_R2"],
+      ["S_SOUTH_ch5_C8_R1", "M_S2MM_DMA_ch0_C8_R1"],
+      ["S_EAST_ch3_C8_R0", "M_S2MM_DMA_ch0_C8_R0"]
+    ]
+  },
+  "net112":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch0_C9_R1", "M_MEMTILE_NORTH_ch2_C9_R1"],
+      ["M_MEMTILE_NORTH_ch2_C9_R1", "S_SOUTH_ch2_C9_R0"],
+      ["S_SOUTH_ch2_C9_R0", "M_WEST_ch2_C9_R0"],
+      ["M_WEST_ch2_C9_R0", "S_EAST_ch2_C8_R0"],
+      ["S_EAST_ch2_C8_R0", "M_WEST_ch3_C8_R0"],
+      ["M_WEST_ch3_C8_R0", "S_EAST_ch3_C7_R0"],
+      ["S_EAST_ch3_C7_R0", "M_NORTH_ch5_C7_R0"],
+      ["M_NORTH_ch5_C7_R0", "S_SOUTH_ch5_C7_R1"],
+      ["S_SOUTH_ch5_C7_R1", "M_NORTH_ch5_C7_R1"],
+      ["M_NORTH_ch5_C7_R1", "S_SOUTH_ch5_C7_R2"],
+      ["S_SOUTH_ch5_C7_R2", "M_S2MM_DMA_ch0_C7_R2"],
+      ["S_SOUTH_ch5_C7_R1", "M_S2MM_DMA_ch0_C7_R1"],
+      ["S_EAST_ch3_C7_R0", "M_S2MM_DMA_ch0_C7_R0"]
+    ]
+  },
+  "net111":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C8_R6", "M_SOUTH_ch1_C8_R6"],
+      ["M_SOUTH_ch1_C8_R6", "S_NORTH_ch1_C8_R5"],
+      ["S_NORTH_ch1_C8_R5", "M_SOUTH_ch1_C8_R5"],
+      ["M_SOUTH_ch1_C8_R5", "S_NORTH_ch1_C8_R4"],
+      ["S_NORTH_ch1_C8_R4", "M_SOUTH_ch1_C8_R4"],
+      ["M_SOUTH_ch1_C8_R4", "S_NORTH_ch1_C8_R3"],
+      ["S_NORTH_ch1_C8_R3", "M_SOUTH_ch2_C8_R3"],
+      ["M_SOUTH_ch2_C8_R3", "S_NORTH_ch2_C8_R2"],
+      ["S_NORTH_ch2_C8_R2", "M_SOUTH_ch2_C8_R2"],
+      ["M_SOUTH_ch2_C8_R2", "S_NORTH_ch2_C8_R1"],
+      ["S_NORTH_ch2_C8_R1", "M_SOUTH_ch2_C8_R1"],
+      ["M_SOUTH_ch2_C8_R1", "S_NORTH_ch2_C8_R0"],
+      ["S_NORTH_ch2_C8_R0", "M_EAST_ch2_C8_R0"],
+      ["M_EAST_ch2_C8_R0", "S_WEST_ch2_C9_R0"],
+      ["S_WEST_ch2_C9_R0", "M_SOUTH_ch3_C9_R0"],
+      ["M_SOUTH_ch3_C9_R0", "S_MEMTILE_NORTH_ch3_C9_R1"],
+      ["S_MEMTILE_NORTH_ch3_C9_R1", "M_MEMTILE_S2MM_DMA_ch3_C9_R1"]
+    ]
+  },
+  "net110":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch3_C8_R1", "M_MEMTILE_NORTH_ch5_C8_R1"],
+      ["M_MEMTILE_NORTH_ch5_C8_R1", "S_SOUTH_ch5_C8_R0"],
+      ["S_SOUTH_ch5_C8_R0", "M_WEST_ch2_C8_R0"],
+      ["M_WEST_ch2_C8_R0", "S_EAST_ch2_C7_R0"],
+      ["S_EAST_ch2_C7_R0", "M_NORTH_ch4_C7_R0"],
+      ["M_NORTH_ch4_C7_R0", "S_SOUTH_ch4_C7_R1"],
+      ["S_SOUTH_ch4_C7_R1", "M_NORTH_ch4_C7_R1"],
+      ["M_NORTH_ch4_C7_R1", "S_SOUTH_ch4_C7_R2"],
+      ["S_SOUTH_ch4_C7_R2", "M_NORTH_ch5_C7_R2"],
+      ["M_NORTH_ch5_C7_R2", "S_SOUTH_ch5_C7_R3"],
+      ["S_SOUTH_ch5_C7_R3", "M_NORTH_ch5_C7_R3"],
+      ["M_NORTH_ch5_C7_R3", "S_SOUTH_ch5_C7_R4"],
+      ["S_SOUTH_ch5_C7_R4", "M_NORTH_ch5_C7_R4"],
+      ["M_NORTH_ch5_C7_R4", "S_SOUTH_ch5_C7_R5"],
+      ["S_SOUTH_ch5_C7_R5", "M_NORTH_ch5_C7_R5"],
+      ["M_NORTH_ch5_C7_R5", "S_SOUTH_ch5_C7_R6"],
+      ["S_SOUTH_ch5_C7_R6", "M_S2MM_DMA_ch0_C7_R6"]
+    ]
+  },
+  "net11":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch1_C3_R1", "M_MEMTILE_NORTH_ch0_C3_R1"],
+      ["M_MEMTILE_NORTH_ch0_C3_R1", "S_SOUTH_ch0_C3_R0"],
+      ["S_SOUTH_ch0_C3_R0", "M_WEST_ch1_C3_R0"],
+      ["M_WEST_ch1_C3_R0", "S_EAST_ch1_C2_R0"],
+      ["S_EAST_ch1_C2_R0", "M_WEST_ch2_C2_R0"],
+      ["M_WEST_ch2_C2_R0", "S_EAST_ch2_C1_R0"],
+      ["S_EAST_ch2_C1_R0", "M_NORTH_ch3_C1_R0"],
+      ["M_NORTH_ch3_C1_R0", "S_SOUTH_ch3_C1_R1"],
+      ["S_SOUTH_ch3_C1_R1", "M_NORTH_ch5_C1_R1"],
+      ["M_NORTH_ch5_C1_R1", "S_SOUTH_ch5_C1_R2"],
+      ["S_SOUTH_ch5_C1_R2", "M_NORTH_ch5_C1_R2"],
+      ["M_NORTH_ch5_C1_R2", "S_SOUTH_ch5_C1_R3"],
+      ["S_SOUTH_ch5_C1_R3", "M_NORTH_ch5_C1_R3"],
+      ["M_NORTH_ch5_C1_R3", "S_SOUTH_ch5_C1_R4"],
+      ["S_SOUTH_ch5_C1_R4", "M_NORTH_ch5_C1_R4"],
+      ["M_NORTH_ch5_C1_R4", "S_SOUTH_ch5_C1_R5"],
+      ["S_SOUTH_ch5_C1_R5", "M_NORTH_ch5_C1_R5"],
+      ["M_NORTH_ch5_C1_R5", "S_SOUTH_ch5_C1_R6"],
+      ["S_SOUTH_ch5_C1_R6", "M_NORTH_ch5_C1_R6"],
+      ["M_NORTH_ch5_C1_R6", "S_SOUTH_ch5_C1_R7"],
+      ["S_SOUTH_ch5_C1_R7", "M_S2MM_DMA_ch0_C1_R7"],
+      ["S_SOUTH_ch5_C1_R6", "M_S2MM_DMA_ch0_C1_R6"],
+      ["S_SOUTH_ch5_C1_R5", "M_S2MM_DMA_ch0_C1_R5"],
+      ["S_SOUTH_ch5_C1_R4", "M_S2MM_DMA_ch0_C1_R4"],
+      ["S_SOUTH_ch5_C1_R3", "M_S2MM_DMA_ch0_C1_R3"],
+      ["S_SOUTH_ch5_C1_R2", "M_S2MM_DMA_ch0_C1_R2"]
+    ]
+  },
+  "net109":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C8_R5", "M_SOUTH_ch0_C8_R5"],
+      ["M_SOUTH_ch0_C8_R5", "S_NORTH_ch0_C8_R4"],
+      ["S_NORTH_ch0_C8_R4", "M_SOUTH_ch0_C8_R4"],
+      ["M_SOUTH_ch0_C8_R4", "S_NORTH_ch0_C8_R3"],
+      ["S_NORTH_ch0_C8_R3", "M_SOUTH_ch1_C8_R3"],
+      ["M_SOUTH_ch1_C8_R3", "S_NORTH_ch1_C8_R2"],
+      ["S_NORTH_ch1_C8_R2", "M_SOUTH_ch1_C8_R2"],
+      ["M_SOUTH_ch1_C8_R2", "S_NORTH_ch1_C8_R1"],
+      ["S_NORTH_ch1_C8_R1", "M_SOUTH_ch1_C8_R1"],
+      ["M_SOUTH_ch1_C8_R1", "S_NORTH_ch1_C8_R0"],
+      ["S_NORTH_ch1_C8_R0", "M_EAST_ch1_C8_R0"],
+      ["M_EAST_ch1_C8_R0", "S_WEST_ch1_C9_R0"],
+      ["S_WEST_ch1_C9_R0", "M_SOUTH_ch2_C9_R0"],
+      ["M_SOUTH_ch2_C9_R0", "S_MEMTILE_NORTH_ch2_C9_R1"],
+      ["S_MEMTILE_NORTH_ch2_C9_R1", "M_MEMTILE_S2MM_DMA_ch2_C9_R1"]
+    ]
+  },
+  "net108":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch2_C8_R1", "M_MEMTILE_NORTH_ch4_C8_R1"],
+      ["M_MEMTILE_NORTH_ch4_C8_R1", "S_SOUTH_ch4_C8_R0"],
+      ["S_SOUTH_ch4_C8_R0", "M_WEST_ch1_C8_R0"],
+      ["M_WEST_ch1_C8_R0", "S_EAST_ch1_C7_R0"],
+      ["S_EAST_ch1_C7_R0", "M_NORTH_ch3_C7_R0"],
+      ["M_NORTH_ch3_C7_R0", "S_SOUTH_ch3_C7_R1"],
+      ["S_SOUTH_ch3_C7_R1", "M_NORTH_ch3_C7_R1"],
+      ["M_NORTH_ch3_C7_R1", "S_SOUTH_ch3_C7_R2"],
+      ["S_SOUTH_ch3_C7_R2", "M_NORTH_ch4_C7_R2"],
+      ["M_NORTH_ch4_C7_R2", "S_SOUTH_ch4_C7_R3"],
+      ["S_SOUTH_ch4_C7_R3", "M_NORTH_ch4_C7_R3"],
+      ["M_NORTH_ch4_C7_R3", "S_SOUTH_ch4_C7_R4"],
+      ["S_SOUTH_ch4_C7_R4", "M_NORTH_ch4_C7_R4"],
+      ["M_NORTH_ch4_C7_R4", "S_SOUTH_ch4_C7_R5"],
+      ["S_SOUTH_ch4_C7_R5", "M_S2MM_DMA_ch0_C7_R5"]
+    ]
+  },
+  "net107":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C8_R4", "M_EAST_ch3_C8_R4"],
+      ["M_EAST_ch3_C8_R4", "S_WEST_ch3_C9_R4"],
+      ["S_WEST_ch3_C9_R4", "M_SOUTH_ch3_C9_R4"],
+      ["M_SOUTH_ch3_C9_R4", "S_NORTH_ch3_C9_R3"],
+      ["S_NORTH_ch3_C9_R3", "M_SOUTH_ch3_C9_R3"],
+      ["M_SOUTH_ch3_C9_R3", "S_NORTH_ch3_C9_R2"],
+      ["S_NORTH_ch3_C9_R2", "M_SOUTH_ch3_C9_R2"],
+      ["M_SOUTH_ch3_C9_R2", "S_NORTH_ch3_C9_R1"],
+      ["S_NORTH_ch3_C9_R1", "M_SOUTH_ch3_C9_R1"],
+      ["M_SOUTH_ch3_C9_R1", "S_NORTH_ch3_C9_R0"],
+      ["S_NORTH_ch3_C9_R0", "M_SOUTH_ch1_C9_R0"],
+      ["M_SOUTH_ch1_C9_R0", "S_MEMTILE_NORTH_ch1_C9_R1"],
+      ["S_MEMTILE_NORTH_ch1_C9_R1", "M_MEMTILE_S2MM_DMA_ch1_C9_R1"]
+    ]
+  },
+  "net106":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch1_C8_R1", "M_MEMTILE_NORTH_ch3_C8_R1"],
+      ["M_MEMTILE_NORTH_ch3_C8_R1", "S_SOUTH_ch3_C8_R0"],
+      ["S_SOUTH_ch3_C8_R0", "M_WEST_ch0_C8_R0"],
+      ["M_WEST_ch0_C8_R0", "S_EAST_ch0_C7_R0"],
+      ["S_EAST_ch0_C7_R0", "M_NORTH_ch2_C7_R0"],
+      ["M_NORTH_ch2_C7_R0", "S_SOUTH_ch2_C7_R1"],
+      ["S_SOUTH_ch2_C7_R1", "M_NORTH_ch2_C7_R1"],
+      ["M_NORTH_ch2_C7_R1", "S_SOUTH_ch2_C7_R2"],
+      ["S_SOUTH_ch2_C7_R2", "M_NORTH_ch3_C7_R2"],
+      ["M_NORTH_ch3_C7_R2", "S_SOUTH_ch3_C7_R3"],
+      ["S_SOUTH_ch3_C7_R3", "M_NORTH_ch3_C7_R3"],
+      ["M_NORTH_ch3_C7_R3", "S_SOUTH_ch3_C7_R4"],
+      ["S_SOUTH_ch3_C7_R4", "M_S2MM_DMA_ch0_C7_R4"]
+    ]
+  },
+  "net105":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C8_R3", "M_SOUTH_ch0_C8_R3"],
+      ["M_SOUTH_ch0_C8_R3", "S_NORTH_ch0_C8_R2"],
+      ["S_NORTH_ch0_C8_R2", "M_SOUTH_ch0_C8_R2"],
+      ["M_SOUTH_ch0_C8_R2", "S_NORTH_ch0_C8_R1"],
+      ["S_NORTH_ch0_C8_R1", "M_SOUTH_ch0_C8_R1"],
+      ["M_SOUTH_ch0_C8_R1", "S_NORTH_ch0_C8_R0"],
+      ["S_NORTH_ch0_C8_R0", "M_EAST_ch0_C8_R0"],
+      ["M_EAST_ch0_C8_R0", "S_WEST_ch0_C9_R0"],
+      ["S_WEST_ch0_C9_R0", "M_SOUTH_ch0_C9_R0"],
+      ["M_SOUTH_ch0_C9_R0", "S_MEMTILE_NORTH_ch0_C9_R1"],
+      ["S_MEMTILE_NORTH_ch0_C9_R1", "M_MEMTILE_S2MM_DMA_ch0_C9_R1"]
+    ]
+  },
+  "net104":
+  {
+    "tree":
+    [
+      ["S_MEMTILE_MM2S_DMA_ch0_C8_R1", "M_MEMTILE_NORTH_ch2_C8_R1"],
+      ["M_MEMTILE_NORTH_ch2_C8_R1", "S_SOUTH_ch2_C8_R0"],
+      ["S_SOUTH_ch2_C8_R0", "M_NORTH_ch4_C8_R0"],
+      ["M_NORTH_ch4_C8_R0", "S_SOUTH_ch4_C8_R1"],
+      ["S_SOUTH_ch4_C8_R1", "M_WEST_ch3_C8_R1"],
+      ["M_WEST_ch3_C8_R1", "S_EAST_ch3_C7_R1"],
+      ["S_EAST_ch3_C7_R1", "M_NORTH_ch1_C7_R1"],
+      ["M_NORTH_ch1_C7_R1", "S_SOUTH_ch1_C7_R2"],
+      ["S_SOUTH_ch1_C7_R2", "M_NORTH_ch2_C7_R2"],
+      ["M_NORTH_ch2_C7_R2", "S_SOUTH_ch2_C7_R3"],
+      ["S_SOUTH_ch2_C7_R3", "M_S2MM_DMA_ch0_C7_R3"]
+    ]
+  },
+  "net103":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C11_R7", "M_WEST_ch3_C11_R7"],
+      ["M_WEST_ch3_C11_R7", "S_EAST_ch3_C10_R7"],
+      ["S_EAST_ch3_C10_R7", "M_WEST_ch2_C10_R7"],
+      ["M_WEST_ch2_C10_R7", "S_EAST_ch2_C9_R7"],
+      ["S_EAST_ch2_C9_R7", "M_WEST_ch2_C9_R7"],
+      ["M_WEST_ch2_C9_R7", "S_EAST_ch2_C8_R7"],
+      ["S_EAST_ch2_C8_R7", "M_WEST_ch3_C8_R7"],
+      ["M_WEST_ch3_C8_R7", "S_EAST_ch3_C7_R7"],
+      ["S_EAST_ch3_C7_R7", "M_SOUTH_ch3_C7_R7"],
+      ["M_SOUTH_ch3_C7_R7", "S_NORTH_ch3_C7_R6"],
+      ["S_NORTH_ch3_C7_R6", "M_S2MM_DMA_ch1_C7_R6"]
+    ]
+  },
+  "net102":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C11_R6", "M_WEST_ch3_C11_R6"],
+      ["M_WEST_ch3_C11_R6", "S_EAST_ch3_C10_R6"],
+      ["S_EAST_ch3_C10_R6", "M_WEST_ch2_C10_R6"],
+      ["M_WEST_ch2_C10_R6", "S_EAST_ch2_C9_R6"],
+      ["S_EAST_ch2_C9_R6", "M_WEST_ch2_C9_R6"],
+      ["M_WEST_ch2_C9_R6", "S_EAST_ch2_C8_R6"],
+      ["S_EAST_ch2_C8_R6", "M_WEST_ch3_C8_R6"],
+      ["M_WEST_ch3_C8_R6", "S_EAST_ch3_C7_R6"],
+      ["S_EAST_ch3_C7_R6", "M_SOUTH_ch3_C7_R6"],
+      ["M_SOUTH_ch3_C7_R6", "S_NORTH_ch3_C7_R5"],
+      ["S_NORTH_ch3_C7_R5", "M_S2MM_DMA_ch1_C7_R5"]
+    ]
+  },
+  "net101":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C11_R5", "M_WEST_ch3_C11_R5"],
+      ["M_WEST_ch3_C11_R5", "S_EAST_ch3_C10_R5"],
+      ["S_EAST_ch3_C10_R5", "M_WEST_ch2_C10_R5"],
+      ["M_WEST_ch2_C10_R5", "S_EAST_ch2_C9_R5"],
+      ["S_EAST_ch2_C9_R5", "M_WEST_ch2_C9_R5"],
+      ["M_WEST_ch2_C9_R5", "S_EAST_ch2_C8_R5"],
+      ["S_EAST_ch2_C8_R5", "M_WEST_ch3_C8_R5"],
+      ["M_WEST_ch3_C8_R5", "S_EAST_ch3_C7_R5"],
+      ["S_EAST_ch3_C7_R5", "M_SOUTH_ch3_C7_R5"],
+      ["M_SOUTH_ch3_C7_R5", "S_NORTH_ch3_C7_R4"],
+      ["S_NORTH_ch3_C7_R4", "M_S2MM_DMA_ch1_C7_R4"]
+    ]
+  },
+  "net100":
+  {
+    "tree":
+    [
+      ["S_MM2S_DMA_ch0_C11_R4", "M_WEST_ch3_C11_R4"],
+      ["M_WEST_ch3_C11_R4", "S_EAST_ch3_C10_R4"],
+      ["S_EAST_ch3_C10_R4", "M_WEST_ch2_C10_R4"],
+      ["M_WEST_ch2_C10_R4", "S_EAST_ch2_C9_R4"],
+      ["S_EAST_ch2_C9_R4", "M_WEST_ch2_C9_R4"],
+      ["M_WEST_ch2_C9_R4", "S_EAST_ch2_C8_R4"],
+      ["S_EAST_ch2_C8_R4", "M_WEST_ch3_C8_R4"],
+      ["M_WEST_ch3_C8_R4", "S_EAST_ch3_C7_R4"],
+      ["S_EAST_ch3_C7_R4", "M_SOUTH_ch3_C7_R4"],
+      ["M_SOUTH_ch3_C7_R4", "S_NORTH_ch3_C7_R3"],
+      ["S_NORTH_ch3_C7_R3", "M_S2MM_DMA_ch1_C7_R3"]
+    ]
+  },
+  "net0":
+  {
+    "tree":
+    [
+      ["S_SHIM_SOUTH_ch0_C6", "M_SHIM_WEST_ch3_C6"],
+      ["M_SHIM_WEST_ch3_C6", "S_SHIM_EAST_ch3_C5"],
+      ["S_SHIM_EAST_ch3_C5", "M_SHIM_WEST_ch1_C5"],
+      ["M_SHIM_WEST_ch1_C5", "S_SHIM_EAST_ch1_C4"],
+      ["S_SHIM_EAST_ch1_C4", "M_SHIM_WEST_ch1_C4"],
+      ["M_SHIM_WEST_ch1_C4", "S_SHIM_EAST_ch1_C3"],
+      ["S_SHIM_EAST_ch1_C3", "M_SHIM_WEST_ch1_C3"],
+      ["M_SHIM_WEST_ch1_C3", "S_SHIM_EAST_ch1_C2"],
+      ["S_SHIM_EAST_ch1_C2", "M_SHIM_WEST_ch1_C2"],
+      ["M_SHIM_WEST_ch1_C2", "S_SHIM_EAST_ch1_C1"],
+      ["S_SHIM_EAST_ch1_C1", "M_SHIM_WEST_ch3_C1"],
+      ["M_SHIM_WEST_ch3_C1", "S_SHIM_EAST_ch3_C0"],
+      ["S_SHIM_EAST_ch3_C0", "M_SHIM_NORTH_ch5_C0"],
+      ["M_SHIM_NORTH_ch5_C0", "S_MEMTILE_SOUTH_ch5_C0_R0"],
+      ["S_MEMTILE_SOUTH_ch5_C0_R0", "M_MEMTILE_NORTH_ch5_C0_R0"],
+      ["M_MEMTILE_NORTH_ch5_C0_R0", "S_MEMTILE_SOUTH_ch5_C0_R1"],
+      ["S_MEMTILE_SOUTH_ch5_C0_R1", "M_MEMTILE_NORTH_ch5_C0_R1"],
+      ["M_MEMTILE_NORTH_ch5_C0_R1", "S_SOUTH_ch5_C0_R0"],
+      ["S_SOUTH_ch5_C0_R0", "M_S2MM_DMA_ch0_C0_R0"]
+    ]
+  }
+}
+
+
