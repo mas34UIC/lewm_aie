@@ -9,7 +9,7 @@ import numpy as np
 from onnx import helper, TensorProto
 from aie4ml.frontends.onnx import from_onnx
 from aie4ml.onnx_ops.conditional_block import GraphParts, DenseParams, add_dq, add_dense
-from aie4ml.feedback import feedback_context
+from aie4ml.feedback import feedback_context, seed_schedule
 from aie4ml.simulation import read_aiesim_output
 from .reference import transform
 from .timing import completion_times
@@ -23,10 +23,11 @@ def seeds():
     return np.random.default_rng(1901).integers(-31, 32, (3,4,192), dtype=np.int8)
 
 
-def sequence():
+def sequence(schedule=None):
+    schedule = seed_schedule(schedule)
     xs, ys = [], []
     for i in range(ITERS):
-        x = seeds()[i] if i < 3 else ys[-1]
+        x = seeds()[schedule[i]] if schedule[i] >= 0 else ys[-1]
         xs.append(x.copy()); ys.append(transform(x))
     return np.stack(xs), np.stack(ys)
 
@@ -44,12 +45,12 @@ def graph():
     return graph
 
 
-def lower(path, tiles=6):
+def lower(path, tiles=6, schedule=None):
     model = from_onnx(graph(), {'Part':'xilinx_vek280_base','AIEConfig':{'Iterations':10,
         'MaxTiles':tiles,'Optimize':'throughput','SearchBuilds':64},'LayerDirectives':{}},
         output_dir=str(path),project_name='adapter_dense')
     model.context.aie_config['Feedback'] = {'HistoryTokens':3,'SeedCodes':seeds().reshape(-1).tolist(),
-        'InputTensor':'x_q','ForceAdapters':True}
+        'InputTensor':'x_q','ForceAdapters':True,'SeedSchedule':seed_schedule(schedule)}
     return model
 
 
@@ -70,16 +71,19 @@ def analyze(path, mode, manifest):
         mapping = np.array(p['mapping']); valid = mapping >= 0
         y[:,mapping[valid]] = values[:,valid]
     y = y.reshape(10,4,192)
-    ex, ey = sequence()
-    checks = {'seed_inputs':np.array_equal(x[:3],ex[:3]), 'live_feedback':np.array_equal(x[3:],y[2:-1]),
+    schedule = seed_schedule(f.get('seed_schedule'))
+    ex, ey = sequence(schedule)
+    injected = [i for i,s in enumerate(schedule) if s >= 0]
+    feedback = np.array([i for i,s in enumerate(schedule) if s == -1],dtype=int)
+    checks = {'seed_inputs':np.array_equal(x[injected],ex[injected]), 'live_feedback':np.array_equal(x[feedback],y[feedback-1]),
         'dense_replay':np.array_equal(y,transform(x)), 'trajectory':np.array_equal(y,ey)}
     lines = [f'{k}: {v}' for k,v in checks.items()]
     if mode == 'aie':
         tx = np.array(completion_times(data/'feedback_input.txt',768))
         ty = np.max([completion_times(data/f'y_p{p["port"]}.txt',p['elements']) for p in f['outputs']],axis=0)
         lines += [f'invocation {i+1}: input_observed_ns={a}, prediction_observed_ns={b}, observation_gap_ns={b-a}' for i,(a,b) in enumerate(zip(tx,ty))]
-        lines += [f'Feedback prediction spacing ns: {np.diff(ty[2:]).tolist()}',
-                  f'Output-to-next-input observation gaps ns: {(tx[3:]-ty[2:-1]).tolist()}']
+        lines += [f'Feedback prediction spacing ns: {(ty[feedback]-ty[feedback-1]).tolist()}',
+                  f'Output-to-next-input observation gaps ns: {(tx[feedback]-ty[feedback-1]).tolist()}']
     lines += ['Instrumented observations include gather/scatter and multicast overhead. Logical dense tile budget excludes wrapper kernels.']
     return x,y,checks,lines
 
@@ -87,6 +91,7 @@ def analyze(path, mode, manifest):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for mode in ('write','x86','aie'): parser.add_argument('--'+mode,action='store_true')
+    parser.add_argument('--reseed',action='store_true',help='D2 schedule: inject seed 2 again at call 7')
     parser.add_argument('--tiles',type=int,choices=(6,12),default=6)
     parser.add_argument('--aie-cycle-limit',type=int,help='Optional diagnostic cycle cap; omitted by default')
     parser.add_argument('--display-run-interval-ns',type=int,default=10000,help='Simulated ns between timestamps; 0 disables')
@@ -102,14 +107,14 @@ def main():
     modes=[m for m in ('x86','aie') if getattr(args,m)] or (['write'] if args.write else [])
     if args.analyze: modes=[args.simulator]
     for mode in modes:
-        tag=f'adapters_{args.tiles}_{mode}_{time.time_ns()}'
+        tag=f'adapters_{args.tiles}_{"reseed_" if args.reseed else ""}{mode}_{time.time_ns()}'
         if args.analyze: tag=f'{args.analyze.name}_analysis_{time.time_ns()}'
         path=args.analyze or ROOT/'build'/tag
         archive=ROOT/'results'/tag; archive.parent.mkdir(exist_ok=True)
         if args.analyze:
             manifest=json.loads((path/'feedback_manifest.json').read_text())
         else:
-            model=lower(path,args.tiles); model.write()
+            model=lower(path,args.tiles,[0,1,2,-1,-1,-1,2,-1,-1,-1] if args.reseed else None); model.write()
             manifest={'feedback':feedback_context(model.context),'tiles':args.tiles,'iterations':10,
                       'aie_cycle_limit':args.aie_cycle_limit,'mode':mode,
                       'display_run_interval_ns':args.display_run_interval_ns,'hang_detect_time_ns':args.hang_detect_time_ns,

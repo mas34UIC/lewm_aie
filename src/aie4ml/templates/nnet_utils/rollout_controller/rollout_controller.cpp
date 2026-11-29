@@ -5,7 +5,8 @@
 
 void rollout_controller::run(input_stream<int8>* feedback, output_stream<int8>* forward) {
   // Streaming inputs intentionally avoid acquiring a feedback buffer before emitting.
-  const int8* frame = iteration < 3 ? rollout_seeds + iteration*ROLLOUT_ELEMENTS : previous;
+  const int seed = rollout_seed_schedule[iteration];
+  const int8* frame = seed >= 0 ? rollout_seeds + seed*ROLLOUT_ELEMENTS : previous;
   for (int i = 0; i < ROLLOUT_ELEMENTS; i += 16) {
     auto value = aie::load_v<16>(frame + i);
     writeincr(forward, value);

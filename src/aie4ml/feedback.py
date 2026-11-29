@@ -13,6 +13,19 @@ def port_mapping(port):
     return np.pad(tile, (0, count-len(tile)), constant_values=-1).tolist()
 
 
+DEFAULT_SEED_SCHEDULE = [0, 1, 2] + [-1] * 7
+
+
+def seed_schedule(value=None):
+    """Ten calls: seed index 0..2, or -1 for the previous prediction."""
+    value = DEFAULT_SEED_SCHEDULE if value is None else value
+    if (not isinstance(value, list) or len(value) != 10
+            or any(type(v) is not int or v not in (-1, 0, 1, 2) for v in value)
+            or value[0] == -1):
+        raise ValueError('SeedSchedule requires ten seed indices 0..2 or -1, starting with a seed')
+    return list(value)
+
+
 def feedback_context(ctx):
     config = ctx.aie_config.get('Feedback')
     if config is None:
@@ -94,7 +107,7 @@ def feedback_context(ctx):
     return dict(mode=mode, scatter_output=scatter_output, frames=frames if has_source else None,
                 has_source=has_source, observe_input=observe_input, scatter_inputs=scatter_inputs,
                 emitter='diagnostic_source' if has_source else 'controller',
-                receiver='diagnostic_sink' if mode != 'closed-loop' else 'controller', history_tokens=3, elements=elements, shape=list(shape), seeds=seeds,
+                receiver='diagnostic_sink' if mode != 'closed-loop' else 'controller', history_tokens=3, elements=elements, shape=list(shape), seeds=seeds, seed_schedule=seed_schedule(config.get('SeedSchedule')),
                 inputs=selected['input'], outputs=selected['output'], direct=direct,
                 external_ports=[p['port'] for p in ports if p['direction']=='input' and p['port'] not in {q['port'] for q in scatter_inputs}],
                 input_tensor=names['input'], output_tensor=names['output'])
@@ -164,7 +177,9 @@ def write_feedback_sources(directory, feedback):
     n = feedback['elements']
     (controller/'rollout_config.h').write_text(f'#pragma once\n#define ROLLOUT_ELEMENTS {n}\n')
     (controller/'rollout_seeds.h').write_text('#pragma once\nalignas(32) static const int8 rollout_seeds['
-        + str(3*n) + '] = {' + ','.join(map(str, feedback['seeds'])) + '};\n')
+        + str(3*n) + '] = {' + ','.join(map(str, feedback['seeds'])) + '};\n'
+        + 'static const int rollout_seed_schedule[10] = {'
+        + ','.join(map(str, feedback['seed_schedule'])) + '};\n')
     if feedback['mode'] != 'closed-loop':
         diagnostic = root/'rollout_diagnostic'
         diagnostic.mkdir(exist_ok=True)

@@ -217,3 +217,59 @@ D1 timings are prerecorded complete-predictor observations, NOT feedback latency
 or isolated prefix copy cost. Stop after this gate for returned results. D2 will
 add an explicit two-group seed/feedback schedule while retaining the send-before-read
 separator; none of that controller work is included here.
+
+## D2: shared-prefix persistent autoregression
+
+D1 passed on x86/AIE. D2 adds two **sequential** groups, not multiple groups in
+flight. Calls 1/2 process common history (reset/save v1); call 3 restores v1 with
+seed 2; calls 4–6 feed predictions back. Call 7 restores v1 with seed 2 again;
+calls 8–10 feed group 1 predictions back. Six conditioning tensors remain supplied
+externally. The controller drains all ten predictions and preserves the AIE
+send-before-read separator. No new attention kernels or quantization changes.
+
+Run all commands sequentially on the workstation. First validate the small
+controller scheduling gate and return its results before full-predictor builds:
+
+```bash
+uv run --extra onnx python -m experiments.autoregression.test_adapters --reseed --tiles 6 --x86
+uv run --extra onnx python -m experiments.autoregression.test_adapters --reseed --tiles 6 --aie
+```
+
+After that gate passes, run shared feedback, then independent baselines:
+
+```bash
+uv run --extra onnx python -m experiments.shared_prefix.test_rollout --case shared --x86
+uv run --extra onnx python -m experiments.shared_prefix.test_rollout --case shared --aie
+uv run --extra onnx python -m experiments.shared_prefix.test_rollout --case group0 --x86 --aie
+uv run --extra onnx python -m experiments.shared_prefix.test_rollout --case group1 --x86 --aie
+```
+
+Each run creates a fresh project and prints its path; all use ten invocations,
+SearchBuilds=1, MaxTiles=240, progress every 10000ns, and no default cycle cap.
+Optional `--aie-cycle-limit N` bounds diagnostic simulation only.
+Baseline calls 1–6 contain two history tokens and four candidate predictions;
+calls 7–10 are additional decode calls excluded from paired comparison.
+Compare the resulting **analysis .npz** files (not fixture/reference files), for
+each simulator separately:
+
+```bash
+uv run --extra onnx python -m experiments.shared_prefix.test_rollout --compare SHARED.npz GROUP0.npz GROUP1.npz
+```
+
+The comparison requires exact inputs and predictions for shared calls 3–6 and
+7–10 versus the respective independent calls 3–6. It prints the group 1
+initialization observation difference for AIE captures; one-time shared history
+is reported separately. Do not interpret this as isolated snapshot-copy cost.
+
+To reanalyze a preserved project without compilation:
+
+```bash
+uv run --extra onnx python -m experiments.shared_prefix.test_rollout --analyze PROJECT_PATH --simulator aie
+```
+
+Archive contains the fixture, full mathematical reference, manifest with physical
+port maps/input hashes/control schedule, raw captures, diagnostics and analyzed
+arrays. Replay against captured inputs must remain within one code; autonomous
+trajectory drift is separate. Seed injection and feedback copies must be exact.
+Within-group timing excludes the call 6→7 group switch. Synthetic fixture checks
+do not establish trained-model accuracy. Return small-gate results first.
