@@ -1,0 +1,14 @@
+shared: compile wall seconds=77.766
+shared: simulation wall seconds=0.647
+shared: max reference difference=1, mismatches=34/7680, tolerance=1
+invocation 1: max=0, mismatches=0
+invocation 2: max=0, mismatches=0
+invocation 3: max=1, mismatches=12
+invocation 4: max=0, mismatches=0
+invocation 5: max=0, mismatches=0
+invocation 6: max=1, mismatches=3
+invocation 7: max=1, mismatches=6
+invocation 8: max=1, mismatches=8
+invocation 9: max=1, mismatches=2
+invocation 10: max=1, mismatches=3
+Prerecorded full block only. Mixed intervals are not isolated restore cost or autoregressive latency.
