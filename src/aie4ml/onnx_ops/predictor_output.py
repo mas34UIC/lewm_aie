@@ -78,13 +78,15 @@ def build_predictor_output_onnx(parts,src,params,*,boundary='prediction_output',
     return add_dense(parts,x,params.fc2,prefix+'_fc2',-4,x_exp=-4)
 
 
-def make_predictor_output_model(params,*,boundary='prediction_output',block_params=None,bias_q=None):
+def make_predictor_output_model(params,*,boundary='prediction_output',block_params=None,bias_q=None,shared_prefix=False):
+    if shared_prefix and block_params is None:
+        raise ValueError('shared prefix requires an integrated cached block')
     if block_params is None:
         parts=GraphParts([],[],[])
         inputs=[helper.make_tensor_value_info('x_q',TensorProto.INT8,[4,192])]
         src=add_dq(parts,'x_q',-4,'head_input')
     else:
-        parts,inputs,src,_=build_cached_block_parts(block_params,bias_q)
+        parts,inputs,src,_=build_cached_block_parts(block_params,bias_q,shared_prefix=shared_prefix)
     out=build_predictor_output_onnx(parts,src,params,boundary=boundary)
     width=2048 if boundary=='prediction_hidden' else 192
     graph=helper.make_graph(parts.nodes,'predictor_output',inputs,

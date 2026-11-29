@@ -49,11 +49,15 @@ def independent_replay(params,bias,feeds):
     return {key:np.stack([r[key] for r in rows]) for key in rows[0]}
 
 
-def references(params,bias,cases):
+def references(params,bias,cases, *, output_params=None):
     results={}
     for name,feeds in cases.items():
         actual=sequence(feeds,params,bias,shared_prefix=name=='shared')
         expected=independent_replay(params,bias,feeds)
+        if output_params is not None:
+            from experiments.predictor_output.reference import sequence as head_sequence
+            actual.update(head_sequence(actual['layer_output'],output_params))
+            expected.update(head_sequence(expected['layer_output'],output_params))
         for key in actual:np.testing.assert_array_equal(actual[key],expected[key])
         results[name]=actual
     if 'independent' in results:

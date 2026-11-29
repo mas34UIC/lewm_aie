@@ -171,3 +171,49 @@ occupancy must be inspected separately from heap high-water accounting.
 Output timestamps are whole-block prerecorded measurements. Mixed intervals and
 whole-run profiles do not isolate snapshot copy cost or measure dependent decode
 latency. Do not advance to Stage D before the paired and replacement gates pass.
+
+## Stage D1: complete predictor, prerecorded inputs
+
+Stage C passed all workstation gates when jobs ran sequentially. Stage D1 adds
+final affine LayerNorm (epsilon2^-8) and the existing prediction MLP after the block.
+The MLP uses folded eval BatchNorm (epsilon1e-5), ReLU, and FC2; no runtime BN.
+All block/prefix semantics and the `[4,192]` int8/2^-4 predictor boundary remain.
+There is still NO feedback controller or conditioning generation.
+
+Run these commands sequentially; do not overlap full builds/simulations:
+
+```bash
+uv run --extra onnx python -m experiments.shared_prefix.test_block --boundary predictor --x86 --workload equivalence
+uv run --extra onnx python -m experiments.shared_prefix.test_block --boundary predictor --aie --workload equivalence
+```
+
+After paired equivalence passes on both simulators:
+
+```bash
+uv run --extra onnx python -m experiments.shared_prefix.test_block --boundary predictor --x86 --aie --workload replacement
+uv run --extra onnx python -m experiments.shared_prefix.test_block --boundary predictor --x86 --aie --workload performance
+```
+
+`--boundary block` remains the default Stage C behavior (160-tile budget).
+`--boundary predictor` defaults to240 tiles; SearchBuilds1, ITERS10, fresh projects,
+10000ns progress, no default cycle cap. Compiler job defaults are unchanged;
+sequential workstation runs resolved the earlier killed compiler processes.
+
+The paired schedule/map is unchanged. Each simulator must satisfy BOTH max1 code
+versus the mathematical reference and exact mapped shared-vs-independent output
+codes. The complete predictor reference also verifies the final norm, hidden
+activation, and prediction against independently prefetched block execution.
+Do not widen tolerances if the output head amplifies a discrepancy: inspect the
+archived intermediate references and use smaller existing boundaries as needed.
+
+Manifests identify the boundary and folded-head metadata. Archives include the raw
+head fixture, expected prediction outputs and intermediate reference tensors,
+inputs, captures and compiler/resource diagnostics. `--analyze PARENT --simulator aie`
+uses the saved boundary/workload (the --boundary flag is unnecessary for analysis).
+Saved older Stage C manifests remain supported. The same post-packaging recovery
+procedure applies to each generated child project.
+
+D1 timings are prerecorded complete-predictor observations, NOT feedback latency
+or isolated prefix copy cost. Stop after this gate for returned results. D2 will
+add an explicit two-group seed/feedback schedule while retaining the send-before-read
+separator; none of that controller work is included here.
