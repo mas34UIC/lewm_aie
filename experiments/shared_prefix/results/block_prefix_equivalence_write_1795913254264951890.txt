@@ -1,0 +1,3 @@
+VM generation only: independent and shared full-block designs each115 tiles.
+Snapshot enabled only in shared case. One768-code output, no predictor head.
+No compiler/simulator run; workstation gate pending.

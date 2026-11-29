@@ -32,7 +32,7 @@ def archive_diagnostics(project, archive, mode):
     for base in (project/f'{mode}simulator_output', project/'Work/reports'):
         if base.exists():
             for path in base.rglob('*'):
-                if path.is_file() and (path.suffix=='.run_summary' or 'fifo' in path.name.lower()):
+                if path.is_file() and (path.suffix=='.run_summary' or any(term in path.name.lower() for term in ('fifo','memory','mapping','bank'))):
                     target=destination/path.relative_to(project)
                     target.parent.mkdir(parents=True,exist_ok=True)
                     shutil.copyfile(path,target)

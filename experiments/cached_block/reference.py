@@ -58,15 +58,29 @@ def stimulus(workload='performance',seed=731):
 
 
 class BlockReference:
-    def __init__(self,params,bias,entry='block'):
+    def __init__(self,params,bias,entry='block', *, shared_prefix=False):
         self.params=params; self.bias=bias; self.entry=entry
         self.cache=CachedAttention(bias,groups=2); self.history={}
+        self.shared_prefix=shared_prefix
+        self.prefix_history=None
+        if shared_prefix:
+            from experiments.shared_prefix.reference import SharedPrefixAttention
+            self.cache=SharedPrefixAttention(bias,groups=2)
         self.attention_trace=None
 
     def step(self,inputs):
-        group,reset=map(int,inputs['control'][0])
-        if reset:
+        control=np.asarray(inputs['control'])
+        if control.shape!=(4,2) or control.dtype!=np.int32 or not np.all(control==control[:1]):
+            raise ValueError('control must be identical int32 [4,2] lanes')
+        group,word=map(int,control[0]);op=word&3;version=word>>2
+        if group not in (0,1) or word<0 or (word>1 and
+            (not self.shared_prefix or op not in (2,3) or version==0)):
+            raise ValueError('invalid block cache command')
+        if word==1:
             self.cache.reset(group);self.history[group]=[]
+        if op==3:
+            self.cache.restore_prefix(group,version)
+            self.history[group]=[x.copy() for x in self.prefix_history]
         x0=inputs['x_q'];x=x0;out={}
         if self.entry=='block':
             out['norm1']=x=layernorm(x)
@@ -74,6 +88,9 @@ class BlockReference:
         out['qkv']=x=dense(x,self.params['qkv']);out['qkv_repacked']=x.copy()
         self.history[group].append(x.copy())
         self.attention_trace=self.cache.step(x,group=group)
+        if op==2:
+            self.cache.save_prefix(group,version)
+            self.prefix_history=[v.copy() for v in self.history[group]]
         oracle=window_reference(np.stack(self.history[group],axis=1),self.bias)[-1]
         for field in ('values','scores','probabilities'):
             np.testing.assert_array_equal(getattr(self.attention_trace,field),getattr(oracle,field))
@@ -91,8 +108,8 @@ class BlockReference:
         return out
 
 
-def sequence(feeds,params,bias,entry='block'):
-    validate_controls(feeds['control'])
-    engine=BlockReference(params,bias,entry)
+def sequence(feeds,params,bias,entry='block', *, shared_prefix=False):
+    if not shared_prefix: validate_controls(feeds['control'])
+    engine=BlockReference(params,bias,entry,shared_prefix=shared_prefix)
     rows=[engine.step({name:value[i] for name,value in feeds.items()}) for i in range(ITERS)]
     return {name:np.stack([r[name] for r in rows]) for name in rows[0]}

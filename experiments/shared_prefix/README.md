@@ -108,3 +108,66 @@ response latency. Performance decode spacing excludes the restore-to-next interv
 regression timings stay labeled mixed. Exact standalone copy-cost profiling and
 full-block prefix initialization latency are not claimed by this boundary test.
 Do not advance to Stage C until x86/AIE outputs and memory reports pass.
+
+## Stage C: full block, no head or feedback
+
+Stage B passed all six workstation runs exactly (40960 codes each). Stage C is
+implemented but its workstation gate is pending. Run the paired gate first:
+
+```bash
+uv run --extra onnx python -m experiments.shared_prefix.test_block --x86 --workload equivalence
+uv run --extra onnx python -m experiments.shared_prefix.test_block --aie --workload equivalence
+```
+
+Each command runs TWO independent ten-token projects, ordinary prefill then shared
+prefix. Each gets a fresh build. Once both simulators pass the paired gate:
+
+```bash
+uv run --extra onnx python -m experiments.shared_prefix.test_block --x86 --aie --workload replacement
+uv run --extra onnx python -m experiments.shared_prefix.test_block --x86 --aie --workload performance
+```
+
+Default MaxTiles160, SearchBuilds1. Use --write for generation only. No default
+cycle limit; --aie-cycle-limit remains available. Builds run sequentially.
+
+Boundary: x_q and layer_output `[4,192]` int8/2^-4; supplied gains/shifts2^-5,
+gates2^-6; control `[4,2]` int32. No prediction head, autoregressive controller,
+action embedding or conditioning generation. Both common prefix tokens use common
+latent AND conditioning across lanes. Candidate-specific conditioning begins with
+the third token. ONNX block builders now accept shared_prefix=False by default.
+
+Paired correspondence (one-based shared invocation -> ordinary invocation):
+`1->1, 2->2, 3->3, 4->4, 5->5, 6->8, 7->9, 8->10, 9->3, 10->4`.
+Ordinary execution independently prefills two groups, five calls each. Shared
+execution saves once, restores each group, then repeats group0's first two
+candidate outputs. All latent/conditioning inputs for paired outputs match.
+
+Acceptance has TWO distinct checks: each run stays within max1 code of the
+mathematical LayerNorm reference; ALL mapped hardware outputs match EXACTLY
+between shared and ordinary execution in the same simulator. A tolerance-only
+pass does not satisfy the paired gate. The VM additionally compares every
+intermediate reference tensor to an oracle that expands each restore into ordinary
+prefill, without using the snapshot API. Replacement retains an active old group
+across snapshot replacement before restoring the new version.
+
+The printed Workload project is the parent directory containing `independent/`
+and `shared/` (only shared for other workloads). Reanalyze saved captures using:
+
+```bash
+uv run --extra onnx python -m experiments.shared_prefix.test_block \
+  --analyze PATH_TO_WORKLOAD_PARENT --simulator aie
+```
+
+For post-packaging compiler aborts, preserve both children. The parent analyze
+command requires complete captures for every child. After confirming artifacts,
+run `make aiesim AIESIM_FLAGS='--profile --display-run-interval=10000'` inside the
+completed child. If the other child was generated but never compiled, compile
+that child explicitly before its simulation. Do not regenerate the parent to
+recover a completed simulation. Summaries, manifests, expected/intermediate
+references, stimulus, output captures, and diagnostics archive under results/.
+Available memory/bank/mapping reports are included; full registered-state
+occupancy must be inspected separately from heap high-water accounting.
+
+Output timestamps are whole-block prerecorded measurements. Mixed intervals and
+whole-run profiles do not isolate snapshot copy cost or measure dependent decode
+latency. Do not advance to Stage D before the paired and replacement gates pass.
