@@ -1,0 +1,69 @@
+compile wall seconds: 114.993
+simulation wall seconds: 60.471
+aie: max code difference=0, mismatches=0/40960
+Ten token invocations; save-after/restore-before are fused with token attention.
+Snapshot payload: 2048B per K/V lane; 16384B total added, excluding metadata.
+Mixed prerecorded workload; output spacing is NOT autoregressive response or isolated copy cost.
+1: {'group': 0, 'command': 1, 'operation': 'reset', 'version': 0, 'valid_keys': 1}, complete_ns=6547.2, interval_ns=None
+2: {'group': 0, 'command': 6, 'operation': 'save_after', 'version': 1, 'valid_keys': 2}, complete_ns=10147.2, interval_ns=3600.000000000001
+3: {'group': 0, 'command': 7, 'operation': 'restore_before', 'version': 1, 'valid_keys': 3}, complete_ns=13680.0, interval_ns=3532.7999999999993
+4: {'group': 0, 'command': 0, 'operation': 'step', 'version': 0, 'valid_keys': 3}, complete_ns=16534.4, interval_ns=2854.4000000000015
+5: {'group': 0, 'command': 0, 'operation': 'step', 'version': 0, 'valid_keys': 3}, complete_ns=19619.2, interval_ns=3084.7999999999993
+6: {'group': 0, 'command': 0, 'operation': 'step', 'version': 0, 'valid_keys': 3}, complete_ns=22707.2, interval_ns=3088.0
+7: {'group': 0, 'command': 0, 'operation': 'step', 'version': 0, 'valid_keys': 3}, complete_ns=25795.2, interval_ns=3088.0
+8: {'group': 0, 'command': 0, 'operation': 'step', 'version': 0, 'valid_keys': 3}, complete_ns=28883.2, interval_ns=3088.0
+9: {'group': 0, 'command': 0, 'operation': 'step', 'version': 0, 'valid_keys': 3}, complete_ns=31968.0, interval_ns=3084.7999999999993
+10: {'group': 0, 'command': 0, 'operation': 'step', 'version': 0, 'valid_keys': 3}, complete_ns=35056.0, interval_ns=3088.0
+Ordinary full-history spacing after restore ns: [3084.7999999999993, 3088.0, 3088.0, 3088.0, 3084.7999999999993, 3088.0]
+==============================================================================
+  aie4ml  |  AIE project report
+  /workspace/eda/aie4ml/experiments/shared_prefix/build/prefix_performance_aie_1795912357665845325
+==============================================================================
+  3 ops on 12 AIE tiles, 0 memtile buffers
+  Device: xcve2802-vsvh1760-2MP-e-S (AIE-ML), AIE clock: 1.25 GHz
+  Design search (throughput): 12 tiles of 16, 0 legs through a memory tile
+
+Latency  (first input beat to output complete; excludes start-up and initial weight initialization)
+    latency               6,626 cc       5,300.8 ns   first invocation
+      compute             8,008 cc       6,406.4 ns   average stage costs, 3 stages; not first-sample decomposition
+      data move             n/a   (requires matching per-invocation measurements)
+
+Throughput  (steady state)
+    output interval        3,960 cc      3,167.7 ns   avg (2,854.4 min)
+    sample rate           0.316 MS/s   sustained, one sample per interval
+
+Per-stage cost
+    op                         kernel                 tiles   cc/iter        ns   busy  prog B
+    masked_softmax_aie         masked_softmax_kernel      4     3,666   2,932.8  89.5%   1,872
+    cached_qk_aie              cached_qk_kernel           4     3,304   2,643.2  90.0%   4,320
+    cached_value_product_aie   cached_value_product_kernel     4     1,038     830.4  24.6%   4,208
+
+    by kernel class
+        masked_softmax_kernel      3,666 cc    2,932.8 ns   45.8%
+        cached_qk_kernel           3,304 cc    2,643.2 ns   41.3%
+        cached_value_product_kernel     1,038 cc      830.4 ns   13.0%
+
+PLIO throughput
+    PLIO_ifm_0       IN      1301.65 MBps
+    PLIO_ifm_1       IN      1301.65 MBps
+    PLIO_ifm_2       IN      1301.65 MBps
+    PLIO_ifm_3       IN      1301.65 MBps
+    PLIO_ifm_4       IN      1101.36 MBps
+    PLIO_ifm_5       IN      1101.45 MBps
+    PLIO_ifm_6       IN      1101.20 MBps
+    PLIO_ifm_7       IN      1101.17 MBps
+    PLIO_ifm_8       IN      6250.00 MBps
+    PLIO_ifm_9       IN      6250.00 MBps
+    PLIO_ifm_10      IN      6250.00 MBps
+    PLIO_ifm_11      IN      6250.00 MBps
+    PLIO_ofm_0       OUT      356.66 MBps
+    PLIO_ofm_1       OUT      356.66 MBps
+    PLIO_ofm_2       OUT      356.66 MBps
+    PLIO_ofm_3       OUT      356.66 MBps
+
+Memory high-water (worst core)
+    program     4,320 /  16,384 B   26.4%  across 12 cores
+    stack         224 /   1,024 B   21.9%  across 12 cores
+    heap          516 /     613 B   84.2%  across 12 cores
+Report aggregates this workload; save/restore cost is not isolated. Use labeled invocation timings above.
+log: [INFO] : Simulation Finished, Sim result: 0 Total Simulation time 40944 ns, Wall clock time 59.32 s

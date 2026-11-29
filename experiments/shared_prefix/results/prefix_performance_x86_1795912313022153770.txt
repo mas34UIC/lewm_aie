@@ -1,0 +1,6 @@
+compile wall seconds: 44.010
+simulation wall seconds: 0.233
+x86: max code difference=0, mismatches=0/40960
+Ten token invocations; save-after/restore-before are fused with token attention.
+Snapshot payload: 2048B per K/V lane; 16384B total added, excluding metadata.
+Mixed prerecorded workload; output spacing is NOT autoregressive response or isolated copy cost.
