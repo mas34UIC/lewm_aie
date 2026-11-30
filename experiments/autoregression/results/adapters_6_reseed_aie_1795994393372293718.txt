@@ -1,0 +1,24 @@
+seed_inputs: True
+live_feedback: True
+dense_replay: True
+trajectory: True
+invocation 1: input_observed_ns=953.6, prediction_observed_ns=1417.6, observation_gap_ns=463.9999999999999
+invocation 2: input_observed_ns=1878.4, prediction_observed_ns=2342.4, observation_gap_ns=464.0
+invocation 3: input_observed_ns=2803.2, prediction_observed_ns=3267.2, observation_gap_ns=464.0
+invocation 4: input_observed_ns=3728.0, prediction_observed_ns=4192.0, observation_gap_ns=464.0
+invocation 5: input_observed_ns=4652.8, prediction_observed_ns=5116.8, observation_gap_ns=464.0
+invocation 6: input_observed_ns=5577.6, prediction_observed_ns=6041.6, observation_gap_ns=464.0
+invocation 7: input_observed_ns=6502.4, prediction_observed_ns=6966.4, observation_gap_ns=464.0
+invocation 8: input_observed_ns=7427.2, prediction_observed_ns=7891.2, observation_gap_ns=464.0
+invocation 9: input_observed_ns=8352.0, prediction_observed_ns=8816.0, observation_gap_ns=464.0
+invocation 10: input_observed_ns=9276.8, prediction_observed_ns=9740.8, observation_gap_ns=464.0
+Feedback prediction spacing ns: [924.8000000000002, 924.8000000000002, 924.8000000000002, 924.8000000000002, 924.8000000000002, 924.7999999999993]
+Output-to-next-input observation gaps ns: [460.8000000000002, 460.8000000000002, 460.8000000000002, 460.8000000000002, 460.8000000000002, 460.7999999999993]
+Instrumented observations include gather/scatter and multicast overhead. Logical dense tile budget excludes wrapper kernels.
+log: [INFO] : Simulation Finished, Sim result: 0 Total Simulation time 15746400 ps, Wall clock time 26.30 s
+Profile profile_funct_6_2.txt: _ZN17rollout_scatter_03runERN3adf9io_bufferIaNS0_9direction2inENS0_16io_buffer_configINS0_7extentsIJLj4294967295EEEENS0_7locking4syncENS0_10addressing6linearENS0_6marginILj0EEEEEEEP13output_streamIaE: calls=10, average cycles=208, min=208, max=208
+Profile profile_funct_6_3.txt: _ZN14rollout_gather3runERN3adf9io_bufferIaNS0_9direction2inENS0_16io_buffer_configINS0_7extentsIJLj4294967295EEEENS0_7locking4syncENS0_10addressing6linearENS0_6marginILj0EEEEEEESF_SF_SF_SF_SF_P13output_streamIaE: calls=10, average cycles=267, min=267, max=267
+Profile profile_funct_8_2.txt: _ZN18rollout_controller3runEP12input_streamIaEP13output_streamIaE: calls=10, average cycles=1142, min=1142, max=1142
+Function cycles include blocking waits; controller time overlaps adapter/dense execution. Do not sum these costs. Detailed stalls require execution tracing.
+build wall seconds: 120.238
+simulation wall seconds: 27.528

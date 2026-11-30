@@ -1,0 +1,294 @@
+{
+  "NodeConstraints": {
+    "dut.dut.transform_aie.kk[0]": {
+      "tile": {
+        "column": 5,
+        "row": 0,
+        "tile_type": "core"
+      },
+      "reserved_memory": {
+        "column": 5,
+        "row": 0,
+        "bankId": 1
+      }
+    },
+    "dut.dut.transform_aie.kk[1]": {
+      "tile": {
+        "column": 5,
+        "row": 1,
+        "tile_type": "core"
+      },
+      "reserved_memory": {
+        "column": 5,
+        "row": 1,
+        "bankId": 1
+      }
+    },
+    "dut.dut.transform_aie.kk[2]": {
+      "tile": {
+        "column": 5,
+        "row": 2,
+        "tile_type": "core"
+      },
+      "reserved_memory": {
+        "column": 5,
+        "row": 2,
+        "bankId": 1
+      }
+    },
+    "dut.dut.transform_aie.kk[3]": {
+      "tile": {
+        "column": 5,
+        "row": 3,
+        "tile_type": "core"
+      },
+      "reserved_memory": {
+        "column": 5,
+        "row": 3,
+        "bankId": 1
+      }
+    },
+    "dut.dut.transform_aie.kk[4]": {
+      "tile": {
+        "column": 5,
+        "row": 4,
+        "tile_type": "core"
+      },
+      "reserved_memory": {
+        "column": 5,
+        "row": 4,
+        "bankId": 1
+      }
+    },
+    "dut.dut.transform_aie.kk[5]": {
+      "tile": {
+        "column": 5,
+        "row": 5,
+        "tile_type": "core"
+      },
+      "reserved_memory": {
+        "column": 5,
+        "row": 5,
+        "bankId": 1
+      }
+    }
+  },
+  "PortConstraints": {
+    "dut.dut.transform_aie.kk[0].in[0]": {
+      "buffers": [{
+          "column": 4,
+          "row": 0,
+          "bankId": 0
+        }, {
+          "column": 4,
+          "row": 0,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.transform_aie.kk[0].in[1]": {
+      "buffers": [{
+          "column": 5,
+          "row": 0,
+          "bankId": 2
+        }]
+    },
+    "dut.dut.transform_aie.kk[0].in[2]": {
+      "buffers": [{
+          "column": 5,
+          "row": 0,
+          "bankId": 1
+        }]
+    },
+    "dut.dut.transform_aie.kk[0].out[0]": {
+      "buffers": [{
+          "column": 5,
+          "row": 0,
+          "bankId": 0
+        }, {
+          "column": 5,
+          "row": 0,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.transform_aie.kk[1].in[0]": {
+      "buffers": [{
+          "column": 4,
+          "row": 1,
+          "bankId": 0
+        }, {
+          "column": 4,
+          "row": 1,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.transform_aie.kk[1].in[1]": {
+      "buffers": [{
+          "column": 5,
+          "row": 1,
+          "bankId": 2
+        }]
+    },
+    "dut.dut.transform_aie.kk[1].in[2]": {
+      "buffers": [{
+          "column": 5,
+          "row": 1,
+          "bankId": 1
+        }]
+    },
+    "dut.dut.transform_aie.kk[1].out[0]": {
+      "buffers": [{
+          "column": 5,
+          "row": 1,
+          "bankId": 0
+        }, {
+          "column": 5,
+          "row": 1,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.transform_aie.kk[2].in[0]": {
+      "buffers": [{
+          "column": 4,
+          "row": 2,
+          "bankId": 0
+        }, {
+          "column": 4,
+          "row": 2,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.transform_aie.kk[2].in[1]": {
+      "buffers": [{
+          "column": 5,
+          "row": 2,
+          "bankId": 2
+        }]
+    },
+    "dut.dut.transform_aie.kk[2].in[2]": {
+      "buffers": [{
+          "column": 5,
+          "row": 2,
+          "bankId": 1
+        }]
+    },
+    "dut.dut.transform_aie.kk[2].out[0]": {
+      "buffers": [{
+          "column": 5,
+          "row": 2,
+          "bankId": 0
+        }, {
+          "column": 5,
+          "row": 2,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.transform_aie.kk[3].in[0]": {
+      "buffers": [{
+          "column": 4,
+          "row": 3,
+          "bankId": 0
+        }, {
+          "column": 4,
+          "row": 3,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.transform_aie.kk[3].in[1]": {
+      "buffers": [{
+          "column": 5,
+          "row": 3,
+          "bankId": 2
+        }]
+    },
+    "dut.dut.transform_aie.kk[3].in[2]": {
+      "buffers": [{
+          "column": 5,
+          "row": 3,
+          "bankId": 1
+        }]
+    },
+    "dut.dut.transform_aie.kk[3].out[0]": {
+      "buffers": [{
+          "column": 5,
+          "row": 3,
+          "bankId": 0
+        }, {
+          "column": 5,
+          "row": 3,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.transform_aie.kk[4].in[0]": {
+      "buffers": [{
+          "column": 4,
+          "row": 4,
+          "bankId": 0
+        }, {
+          "column": 4,
+          "row": 4,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.transform_aie.kk[4].in[1]": {
+      "buffers": [{
+          "column": 5,
+          "row": 4,
+          "bankId": 2
+        }]
+    },
+    "dut.dut.transform_aie.kk[4].in[2]": {
+      "buffers": [{
+          "column": 5,
+          "row": 4,
+          "bankId": 1
+        }]
+    },
+    "dut.dut.transform_aie.kk[4].out[0]": {
+      "buffers": [{
+          "column": 5,
+          "row": 4,
+          "bankId": 0
+        }, {
+          "column": 5,
+          "row": 4,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.transform_aie.kk[5].in[0]": {
+      "buffers": [{
+          "column": 4,
+          "row": 5,
+          "bankId": 0
+        }, {
+          "column": 4,
+          "row": 5,
+          "bankId": 3
+        }]
+    },
+    "dut.dut.transform_aie.kk[5].in[1]": {
+      "buffers": [{
+          "column": 5,
+          "row": 5,
+          "bankId": 2
+        }]
+    },
+    "dut.dut.transform_aie.kk[5].in[2]": {
+      "buffers": [{
+          "column": 5,
+          "row": 5,
+          "bankId": 1
+        }]
+    },
+    "dut.dut.transform_aie.kk[5].out[0]": {
+      "buffers": [{
+          "column": 5,
+          "row": 5,
+          "bankId": 0
+        }, {
+          "column": 5,
+          "row": 5,
+          "bankId": 3
+        }]
+    }
+  }
+}

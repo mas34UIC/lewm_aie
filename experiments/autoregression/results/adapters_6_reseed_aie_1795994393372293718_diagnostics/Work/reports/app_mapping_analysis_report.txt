@@ -1,0 +1,257 @@
+Mapping Analysis Report
+
+
+Acronym List
+    * CR(x,y)    - Core <column, row>
+    * MG(x,y):b  - MemoryGroup <column, row> : Bank
+    * MT(x,y):b  - MemoryTile <column, row> : Bank
+
+
+===============================================
+Block Mapping Report:
+===============================================
+
+Block:Function Name  CR(x,y)/IO(x)  Schedule  Utilization  Variable Name   Graph Name
+-------------------  -------------  --------  -----------  --------------  ----------
+i0:run               CR(5,0)               0        1.000  kk[0]           dut       
+i1:run               CR(5,1)               0        1.000  kk[1]           dut       
+i10:PLIO             IO(7)                                 plio_ofm[0]     dut       
+i11:PLIO             IO(7)                                 plio_ofm[1]     dut       
+i12:PLIO             IO(6)                                 plio_ofm[2]     dut       
+i13:PLIO             IO(6)                                 plio_ofm[3]     dut       
+i14:PLIO             IO(5)                                 plio_ofm[4]     dut       
+i15:PLIO             IO(5)                                 plio_ofm[5]     dut       
+i2:run               CR(5,2)               0        1.000  kk[2]           dut       
+i3:run               CR(5,3)               0        1.000  kk[3]           dut       
+i4:run               CR(5,4)               0        1.000  kk[4]           dut       
+i5:run               CR(5,5)               0        1.000  kk[5]           dut       
+i6:run               CR(8,2)               0        0.900  controller      dut       
+i7:PLIO              IO(8)                                 observed_input  dut       
+i8:run               CR(6,2)               0        0.900  scatter[0]      dut       
+i9:run               CR(6,3)               0        0.900  gather          dut       
+
+
+===============================================
+Port Mapping Report:
+===============================================
+
+PortName     Dir  PrtType  BufType  Buffer Name  MG(x,y):b     Addr  Size  Variable Name      Graph Name
+-----------  ---  -------  -------  -----------  ---------  -------  ----  -----------------  ----------
+i0_pi0       in   buffer   mem      buf0         MG(4,0):0  0x03d00   768  kk[0].in[0]        dut       
+i0_pi0       in   buffer   mem      buf0d        MG(4,0):3  0x0c000   768  kk[0].in[0]        dut       
+i0_pi1       in   rtp      rtp      rtp19        MG(5,0):2  0x08000  6144  kk[0].in[1]        dut       
+i0_pi1       in   rtp      rtp      rtpsel20     MG(4,0):2  0x08000     4  kk[0].in[1]        dut       
+i0_pi2       in   rtp      rtp      rtp21        MG(5,0):1  0x076e0   128  kk[0].in[2]        dut       
+i0_pi2       in   rtp      rtp      rtpsel22     MG(4,0):1  0x04000     4  kk[0].in[2]        dut       
+i0_po0       out  buffer   mem      buf7         MG(5,0):0  0x03f80   128  kk[0].out[0]       dut       
+i0_po0       out  buffer   mem      buf7d        MG(5,0):3  0x0c000   128  kk[0].out[0]       dut       
+i1_pi0       in   buffer   mem      buf1         MG(4,1):0  0x03d00   768  kk[1].in[0]        dut       
+i1_pi0       in   buffer   mem      buf1d        MG(4,1):3  0x0c000   768  kk[1].in[0]        dut       
+i1_pi1       in   rtp      rtp      rtp23        MG(5,1):2  0x08000  6144  kk[1].in[1]        dut       
+i1_pi1       in   rtp      rtp      rtpsel24     MG(4,1):2  0x08000     4  kk[1].in[1]        dut       
+i1_pi2       in   rtp      rtp      rtp25        MG(5,1):1  0x04000   128  kk[1].in[2]        dut       
+i1_pi2       in   rtp      rtp      rtpsel26     MG(4,1):1  0x04000     4  kk[1].in[2]        dut       
+i1_po0       out  buffer   mem      buf9         MG(5,1):0  0x03f80   128  kk[1].out[0]       dut       
+i1_po0       out  buffer   mem      buf9d        MG(5,1):3  0x0c000   128  kk[1].out[0]       dut       
+i2_pi0       in   buffer   mem      buf2         MG(4,2):0  0x03d00   768  kk[2].in[0]        dut       
+i2_pi0       in   buffer   mem      buf2d        MG(4,2):3  0x0c000   768  kk[2].in[0]        dut       
+i2_pi1       in   rtp      rtp      rtp27        MG(5,2):2  0x08000  6144  kk[2].in[1]        dut       
+i2_pi1       in   rtp      rtp      rtpsel28     MG(4,2):2  0x08000     4  kk[2].in[1]        dut       
+i2_pi2       in   rtp      rtp      rtp29        MG(5,2):1  0x076e0   128  kk[2].in[2]        dut       
+i2_pi2       in   rtp      rtp      rtpsel30     MG(4,2):1  0x04000     4  kk[2].in[2]        dut       
+i2_po0       out  buffer   mem      buf11        MG(5,2):0  0x03f80   128  kk[2].out[0]       dut       
+i2_po0       out  buffer   mem      buf11d       MG(5,2):3  0x0c000   128  kk[2].out[0]       dut       
+i3_pi0       in   buffer   mem      buf3         MG(4,3):0  0x03d00   768  kk[3].in[0]        dut       
+i3_pi0       in   buffer   mem      buf3d        MG(4,3):3  0x0c000   768  kk[3].in[0]        dut       
+i3_pi1       in   rtp      rtp      rtp31        MG(5,3):2  0x08000  6144  kk[3].in[1]        dut       
+i3_pi1       in   rtp      rtp      rtpsel32     MG(4,3):2  0x08000     4  kk[3].in[1]        dut       
+i3_pi2       in   rtp      rtp      rtp33        MG(5,3):1  0x04080   128  kk[3].in[2]        dut       
+i3_pi2       in   rtp      rtp      rtpsel34     MG(4,3):1  0x04000     4  kk[3].in[2]        dut       
+i3_po0       out  buffer   mem      buf13        MG(5,3):0  0x00080   128  kk[3].out[0]       dut       
+i3_po0       out  buffer   mem      buf13d       MG(5,3):3  0x0c000   128  kk[3].out[0]       dut       
+i4_pi0       in   buffer   mem      buf4         MG(4,4):0  0x03d00   768  kk[4].in[0]        dut       
+i4_pi0       in   buffer   mem      buf4d        MG(4,4):3  0x0c000   768  kk[4].in[0]        dut       
+i4_pi1       in   rtp      rtp      rtp35        MG(5,4):2  0x08000  6144  kk[4].in[1]        dut       
+i4_pi1       in   rtp      rtp      rtpsel36     MG(4,4):2  0x08000     4  kk[4].in[1]        dut       
+i4_pi2       in   rtp      rtp      rtp37        MG(5,4):1  0x04000   128  kk[4].in[2]        dut       
+i4_pi2       in   rtp      rtp      rtpsel38     MG(4,4):1  0x04000     4  kk[4].in[2]        dut       
+i4_po0       out  buffer   mem      buf15        MG(5,4):0  0x03f80   128  kk[4].out[0]       dut       
+i4_po0       out  buffer   mem      buf15d       MG(5,4):3  0x0c000   128  kk[4].out[0]       dut       
+i5_pi0       in   buffer   mem      buf5         MG(4,5):0  0x03d00   768  kk[5].in[0]        dut       
+i5_pi0       in   buffer   mem      buf5d        MG(4,5):3  0x0c000   768  kk[5].in[0]        dut       
+i5_pi1       in   rtp      rtp      rtp39        MG(5,5):2  0x08000  6144  kk[5].in[1]        dut       
+i5_pi1       in   rtp      rtp      rtpsel40     MG(5,6):0  0x00000     4  kk[5].in[1]        dut       
+i5_pi2       in   rtp      rtp      rtp41        MG(5,5):1  0x04000   128  kk[5].in[2]        dut       
+i5_pi2       in   rtp      rtp      rtpsel42     MG(5,6):1  0x04000     4  kk[5].in[2]        dut       
+i5_po0       out  buffer   mem      buf17        MG(5,5):0  0x03f80   128  kk[5].out[0]       dut       
+i5_po0       out  buffer   mem      buf17d       MG(5,5):3  0x0c000   128  kk[5].out[0]       dut       
+i6_po0       out  stream   mem      buf6         MG(6,3):3  0x0c000   768  controller.out[0]  dut       
+i6_po0       out  stream   mem      buf6d        MG(6,3):0  0x03020   768  controller.out[0]  dut       
+i8_pi0       in   buffer   mem      buf6         MG(6,3):3  0x0c000   768  scatter[0].in[0]   dut       
+i8_pi0       in   buffer   mem      buf6d        MG(6,3):0  0x03020   768  scatter[0].in[0]   dut       
+i8_po0       out  stream   mem      buf0         MG(4,0):0  0x03d00   768  scatter[0].out[0]  dut       
+i8_po0       out  stream   mem      buf1         MG(4,1):0  0x03d00   768  scatter[0].out[0]  dut       
+i8_po0       out  stream   mem      buf2         MG(4,2):0  0x03d00   768  scatter[0].out[0]  dut       
+i8_po0       out  stream   mem      buf3         MG(4,3):0  0x03d00   768  scatter[0].out[0]  dut       
+i8_po0       out  stream   mem      buf4         MG(4,4):0  0x03d00   768  scatter[0].out[0]  dut       
+i8_po0       out  stream   mem      buf5         MG(4,5):0  0x03d00   768  scatter[0].out[0]  dut       
+i8_po0       out  stream   mem      buf0d        MG(4,0):3  0x0c000   768  scatter[0].out[0]  dut       
+i8_po0       out  stream   mem      buf1d        MG(4,1):3  0x0c000   768  scatter[0].out[0]  dut       
+i8_po0       out  stream   mem      buf2d        MG(4,2):3  0x0c000   768  scatter[0].out[0]  dut       
+i8_po0       out  stream   mem      buf3d        MG(4,3):3  0x0c000   768  scatter[0].out[0]  dut       
+i8_po0       out  stream   mem      buf4d        MG(4,4):3  0x0c000   768  scatter[0].out[0]  dut       
+i8_po0       out  stream   mem      buf5d        MG(4,5):3  0x0c000   768  scatter[0].out[0]  dut       
+i9_pi0       in   buffer   mem      buf8         MG(6,2):3  0x0c000   128  gather.in[0]       dut       
+i9_pi0       in   buffer   mem      buf8d        MG(6,2):2  0x08000   128  gather.in[0]       dut       
+i9_pi1       in   buffer   mem      buf10        MG(6,2):0  0x03f80   128  gather.in[1]       dut       
+i9_pi1       in   buffer   mem      buf10d       MG(6,2):1  0x07f80   128  gather.in[1]       dut       
+i9_pi2       in   buffer   mem      buf12        MG(6,3):0  0x02fa0   128  gather.in[2]       dut       
+i9_pi2       in   buffer   mem      buf12d       MG(6,3):1  0x04000   128  gather.in[2]       dut       
+i9_pi3       in   buffer   mem      buf14        MG(5,3):0  0x00000   128  gather.in[3]       dut       
+i9_pi3       in   buffer   mem      buf14d       MG(5,3):1  0x04000   128  gather.in[3]       dut       
+i9_pi4       in   buffer   mem      buf16        MG(6,4):2  0x08000   128  gather.in[4]       dut       
+i9_pi4       in   buffer   mem      buf16d       MG(6,4):0  0x03f80   128  gather.in[4]       dut       
+i9_pi5       in   buffer   mem      buf18        MG(6,4):3  0x0c000   128  gather.in[5]       dut       
+i9_pi5       in   buffer   mem      buf18d       MG(6,4):1  0x06080   128  gather.in[5]       dut       
+dma_i17_pi0  in   buffer   mem      buf7         MG(5,0):0  0x03f80   128  _dma[0].in[0]      dut       
+dma_i17_pi0  in   buffer   mem      buf7d        MG(5,0):3  0x0c000   128  _dma[0].in[0]      dut       
+dma_i18_po0  out  buffer   mem      buf8         MG(6,2):3  0x0c000   128  _dma[0].out[0]     dut       
+dma_i18_po0  out  buffer   mem      buf8d        MG(6,2):2  0x08000   128  _dma[0].out[0]     dut       
+dma_i19_pi0  in   buffer   mem      buf9         MG(5,1):0  0x03f80   128  _dma[1].in[0]      dut       
+dma_i19_pi0  in   buffer   mem      buf9d        MG(5,1):3  0x0c000   128  _dma[1].in[0]      dut       
+dma_i20_po0  out  buffer   mem      buf10        MG(6,2):0  0x03f80   128  _dma[1].out[0]     dut       
+dma_i20_po0  out  buffer   mem      buf10d       MG(6,2):1  0x07f80   128  _dma[1].out[0]     dut       
+dma_i21_pi0  in   buffer   mem      buf11        MG(5,2):0  0x03f80   128  _dma[2].in[0]      dut       
+dma_i21_pi0  in   buffer   mem      buf11d       MG(5,2):3  0x0c000   128  _dma[2].in[0]      dut       
+dma_i22_po0  out  buffer   mem      buf12        MG(6,3):0  0x02fa0   128  _dma[2].out[0]     dut       
+dma_i22_po0  out  buffer   mem      buf12d       MG(6,3):1  0x04000   128  _dma[2].out[0]     dut       
+dma_i23_pi0  in   buffer   mem      buf13        MG(5,3):0  0x00080   128  _dma[3].in[0]      dut       
+dma_i23_pi0  in   buffer   mem      buf13d       MG(5,3):3  0x0c000   128  _dma[3].in[0]      dut       
+dma_i24_po0  out  buffer   mem      buf14        MG(5,3):0  0x00000   128  _dma[3].out[0]     dut       
+dma_i24_po0  out  buffer   mem      buf14d       MG(5,3):1  0x04000   128  _dma[3].out[0]     dut       
+dma_i25_pi0  in   buffer   mem      buf15        MG(5,4):0  0x03f80   128  _dma[4].in[0]      dut       
+dma_i25_pi0  in   buffer   mem      buf15d       MG(5,4):3  0x0c000   128  _dma[4].in[0]      dut       
+dma_i26_po0  out  buffer   mem      buf16        MG(6,4):2  0x08000   128  _dma[4].out[0]     dut       
+dma_i26_po0  out  buffer   mem      buf16d       MG(6,4):0  0x03f80   128  _dma[4].out[0]     dut       
+dma_i27_pi0  in   buffer   mem      buf17        MG(5,5):0  0x03f80   128  _dma[5].in[0]      dut       
+dma_i27_pi0  in   buffer   mem      buf17d       MG(5,5):3  0x0c000   128  _dma[5].in[0]      dut       
+dma_i28_po0  out  buffer   mem      buf18        MG(6,4):3  0x0c000   128  _dma[5].out[0]     dut       
+dma_i28_po0  out  buffer   mem      buf18d       MG(6,4):1  0x06080   128  _dma[5].out[0]     dut       
+
+
+===============================================
+Memory Bank Report:
+===============================================
+
+MG(x,y):b  Buffer Name     Addr  Size  Accessing Block  CR(x,y)/IO(x)
+---------  -----------  -------  ----  ---------------  -------------
+MG(4,0):0  buf0         0x03d00   768  i0:run           CR(5,0)      
+MG(4,0):0  buf0         0x03d00   768  i8:run           CR(6,2)      
+MG(4,0):1  rtpsel22     0x04000     4  i0:run           CR(5,0)      
+MG(4,0):2  rtpsel20     0x08000     4  i0:run           CR(5,0)      
+MG(4,0):3  buf0d        0x0c000   768  i0:run           CR(5,0)      
+MG(4,0):3  buf0d        0x0c000   768  i8:run           CR(6,2)      
+MG(4,1):0  buf1         0x03d00   768  i8:run           CR(6,2)      
+MG(4,1):0  buf1         0x03d00   768  i1:run           CR(5,1)      
+MG(4,1):1  rtpsel26     0x04000     4  i1:run           CR(5,1)      
+MG(4,1):2  rtpsel24     0x08000     4  i1:run           CR(5,1)      
+MG(4,1):3  buf1d        0x0c000   768  i1:run           CR(5,1)      
+MG(4,1):3  buf1d        0x0c000   768  i8:run           CR(6,2)      
+MG(4,2):0  buf2         0x03d00   768  i8:run           CR(6,2)      
+MG(4,2):0  buf2         0x03d00   768  i2:run           CR(5,2)      
+MG(4,2):1  rtpsel30     0x04000     4  i2:run           CR(5,2)      
+MG(4,2):2  rtpsel28     0x08000     4  i2:run           CR(5,2)      
+MG(4,2):3  buf2d        0x0c000   768  i8:run           CR(6,2)      
+MG(4,2):3  buf2d        0x0c000   768  i2:run           CR(5,2)      
+MG(4,3):0  buf3         0x03d00   768  i3:run           CR(5,3)      
+MG(4,3):0  buf3         0x03d00   768  i8:run           CR(6,2)      
+MG(4,3):1  rtpsel34     0x04000     4  i3:run           CR(5,3)      
+MG(4,3):2  rtpsel32     0x08000     4  i3:run           CR(5,3)      
+MG(4,3):3  buf3d        0x0c000   768  i3:run           CR(5,3)      
+MG(4,3):3  buf3d        0x0c000   768  i8:run           CR(6,2)      
+MG(4,4):0  buf4         0x03d00   768  i4:run           CR(5,4)      
+MG(4,4):0  buf4         0x03d00   768  i8:run           CR(6,2)      
+MG(4,4):1  rtpsel38     0x04000     4  i4:run           CR(5,4)      
+MG(4,4):2  rtpsel36     0x08000     4  i4:run           CR(5,4)      
+MG(4,4):3  buf4d        0x0c000   768  i8:run           CR(6,2)      
+MG(4,4):3  buf4d        0x0c000   768  i4:run           CR(5,4)      
+MG(4,5):0  buf5         0x03d00   768  i8:run           CR(6,2)      
+MG(4,5):0  buf5         0x03d00   768  i5:run           CR(5,5)      
+MG(4,5):3  buf5d        0x0c000   768  i8:run           CR(6,2)      
+MG(4,5):3  buf5d        0x0c000   768  i5:run           CR(5,5)      
+MG(5,0):0  buf7         0x03f80   128  dma_i17                       
+MG(5,0):0  buf7         0x03f80   128  i0:run           CR(5,0)      
+MG(5,0):1  rtp21        0x076e0   128  i0:run           CR(5,0)      
+MG(5,0):1  sysmem43     0x07760  2191  main             CR(5,0)      
+MG(5,0):2  rtp19        0x08000  6144  i0:run           CR(5,0)      
+MG(5,0):3  buf7d        0x0c000   128  i0:run           CR(5,0)      
+MG(5,0):3  buf7d        0x0c000   128  dma_i17                       
+MG(5,1):0  buf9         0x03f80   128  dma_i19                       
+MG(5,1):0  buf9         0x03f80   128  i1:run           CR(5,1)      
+MG(5,1):1  rtp25        0x04000   128  i1:run           CR(5,1)      
+MG(5,1):1  sysmem44     0x07760  2191  main             CR(5,1)      
+MG(5,1):2  rtp23        0x08000  6144  i1:run           CR(5,1)      
+MG(5,1):3  buf9d        0x0c000   128  i1:run           CR(5,1)      
+MG(5,1):3  buf9d        0x0c000   128  dma_i19                       
+MG(5,2):0  buf11        0x03f80   128  i2:run           CR(5,2)      
+MG(5,2):0  buf11        0x03f80   128  dma_i21                       
+MG(5,2):1  rtp29        0x076e0   128  i2:run           CR(5,2)      
+MG(5,2):1  sysmem45     0x07760  2191  main             CR(5,2)      
+MG(5,2):2  rtp27        0x08000  6144  i2:run           CR(5,2)      
+MG(5,2):3  buf11d       0x0c000   128  i2:run           CR(5,2)      
+MG(5,2):3  buf11d       0x0c000   128  dma_i21                       
+MG(5,3):0  buf14        0x00000   128  i9:run           CR(6,3)      
+MG(5,3):0  buf14        0x00000   128  dma_i24                       
+MG(5,3):0  buf13        0x00080   128  i3:run           CR(5,3)      
+MG(5,3):0  buf13        0x00080   128  dma_i23                       
+MG(5,3):1  buf14d       0x04000   128  dma_i24                       
+MG(5,3):1  buf14d       0x04000   128  i9:run           CR(6,3)      
+MG(5,3):1  rtp33        0x04080   128  i3:run           CR(5,3)      
+MG(5,3):1  sysmem46     0x04100  2191  main             CR(5,3)      
+MG(5,3):2  rtp31        0x08000  6144  i3:run           CR(5,3)      
+MG(5,3):3  buf13d       0x0c000   128  dma_i23                       
+MG(5,3):3  buf13d       0x0c000   128  i3:run           CR(5,3)      
+MG(5,4):0  buf15        0x03f80   128  i4:run           CR(5,4)      
+MG(5,4):0  buf15        0x03f80   128  dma_i25                       
+MG(5,4):1  rtp37        0x04000   128  i4:run           CR(5,4)      
+MG(5,4):1  sysmem47     0x07760  2191  main             CR(5,4)      
+MG(5,4):2  rtp35        0x08000  6144  i4:run           CR(5,4)      
+MG(5,4):3  buf15d       0x0c000   128  i4:run           CR(5,4)      
+MG(5,4):3  buf15d       0x0c000   128  dma_i25                       
+MG(5,5):0  buf17        0x03f80   128  dma_i27                       
+MG(5,5):0  buf17        0x03f80   128  i5:run           CR(5,5)      
+MG(5,5):1  rtp41        0x04000   128  i5:run           CR(5,5)      
+MG(5,5):1  sysmem48     0x07760  2191  main             CR(5,5)      
+MG(5,5):2  rtp39        0x08000  6144  i5:run           CR(5,5)      
+MG(5,5):3  buf17d       0x0c000   128  i5:run           CR(5,5)      
+MG(5,5):3  buf17d       0x0c000   128  dma_i27                       
+MG(5,6):0  rtpsel40     0x00000     4  i5:run           CR(5,5)      
+MG(5,6):1  rtpsel42     0x04000     4  i5:run           CR(5,5)      
+MG(6,2):0  buf10        0x03f80   128  dma_i20                       
+MG(6,2):0  buf10        0x03f80   128  i9:run           CR(6,3)      
+MG(6,2):1  buf10d       0x07f80   128  dma_i20                       
+MG(6,2):1  buf10d       0x07f80   128  i9:run           CR(6,3)      
+MG(6,2):2  buf8d        0x08000   128  i9:run           CR(6,3)      
+MG(6,2):2  buf8d        0x08000   128  dma_i18                       
+MG(6,2):3  buf8         0x0c000   128  i9:run           CR(6,3)      
+MG(6,2):3  buf8         0x0c000   128  dma_i18                       
+MG(6,2):3  sysmem50     0x0c080  1157  main             CR(6,2)      
+MG(6,3):0  buf12        0x02fa0   128  dma_i22                       
+MG(6,3):0  buf12        0x02fa0   128  i9:run           CR(6,3)      
+MG(6,3):0  buf6d        0x03020   768  i6:run           CR(8,2)      
+MG(6,3):0  buf6d        0x03020   768  i8:run           CR(6,2)      
+MG(6,3):1  buf12d       0x04000   128  dma_i22                       
+MG(6,3):1  buf12d       0x04000   128  i9:run           CR(6,3)      
+MG(6,3):2  sysmem51     0x08000  4229  main             CR(6,3)      
+MG(6,3):3  buf6         0x0c000   768  i6:run           CR(8,2)      
+MG(6,3):3  buf6         0x0c000   768  i8:run           CR(6,2)      
+MG(6,4):0  buf16d       0x03f80   128  i9:run           CR(6,3)      
+MG(6,4):0  buf16d       0x03f80   128  dma_i26                       
+MG(6,4):1  buf18d       0x06080   128  i9:run           CR(6,3)      
+MG(6,4):1  buf18d       0x06080   128  dma_i28                       
+MG(6,4):2  buf16        0x08000   128  i9:run           CR(6,3)      
+MG(6,4):2  buf16        0x08000   128  dma_i26                       
+MG(6,4):3  buf18        0x0c000   128  i9:run           CR(6,3)      
+MG(6,4):3  buf18        0x0c000   128  dma_i28                       
+MG(8,2):0  sysmem49     0x00000  4325  main             CR(8,2)      
+
