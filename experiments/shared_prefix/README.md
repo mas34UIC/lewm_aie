@@ -273,3 +273,33 @@ arrays. Replay against captured inputs must remain within one code; autonomous
 trajectory drift is separate. Seed injection and feedback copies must be exact.
 Within-group timing excludes the call 6→7 group switch. Synthetic fixture checks
 do not establish trained-model accuracy. Return small-gate results first.
+
+### D2 group-1 DMA placement recovery
+
+The unconstrained group1 AIE build `1796014896590746285` placed the seven-input
+QKV shared buffer at `(37,0)` and attempted the seventh S2MM DMA at invalid
+column38. A successful D1 independent graph allocated those inputs across
+`(35,1)` and `(36,1)`. Use this opt-in experiment placement for a fresh retry:
+
+```bash
+uv run --extra onnx python -m experiments.shared_prefix.test_rollout --case group1 --aie --qkv-memory-tile 35 1
+```
+
+This pins only `dut.buffer_qkv_raw` to memory-tile address `(35,1,0)` in the ADF
+wrapper. It preserves double buffering, tiling, connections, fixtures, and kernel
+code. The manifest records coordinates and the resulting app.cpp hash. Defaults
+are unchanged; this is a placement workaround awaiting workstation validation,
+not a claim that all other DMA/routing constraints will necessarily pass. Do not
+retry unchanged if another compiler error appears.
+
+Numerical summaries and analysis NPZs now save before optional resource reporting
+and diagnostic archiving. Progress messages identify each phase. Optional failures
+are recorded without hiding numerical results; numerical failures still raise.
+For fastest recovery from existing captures, skipping optional work:
+
+```bash
+uv run --extra onnx python -m experiments.shared_prefix.test_rollout --analyze experiments/shared_prefix/build/prefix_rollout_shared_aie_1795995967627608546 --simulator aie --skip-report --skip-diagnostics
+```
+
+This does not compile/simulate. Raw captures are still archived. Placement overrides
+are accepted only for newly generated projects, not analysis of saved results.
