@@ -37,18 +37,20 @@ def constrain_qkv_memory(path, location):
     col, row = location
     if not (0 <= col < 37 and 0 <= row < 2):
         raise ValueError('QKV memory placement requires column 0..36 and row 0..1')
-    app = path/'app.cpp'
-    source = app.read_text()
-    anchor = '  dut_graph() {\n'
+    target = path/'src/top_graph.h'
+    source = target.read_text()
+    # Configure creates the shared buffers; constrain from their owning class.
+    anchor = '    >::configure(*this);\n'
     if source.count(anchor) != 1 or 'D2 QKV memory placement override' in source:
-        raise ValueError('Unexpected or already constrained rollout wrapper')
-    if 'buffer_qkv_raw' not in (path/'src/top_graph.h').read_text():
+        raise ValueError('Unexpected or already constrained top_graph initialization')
+    if 'buffer_qkv_raw' not in source:
         raise ValueError('Missing expected QKV shared buffer')
     constraint = (f'    // D2 QKV memory placement override; preserve all access patterns.\n'
-                  f'    adf::location<adf::buffer>(dut.buffer_qkv_raw) = adf::address({col}, {row}, 0);\n')
-    app.write_text(source.replace(anchor, anchor+constraint, 1))
+                  f'    adf::location<adf::buffer>(buffer_qkv_raw) = adf::address({col}, {row}, 0);\n')
+    target.write_text(source.replace(anchor, anchor+constraint, 1))
     return dict(column=col,row=row,address=0,
-                app_sha256=hashlib.sha256(app.read_bytes()).hexdigest())
+                constraint_file='src/top_graph.h',
+                top_graph_sha256=hashlib.sha256(target.read_bytes()).hexdigest())
 
 
 def checkpoint_summary(archive, lines):

@@ -285,9 +285,8 @@ column38. A successful D1 independent graph allocated those inputs across
 uv run --extra onnx python -m experiments.shared_prefix.test_rollout --case group1 --aie --qkv-memory-tile 35 1
 ```
 
-This pins only `dut.buffer_qkv_raw` to memory-tile address `(35,1,0)` in the ADF
-wrapper. It preserves double buffering, tiling, connections, fixtures, and kernel
-code. The manifest records coordinates and the resulting app.cpp hash. Defaults
+This pins only `buffer_qkv_raw` to memory-tile address `(35,1,0)` inside its owning `top_graph` constructor, after buffer creation. It preserves double buffering, tiling, connections, fixtures, and kernel
+code. The manifest records coordinates and the resulting top_graph.h hash. Defaults
 are unchanged; this is a placement workaround awaiting workstation validation,
 not a claim that all other DMA/routing constraints will necessarily pass. Do not
 retry unchanged if another compiler error appears.
@@ -303,3 +302,8 @@ uv run --extra onnx python -m experiments.shared_prefix.test_rollout --analyze e
 
 This does not compile/simulate. Raw captures are still archived. Placement overrides
 are accepted only for newly generated projects, not analysis of saved results.
+
+Placement scope correction: the QKV buffer is private to top_graph. The original
+outer-wrapper override failed C++ access checking. The override now lives inside
+top_graph, immediately after graph_plan::configure creates its buffers. This
+fixes access scope; workstation DMA/routing validation is still pending.

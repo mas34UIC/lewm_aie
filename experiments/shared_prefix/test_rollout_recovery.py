@@ -11,16 +11,23 @@ class RecoveryTests(unittest.TestCase):
     def test_override_is_narrow_and_validated(self):
         with tempfile.TemporaryDirectory() as directory:
             p=Path(directory);(p/'src').mkdir()
-            (p/'src/top_graph.h').write_text('adf::shared_buffer<int8_t> buffer_qkv_raw;')
-            original='class dut_graph {\n  dut_graph() {\n    existing();\n  }\n};\n'
-            (p/'app.cpp').write_text(original)
+            original=('class top_graph {\nprivate:\n'
+                      '  adf::shared_buffer<int8_t> buffer_qkv_raw;\n'
+                      'public:\n  top_graph() {\n    graph_plan<Cfg\n'
+                      '    >::configure(*this);\n  }\n};\n')
+            (p/'src/top_graph.h').write_text(original)
+            wrapper='class dut_graph {};\n'
+            (p/'app.cpp').write_text(wrapper)
             self.assertIsNone(constrain_qkv_memory(p,None))
-            self.assertEqual((p/'app.cpp').read_text(),original)
+            self.assertEqual((p/'src/top_graph.h').read_text(),original)
             for bad in [(37,0),(-1,0),(35,2)]:
                 with self.assertRaises(ValueError):constrain_qkv_memory(p,bad)
             result=constrain_qkv_memory(p,(35,1))
             self.assertEqual((result['column'],result['row'],result['address']),(35,1,0))
-            text=(p/'app.cpp').read_text()
+            text=(p/'src/top_graph.h').read_text()
+            self.assertEqual((p/'app.cpp').read_text(),wrapper)
+            self.assertNotIn('dut.buffer_qkv_raw',text)
+            self.assertLess(text.index('>::configure(*this);'),text.index('adf::location<adf::buffer>'))
             self.assertEqual(text.count('adf::location<adf::buffer>'),1)
             self.assertIn('adf::address(35, 1, 0)',text)
             # Only the injected lines differ; existing wrapper behavior is untouched.
