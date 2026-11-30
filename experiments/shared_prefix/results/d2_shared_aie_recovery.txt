@@ -1,0 +1,25 @@
+seed_inputs: True
+live_feedback: True
+stateful_replay_within_one_code: True
+invocation 1: control=[0, 1], seed_index=0, replay_max=1, drift_max=1
+invocation 2: control=[0, 6], seed_index=1, replay_max=1, drift_max=1
+invocation 3: control=[0, 7], seed_index=2, replay_max=1, drift_max=1
+invocation 4: control=[0, 0], seed_index=-1, replay_max=1, drift_max=1
+invocation 5: control=[0, 0], seed_index=-1, replay_max=1, drift_max=1
+invocation 6: control=[0, 0], seed_index=-1, replay_max=1, drift_max=2
+invocation 7: control=[1, 7], seed_index=2, replay_max=1, drift_max=1
+invocation 8: control=[1, 0], seed_index=-1, replay_max=1, drift_max=1
+invocation 9: control=[1, 0], seed_index=-1, replay_max=1, drift_max=2
+invocation 10: control=[1, 0], seed_index=-1, replay_max=1, drift_max=2
+Replay mismatches=565/7680, max=1, tolerance=1
+Autonomous drift max=2; reported separately, not a relaxed tolerance
+Output saturation codes=0/7680
+Common history processing observation ns: 47401.600000000006
+Initialization through first candidate prediction ns: 73203.2
+Input-complete to prediction-complete gaps ns: [22451.200000000004, 24326.4, 25315.199999999997, 24848.0, 24848.0, 24851.199999999983, 25312.0, 24848.0, 24848.0, 24857.600000000006]
+Within-group dependent prediction spacing ns: [25324.800000000003, 25331.199999999997, 25328.0, 25324.800000000017, 25331.199999999983, 25334.400000000023]
+Feedback output-to-next-input gaps ns: [476.8000000000029, 483.1999999999971, 476.80000000001746, 476.80000000001746, 483.19999999998254, 476.80000000001746]
+Candidate initialization call 3, input-first-beat to prediction-complete ns: 25465.59999999999
+Candidate initialization call 7, input-first-beat to prediction-complete ns: 25462.399999999994
+Group switch prediction interval ns (excluded from decode): 25798.399999999994
+Instrumented sequential groups; fused restore/token processing, not isolated copy cost or pipelined throughput. Synthetic fixtures are not trained-model accuracy.
